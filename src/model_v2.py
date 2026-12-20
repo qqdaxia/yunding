@@ -733,11 +733,14 @@ def md_tables(results, calib, deciles, meta, neg=None) -> str:
 
 
 def main():
+    global SNAPSHOT
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=".")
     ap.add_argument("--out", default="state/model_v2")
+    ap.add_argument("--snapshot", default=SNAPSHOT)
     ap.add_argument("--boot", type=int, default=200)
     args = ap.parse_args()
+    SNAPSHOT = args.snapshot
 
     t0 = time.time()
     root = os.path.abspath(args.root)
