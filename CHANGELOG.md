@@ -9,3 +9,4 @@
 - 2026-12-20 | T1/T2/T3 命名残留清零、comp_strength 的 tier 改 sample_group、decision_guide 六种标签、数字白名单扫描扩到三页 | manifest 247 文件 711f82edfb06 | commit 3897530
 - 2026-12-20 | 真实日更采集 +481 局，语料 11,945 / 19.2 主口径 7,970；分区并行采集与合并租约落地；G7 切片感知基线与 D50；补丁日切换手册 | manifest 251 文件 2847698b17a2 | commit 49cc5bb
 - 2026-12-21 | 手动恢复日更：合并 hour=20 分区 +89 局，语料 12,034 / 19.2 主口径 8,059；H1 -0.8329 [-0.9284,-0.7366]，处理臂 5,603；AUDIT_PASS/RELEASE_OK，manifest 251 | manifest 251 文件 98f08ee60c85 | commit cc462c4
+- 2026-12-21 | 登记 D51：H1 样本门实测按两臂较小值，19.2 不追溯；预登记 H1b（总样本 5600 + 每臂 1680） | manifest 251 文件 177256ef1b5a | commit d54e2ad
