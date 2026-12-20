@@ -4,6 +4,7 @@
 （top1_cnt/top4_cnt）与样本不自洽，不参与任何计算。total 是平台全局分母。
 """
 import os, csv, json, html, sys
+from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import official  # noqa: E402
@@ -70,6 +71,14 @@ def main():
     ov_total = int(float(ov1.get('total_games') or 0))
     ov_rank = ov1.get('avg_rank', '')
     ov_level = ov1.get('avg_level', '')
+    today = datetime.now().strftime('%Y-%m-%d')
+    stale = bool(meta.get('stale_reason')) or meta.get('date') != today
+    stale_html = ''
+    if stale:
+        stale_html = ('<div class="warn" style="border-left-color:#c0392b;background:#fdecea">'
+                      '<b>STALE / 已过期</b>：数据日 %s，抓取 %s；抓取时官方榜返回空（stale_reason=%s），之后未再成功更新。'
+                      '本页是历史快照，不代表 %s 当日盘面。</div>'
+                      % (meta['date'], meta['fetched_at'], meta.get('stale_reason') or '—', today))
     seg_trs = []
     for r in tier:
         tot = int(float(r.get('total_games') or 0))
@@ -88,7 +97,8 @@ def main():
 h1{{font-size:20px}}h2{{font-size:16px;margin-top:22px}}table{{border-collapse:collapse;width:100%;font-size:13px}}
 th,td{{border-bottom:1px solid #eee;padding:5px 8px;text-align:left}}th{{background:#fafafa}}
 .warn{{background:#fff4e5;border-left:3px solid #e08a00;padding:9px 12px;font-size:13px}}</style></head><body>
-<h1>云顶快报 · {meta['date']} · {meta['version']} · 国服聚合</h1>
+<h1>云顶快报 · {meta['date']} · {meta['version']} · 国服聚合{'（已过期）' if stale else ''}</h1>
+{stale_html}
 <div class="warn">这是<b>快线</b>：只读国服官方聚合榜，不等逐局样本、不做显著性检验，结论上限 exploratory。分母 {total:,}（平台全局对局数，不是单行样本）。<br>
 字段校验：{mg}。越界行已剔除；计数类字段与样本不自洽，不参与计算。榜单含特殊单位与 PvE 单位，按平均名次排序只作热度参考，不等于可购棋子强度。</div>
 <h2>英雄 · 名次最好</h2>{table(heroes, [('unit_id','棋子'),'tier',('avg_rank','平均名次'),('avg_rank_delta','变化'),('unit_s','样本')], 12)}

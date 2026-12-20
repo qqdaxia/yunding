@@ -68,7 +68,7 @@ grad.sort(key=lambda g: (g[0]['avg'] - g[-1]['avg']), reverse=True)
 
 patch_txt = '｜'.join(f'{k} {v} 局' for k, v in sorted(meta['patch_counts'].items()))
 if meta['matches'] >= CFG['publish_min_matches']:
-    verdict_line = f"{V['verdict']}（样本门已过；单 patch 不满足 G5，上限 T3）"
+    verdict_line = f"{V['verdict']}（样本门已过；单 patch 不满足 G5）｜证据等级上限 exploratory_only；发布级上限观察"
 else:
     verdict_line = f"{V['verdict']}（样本 {meta['matches']} < {CFG['publish_min_matches']}；单 patch 不满足 G5）"
 html = f"""<!doctype html><meta charset=utf-8><title>云顶 Set 19 数据报告</title>
@@ -168,7 +168,7 @@ html += f"""
 <li>只有最终棋盘，D 牌过程、站位、经济曲线不在接口内。<code>unit_seq</code> 是 units 数组序号，只用于唯一化，<b>不是站位</b>；<code>item_slot</code> 是装备栏顺序，不是合成顺序。</li>
 <li>伤害（total_damage_to_players）与击杀（players_eliminated）在 raw 中恒 0，已隔离出快照与指标，不作有效字段展示。</li>
 <li>主口径内 {meta.get('participants_without_units', 0)} 名参赛者终局无单位行（units_n=0），已保留在参赛者表并计入参赛人数，但不进入棋子/装备统计——不是被 join 丢掉。</li>
-<li>主口径 {meta['matches']} 局（发布门槛 {CFG['publish_min_matches']}）；仅一个完整 patch，G5 不满足，判级 exploratory_only、上限 T3。强度分级 T0–T3 只描述阵容强弱，与证据等级无关。</li>
+<li>主口径 {meta['matches']} 局（发布门槛 {CFG['publish_min_matches']}）；仅一个完整 patch，G5 不满足；证据等级上限 exploratory_only；发布级上限观察。强度分级 T0–T3 只描述阵容强弱，与证据等级无关。</li>
 </ul>
 <h2>门禁</h2><table><tr><th>门</th><th>状态</th><th>说明</th></tr>
 <tr><td>G2 样本量</td><td>{M['gates']['G2_sample']['status']}</td><td>{M['gates']['G2_sample']['n_matches']} / {M['gates']['G2_sample']['need']}</td></tr>

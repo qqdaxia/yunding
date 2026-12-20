@@ -26,7 +26,12 @@ def main():
         pd = patch_dist.distribution()
         tot = sum(pd.values()) or 1
         rows.append(('F_patch_mix', 'warn' if len([k for k in pd if k != 'before']) > 1 else 'pass',
-                     ', '.join('%s %d (%.1f%%)' % (k, v, 100 * v / tot) for k, v in sorted(pd.items()))))
+                     'CST 口径：' + ', '.join('%s %d (%.1f%%)' % (k, v, 100 * v / tot) for k, v in sorted(pd.items()))))
+        pr = patch_dist.distribution_pt_reference()
+        ptot = sum(pr.values()) or 1
+        rows.append(('F_patch_mix_PT_参照', 'ref',
+                     'PT 日历仅作历史参照，不可用于口径：' + ', '.join(
+                         '%s %d (%.1f%%)' % (k, v, 100 * v / ptot) for k, v in sorted(pr.items()))))
     except Exception as e:
         rows.append(('F_patch_mix', 'warn', str(e)[:60]))
     if fr:
@@ -39,7 +44,7 @@ def main():
     for k, g in gates.items():
         st = g.get('status', '') if isinstance(g, dict) else ''
         rows.append((k, st, json.dumps(g, ensure_ascii=False)[:110]))
-    color = {'pass': '#1e6b3a', 'warn': '#8a5200', 'fail': '#8a1c14'}
+    color = {'pass': '#1e6b3a', 'warn': '#8a5200', 'fail': '#8a1c14', 'ref': '#666'}
     body = ''.join('<tr><td>%s</td><td style="color:%s">%s</td><td>%s</td></tr>' % (
         k, color.get(st, '#333'), st, d.replace('<', '&lt;')) for k, st, d in rows)
     from collections import Counter
@@ -52,6 +57,7 @@ table{{border-collapse:collapse;width:100%;font-size:13px}}th,td{{border-bottom:
 th{{background:#fafafa}}code{{background:#f4f4f4;padding:1px 4px}}</style></head><body>
 <h1>数据质量 · {v.get('snapshot', '')}</h1>
 <p>对局 {v.get('matches', 0)}，参与 {v.get('participants', 0)}，单位 {v.get('units', 0)}，羁绊 {v.get('traits', 0)}。状态 <b>{v.get('status', '')}</b>。</p>
+<p style="font-size:12px;color:#666">patch 口径：按 CST（UTC+8）时间戳判定，19.2 起点 2026-12-16 05:00 CST；F_patch_mix 按 CST 计数，PT_参照 行仅作对照、不可用于口径。</p>
 <table><tr><th>检查项</th><th>状态</th><th>明细</th></tr>{body}</table>
 <h2>隔离项</h2><ul>{qrows or '<li>无</li>'}</ul>
 <h2>账本</h2><p>数据指纹 <code>{ls.get('dataset_hash', '')}</code>，结果哈希 <code>{ls.get('result_hash', '')}</code>，判级 {ls.get('verdict', '')}，版本 {ls.get('official_version', '')}。</p>

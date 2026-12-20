@@ -46,21 +46,25 @@ def main():
     last = runs[-1] if runs else None
     main_n = None
     try:
-        main_n = json.load(open(os.path.join(ROOT, 'eval', 'metrics.json'), encoding='utf-8'))['meta']['matches']
+        vj = json.load(open(os.path.join(ROOT, 'eval', 'verdict.json'), encoding='utf-8'))
+        main_n = vj['gates']['G0_single_patch']['n_in_slice']
     except Exception:
-        main_n = None
+        try:
+            main_n = json.load(open(os.path.join(ROOT, 'eval', 'metrics.json'), encoding='utf-8'))['meta']['matches']
+        except Exception:
+            main_n = None
     ext_n = None if main_n is None else max(0, n_patch - main_n)
-    eta_txt = f'{eta:.1f} 天' if eta else '待实测（无完整采集日）'
+    eta_txt = '已达标（缺口 0）' if left == 0 else (f'{eta:.1f} 天' if eta else '待实测（无完整采集日）')
     rows = ''.join(f'<tr><td>{d}</td><td>{counts[d]}</td><td>{c192.get(d, 0)}</td></tr>' for d in days[-14:])
     doc = f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>采集进度</title>
 <style>body{{font-family:-apple-system,"PingFang SC",sans-serif;max-width:760px;margin:24px auto;padding:0 16px;line-height:1.7}}
 table{{border-collapse:collapse;width:100%;font-size:13px}}th,td{{border-bottom:1px solid #eee;padding:5px;text-align:left}}
 .note{{background:#f7f7f7;padding:10px 14px;font-size:13px;color:#555}}</style></head><body>
 <h1>采集进度 · 19.2</h1>
-<div class="note">按对局结束时间换算 Los Angeles 日期统计。19.2 从 {PATCH_START} 起算。</div>
+<div class="note">按对局结束时间换算 CST（北京时间，UTC+8）日期统计。19.2 从 {PATCH_START} 05:00 CST 起算。</div>
 <table><tbody>
 <tr><td>19.2 已入库（含外站）</td><td><b>{n_patch}</b> 局</td></tr>
-<tr><td>其中官方主口径</td><td>{main_n if main_n is not None else '—'} 局</td></tr>
+<tr><td>其中官方主口径（CST）</td><td>{main_n if main_n is not None else '—'} 局</td></tr>
 <tr><td>其中待回填外站</td><td>{ext_n if ext_n is not None else '—'} 局</td></tr>
 <tr><td>发布线</td><td>{TARGET} 局</td></tr>
 <tr><td>缺口</td><td>{left} 局</td></tr>

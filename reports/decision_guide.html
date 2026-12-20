@@ -1,6 +1,6 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>云顶 19.2 决策层攻略</title><style>body{font-family:-apple-system,"PingFang SC",system-ui;max-width:980px;margin:30px auto;line-height:1.7;color:#1a1a1a;padding:0 18px}h1{font-size:24px}h2{font-size:19px;margin-top:28px}h3{font-size:16px}table{border-collapse:collapse;width:100%;margin:10px 0 22px;font-size:14px}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f6f6f6}code{background:#f4f4f4;padding:1px 4px;border-radius:3px}.note{background:#fff4e5;border-left:4px solid #e8912d;padding:10px 14px;font-size:13px}</style></head><body><div class="note"><b>证据口径</b>：19.2 决策层攻略；机制句均附客户端技能文本或官方补丁原句；正文数字只保留等级、金币、人口、星级、装备件数五类；不承诺胜率。</div><h1>云顶 19.2 决策层攻略</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>云顶 19.2 决策层攻略</title><style>body{font-family:-apple-system,"PingFang SC",system-ui;max-width:980px;margin:30px auto;line-height:1.7;color:#1a1a1a;padding:0 18px}h1{font-size:24px}h2{font-size:19px;margin-top:28px}h3{font-size:16px}table{border-collapse:collapse;width:100%;margin:10px 0 22px;font-size:14px}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f6f6f6}code{background:#f4f4f4;padding:1px 4px;border-radius:3px}.note{background:#fff4e5;border-left:4px solid #e8912d;padding:10px 14px;font-size:13px}</style></head><body><div class="note"><b>证据口径</b>：19.2 决策层攻略；机制句均附客户端技能文本或官方补丁原句；正文数字只保留等级、金币、人口、星级四类；并按【机制】【机制·多源】【机制推演】【经验】【待核】分级标注；不承诺胜率。证据等级上限 exploratory_only，与阵容强度 T0–T3 是两套符号。</div><h1>云顶 19.2 决策层攻略</h1>
 <h1>云顶之弈 · 决策层攻略 v3：卖牌 / 对位 / 装备优先级 / 经济</h1>
-<p>&gt; <strong>版本钉死：赛季 Set 19（Prismatic Tour）／版本 19.2／数据日期 2026-12-17／本稿修订 2026-12-18</strong> &gt; 客户端文本快照：2026-12-16 05:59 UTC（云顶国服 chess.js / equip.js，见 S6）。 &gt; 结论强度上限：<strong>T3（探索级，exploratory_only）</strong>。本稿不含任何实测胜率，也不把平均名次差当胜率用。 &gt; 适用对象：不打统计、只想&quot;照着做&quot;的普通玩家。 &gt; 过期声明：凡引用 19.1 及更早版本的说法，本稿一律标注「已过期」，不再静默沿用。</p>
+<p>&gt; <strong>版本钉死：赛季 Set 19（Prismatic Tour）／版本 19.2／数据日期 2026-12-17／本稿修订 2026-12-18</strong> &gt; 客户端文本快照：2026-12-16 05:59 UTC（云顶国服 chess.js / equip.js，见 S6）。 &gt; <strong>证据等级上限：<code>exploratory_only</code>（探索级）</strong>。阵容强度 T0–T3 是另一套符号（只描述阵容强弱），本稿不设阵容强度档，也不把两者写成等号。 &gt; 本稿不含任何实测胜率，也不把平均名次差当胜率用。 &gt; 适用对象：不打统计、只想&quot;照着做&quot;的普通玩家。 &gt; 过期声明：凡引用 19.1 及更早版本的说法，本稿一律标注「已过期」，不再静默沿用。</p>
 <p>---</p>
 <h2>0. 怎么读这份稿</h2>
 <h3>0.1 五种标签</h3>
@@ -14,8 +14,13 @@
 </table>
 <p>&gt; 本队<strong>没有逐局/lobby 数据</strong>（无对手棋盘坐标、无站位明细），所以：<strong>克制关系、站位对位一律只能标【机制推演】或【经验】</strong>，绝不写成&quot;打某阵容胜率多少&quot;。任何看起来像胜率的数字，本稿都不会出现。</p>
 <h3>0.2 数字约定（这条很重要）</h3>
-<p><strong>正文允许出现的&quot;数量&quot;数字只有五类</strong>：<strong>等级、金币、人口（场上棋子数）、星级、装备件数（三件套的&quot;三&quot;）</strong>。</p>
-<p><strong>另保留</strong>阶段/回合编号（如 3-2）与&quot;连几个回合&quot;，它们<strong>是位置标识与计时，不是数量</strong>，不参与本节限制。</p>
+<p><strong>正文允许出现的&quot;数量&quot;数字只有四类</strong>：<strong>等级、金币、人口（场上棋子数）、星级</strong>。</p>
+<p><strong>两条非数量例外</strong>（只作标签/位置，不按数量使用）：</p>
+<ol>
+<li><strong>阶段/回合编号</strong>（如 3-2）与&quot;连几个回合&quot;：位置标识与计时。</li>
+<li><strong>卡牌费用标签</strong>：<code>1 费</code> / <code>2 费</code> / <code>3 费</code> 这类写法是卡牌费用标签，不按数量使用（卖价算术里的数字服务于金币换算）。<strong>汉字数字不用于费用档</strong>：不写「三费 / 四费 / 五费」，叙述层一律写「低费 / 中费 / 高费」（低费＝最便宜的两档，中费＝中间一档，高费＝最贵的两档）。</li>
+</ol>
+<p><strong>「三件套」是装备体系的固定术语</strong>，指一名单位的成装配置，不按&quot;三&quot;这个件数使用，也不单列装备件数类别。</p>
 <p><strong>本稿故意不写</strong>：血量数值、百分比（含装备百分比）、秒数、棋盘格数/攻击距离、卡池张数、局数、样本条数。这些不是不能查，而是写作约束；需要精确值时请看第 6 节来源表的原始页面。</p>
 <p>&quot;早&quot;这类模糊词在本稿全部落地：</p>
 <ul>
@@ -26,9 +31,9 @@
 </ul>
 <h3>0.3 证据口径（本稿不列对局数、百分比与平均名次数值）</h3>
 <ul>
-<li>结论强度上限仍是 <strong>T3／exploratory_only</strong>：本季只有一个完整 patch，未过 G5 的&quot;多 patch&quot;要求，<strong>全季冻结</strong>。</li>
+<li><strong>证据等级上限仍是 <code>exploratory_only</code></strong>：本季只有一个完整 patch，未过 G5 的&quot;多 patch&quot;要求，<strong>全季冻结</strong>。这是证据分级，不是阵容强度 T0–T3，两者不互相换算。</li>
 <li>本稿<strong>不引用</strong>入库局数、评估切片局数、H1–H3 的平均名次差。理由：它们衡量的是&quot;某变量与名次是否相关&quot;，既不是胜率，也不是装备或站位强度；写进正文只会被当成&quot;实测背书&quot;。</li>
-<li>唯一保留的样本口径常量：样本门 <strong>n ≥ 5,600 局</strong>（用于说明&quot;为什么还是 T3&quot;）。需要审计明细时查 S5，本稿不转述。</li>
+<li>唯一保留的样本口径常量：样本门 <strong>n ≥ 5,600 局</strong>（用于说明&quot;为什么证据等级仍是 <code>exploratory_only</code>&quot;）。需要审计明细时查 S5，本稿不转述。</li>
 <li><strong>&quot;实测&quot;二字的使用条件</strong>：必须同时给出对局数、日期，且口径为平均名次；不满足则只能降为【机制】【机制·多源】【经验】或【待核】。当前正文没有任何条目满足该条件，因此<strong>全文不用&quot;实测&quot;作正面论证</strong>（只用于&quot;本队无实测&quot;这类否定表述）。</li>
 </ul>
 <h3>0.4 「前排」的可执行定义（全文统一，跨文件一致）</h3>
@@ -61,8 +66,8 @@
 </ul>
 <p>---</p>
 <h2>1. 卖牌</h2>
-<p>&gt; 本节标签：<strong>1.1 / 1.2 / 1.3 为【机制】+【机制推演】，1.4 为【机制】，1.5 为【经验】</strong>。</p>
-<h3>1.1 先把卖价规则记死【机制】</h3>
+<p>&gt; 本节标签：<strong>1.1 为【机制·多源】，1.2 / 1.3 为【机制·多源】+【机制推演】，1.4 为【机制】，1.5 为【经验】</strong>。</p>
+<h3>1.1 先把卖价规则记死【机制·多源】</h3>
 <table>
 <tr><th>情况</th><th>卖价</th><th>结论</th></tr>
 <tr><td>1 费卡（任意星级）</td><td>原价退回</td><td><strong>1 费对子放备战席是零成本</strong>，随时可退</td></tr>
@@ -77,7 +82,7 @@
 </ol>
 <p>&gt; 3 星 2 费以上、以及 3 费/4 费升星后的具体回收价，公开页面只写到&quot;少 1 金&quot;这一档，<strong>更高费的精确值本稿标不确定</strong>（见第 5 节 U2）。</p>
 <h3>1.2 五个卖牌触发器（带阈值）</h3>
-<p><strong>【机制】利息断点</strong>：每持有 10 金，回合结束多 1 金利息，50 金封顶 5 金。所以 49 金和 40 金收益完全一样。</p>
+<p><strong>【机制·多源】利息断点</strong>：每持有 10 金，回合结束多 1 金利息，50 金封顶 5 金。所以 49 金和 40 金收益完全一样。</p>
 <ul>
 <li><strong>触发器 A（最高优先级）</strong>：回合结束前，金币数是 9 / 19 / 29 / 39 / 49 这种&quot;差 1 金到下一档&quot;，<strong>卖掉一张备战席散卡补到 10 / 20 / 30 / 40 / 50</strong>。花 1 金买回 1 金利息，本金不亏，还多拿利息。</li>
 <li>反过来：<strong>绝对不要</strong>为了凑到 51 金去卖牌。50 金以上利息不再增长，多出来的 1 金没有任何收益。</li>
@@ -187,7 +192,7 @@
 <li>不做棋子强弱排名：本节只讲&quot;什么条件下出什么&quot;，不讲&quot;谁更强&quot;。</li>
 </ul>
 <h3>3.1 主 C 三件套</h3>
-<p><strong>① 本节作用</strong>：决定&quot;先合哪件、什么时候停手&quot;。三件套指一名单位可携带的成装件数（装备件数属 0.2 允许数字），本节不判定哪个主 C 值得投资。</p>
+<p><strong>① 本节作用</strong>：决定&quot;先合哪件、什么时候停手&quot;。「三件套」是固定术语（见 0.2），不按件数计数，本节不判定哪个主 C 值得投资。</p>
 <p><strong>② 排序依据</strong></p>
 <ol>
 <li><strong>机制必要性（先看伤害来源）</strong>：技能伤害为主 → 必须有「技能暴击」通道（无尽之刃 / 珠光护手 二选一）；普攻与攻速为主 → 必须有攻速或攻击加成通道（鬼索的狂暴之刃 / 海妖之怒 / 死亡之刃 三选一）。缺这条通道，其余件都是加分项而不是骨架。</li>
@@ -270,8 +275,8 @@
 </ul>
 <p>---</p>
 <h2>4. 经济</h2>
-<p>&gt; 本节标签：<strong>4.1 / 4.2 / 4.5 为【机制】，4.3 / 4.4 为【经验】+【机制推演】</strong>。</p>
-<h3>4.1 收入只有三条腿【机制】</h3>
+<p>&gt; 本节标签：<strong>4.1 / 4.2 为【机制·多源】，4.5 为【经验】，4.3 / 4.4 为【经验】+【机制推演】</strong>。</p>
+<h3>4.1 收入只有三条腿【机制·多源】</h3>
 <table>
 <tr><th>来源</th><th>数值</th><th>备注</th></tr>
 <tr><td>基础收入</td><td>1-2 与 1-3 各 2 金；1-4 给 3 金；2-1 给 4 金；<strong>2-2 之后每回合 5 金</strong></td><td>前期少、很快拉平</td></tr>
@@ -284,7 +289,7 @@
 <li><strong>连败和连胜一样值钱</strong>，值钱的是&quot;连&quot;，不是&quot;赢&quot;。&quot;赢一场输一场&quot;是账面上亏得最多的走法——两边的连击奖励你都拿不到。</li>
 <li><strong>连击奖励在野怪回合也发</strong>，所以&quot;带着一段连击进野怪回合&quot;是免费的。</li>
 </ol>
-<h3>4.2 金币换等级：价目表【机制】</h3>
+<h3>4.2 金币换等级：价目表【机制·多源】</h3>
 <p>经验可以用金币直接买，换算是一比一（1 金 = 1 经验这一比例，是本作最干净的一笔兑换）。</p>
 <table>
 <tr><th>目标等级</th><th>需要花多少金币（全靠买）</th></tr>
@@ -297,18 +302,18 @@
 </table>
 <p>&gt; <strong>价目两版并列【待核】</strong>：内部两次记录对&quot;上 4 / 上 5&quot;给出不同值（8 金 / 12 金 与 6 金 / 10 金），S4 页面支持前者。本稿按 S4 保留上表，<strong>不裁决</strong>，登记 U16；上 8 的跳变与结论不受此影响。</p>
 <p><strong>这张表唯一的重点：上 7 到上 8 的价钱跳了一大截。</strong> 所谓&quot;快速上 8&quot;不是一个动作，是一笔要提前两个阶段攒的钱；而&quot;人到了 8 级、钱花光了、刷新都没钱&quot;是这个游戏最经典的死法。</p>
-<p><strong>【机制】刷新价格</strong>：每次刷新 2 金。<strong>50 金 = 25 次刷新</strong>，这就是一次&quot;大 D&quot;的全部弹药。</p>
-<p><strong>【经验】在哪个等级刷</strong>：等级决定商店里出什么费的卡。<strong>7 级是三费卡最多的一档，8 级是四费卡最多的一档</strong>；五费卡从 7 级起就有极小概率露面，但要到 9 级才真正变多。所以：</p>
+<p><strong>【机制·多源】刷新价格</strong>：每次刷新 2 金。<strong>50 金 = 25 次刷新</strong>，这就是一次&quot;大 D&quot;的全部弹药。</p>
+<p><strong>【经验】在哪个等级刷</strong>：等级决定商店里出什么费的卡。<strong>7 级是中费卡最多的一档，8 级是高费卡最多的一档</strong>；最高费卡从 7 级起就有极小概率露面，但要到 9 级才真正变多。所以：</p>
 <ul>
-<li>三费主 C 的阵容，<strong>在 7 级刷</strong>；</li>
-<li>四费主 C 的阵容，<strong>攒钱到 8 级再刷</strong>；</li>
-<li><strong>7 级硬刷四费是本稿明确不建议的行为</strong>——概率低，等于把一局的钱倒进水里。</li>
+<li>中费主 C 的阵容，<strong>在 7 级刷</strong>；</li>
+<li>高费主 C 的阵容，<strong>攒钱到 8 级再刷</strong>；</li>
+<li><strong>7 级硬刷高费是本稿明确不建议的行为</strong>——概率低，等于把一局的钱倒进水里。</li>
 </ul>
 <h3>4.3 节奏表：三条路线，分歧并列【经验】</h3>
 <p><strong>下面这套节点是高分段共识，不是实测数据；不同攻略站的具体说法有出入，本稿并列不裁决。</strong></p>
 <table>
 <tr><th>路线</th><th>关键节点</th><th>说明</th></tr>
-<tr><td><strong>标准节奏（默认项）</strong></td><td>2-1 上 4；2-5 上 5；3-2 上 6；4-1 上 7；4-5 到 5-1 之间上 8</td><td>默认选项，适合大部分四费阵容；<strong>不是强度排序</strong></td></tr>
+<tr><td><strong>标准节奏（默认项）</strong></td><td>2-1 上 4；2-5 上 5；3-2 上 6；4-1 上 7；4-5 到 5-1 之间上 8</td><td>默认选项，适合大部分高费阵容；<strong>不是强度排序</strong></td></tr>
 <tr><td><strong>连败经济（存钱流）</strong></td><td>阶段 2 全程不刷新、不上人口；3-2 才上 6；4-1 上 7 后小 D；5-1 上 8 大 D</td><td>前提是能接受掉血，且<strong>阶段 2 的连败不能被打断</strong></td></tr>
 <tr><td><strong>慢 D（低费三星）</strong></td><td>阶段 2 不升级，3-1 之后在 5 级或 6 级持续刷新，追 1/2 费三星</td><td>与上面两条互斥，开局就要决定</td></tr>
 </table>
@@ -330,7 +335,7 @@
 <li>只差一点血但阵容已经成型（成型阵容的价值高于一两回合血量）；</li>
 <li>单纯&quot;手痒想刷&quot;（刷新 2 金一次，50 金就是 25 次，每次都在赌概率）。</li>
 </ul>
-<h3>4.5 19.2 的经济相关改动（本节最实用的部分）【机制】</h3>
+<h3>4.5 19.2 的经济相关改动（本节最实用的部分）【经验】</h3>
 <table>
 <tr><th>改动</th><th>变化</th><th>打法影响</th></tr>
 <tr><td>Cognitive Overload</td><td>给的金币从 7 金提到 <strong>11 金</strong></td><td>见到就拿，这是 19.2 最直接的一笔现金流</td></tr>
@@ -345,7 +350,7 @@
 <tr><td>Star Power 强化</td><td><strong>临时禁用</strong>，官方称之后重做后再上</td><td><strong>已过期</strong>：任何依赖它的经济路线暂时作废</td></tr>
 <tr><td>True Damage B 面</td><td>连败惩罚下调、连败收益上调</td><td>连败流更容易活到收钱那一刻</td></tr>
 </table>
-<p>&gt; 4.5 各行标的【机制】沿自上一版对 S1 的引用；本轮未重新取得 S1 原句，逐条状态见 U15。</p>
+<p>&gt; 4.5 各行原先标【机制】，来源是上一版对 S1 的转述；本轮未重新取得 S1 原句，按 2.4 同一条&quot;缺出处即降级&quot;规则，<strong>整节降为【经验】</strong>，逐条状态见 U15。表中金币数字只作现金流描述，不构成实测背书。</p>
 <h3>4.6 三条口径提醒</h3>
 <ol>
 <li><strong>14 金/回合是理论峰值</strong>，不是平均值，更不是&quot;你应该达到的收入&quot;。</li>
@@ -357,14 +362,14 @@
 <table>
 <tr><th>编号</th><th>不确定的是什么</th><th>缺什么才能补上</th></tr>
 <tr><td>U1</td><td>卖牌对名次的实际影响</td><td>逐局数据（买入/卖出记录），本队无 lobby 数据</td></tr>
-<tr><td>U2</td><td>三费/四费升星后的精确卖价</td><td>公开页面只写到&quot;2 费及以上升星后少 1 金&quot;，更高费未覆盖</td></tr>
+<tr><td>U2</td><td>中费/高费升星后的精确卖价</td><td>公开页面只写到&quot;2 费及以上升星后少 1 金&quot;，更高费未覆盖</td></tr>
 <tr><td>U3</td><td>卖牌与利息断点的收益差（卖 1 张补 1 金到底值多少）</td><td>需要逐局金币曲线；目前只能按机制算账面，无法量化名次收益</td></tr>
 <tr><td>U4</td><td>任何具体站位的强度</td><td>无 lobby/对位数据，2.3 的&quot;站位含义&quot;栏只能标【机制推演】</td></tr>
 <tr><td>U5</td><td>&quot;阶段 4-1 之后必须散开&quot;是否在当前版本仍成立</td><td>只有攻略站经验，无版本内实测</td></tr>
 <tr><td>U6</td><td>上 8 的时点（4-5 还是 5-1）</td><td>攻略站说法冲突，本稿并列；需分版本分段的样本</td></tr>
 <tr><td>U7</td><td>19.2 装备数值的完整基线</td><td>装备源含 19.1 基线成分，冲突行已并列并剔除出装备分</td></tr>
 <tr><td>U8</td><td>技能数值口径</td><td>技能库存在&quot;一致行&quot;与&quot;冲突行&quot;两类，冲突行并列不裁决，校准未完成</td></tr>
-<tr><td>U9</td><td>19.2 之后的强度定论</td><td>入库局数未达样本门（见 0.3）；本季只有一个完整 patch，全季冻结在 T3</td></tr>
+<tr><td>U9</td><td>19.2 之后的强度定论</td><td>入库局数未达样本门（见 0.3）；本季只有一个完整 patch，证据等级全季冻结在 <code>exploratory_only</code>（与阵容强度 T0–T3 无关）</td></tr>
 <tr><td>U10</td><td>Illbeats 后期金币衰减对经济的真实影响</td><td>只有官方数值，无分段实测</td></tr>
 <tr><td>U11</td><td>7 费/解锁类棋子的商店行为细节</td><td>官方说明&quot;解锁后才进商店&quot;，具体概率表未在公开源给出</td></tr>
 <tr><td>U12</td><td>血量阈值</td><td>本稿按写作约束不写血量数字；且血条刻度未校准，危险区判断改用名次/对手强度/阵容完成度三个可观察量</td></tr>
@@ -383,7 +388,7 @@
 <tr><td>S2</td><td>Mobalytics Set 19 站位指南：https://mobalytics.gg/tft/guides/positioning</td><td>站位骨架、侦察、后排威胁清单</td><td>2026-12-16 更新</td></tr>
 <tr><td>S3</td><td>Mobalytics Set 19 技巧页：https://mobalytics.gg/tft/guides/tips-and-tricks</td><td>卖价规则、利息断点卖牌、1 费对子零成本、装备移除工具</td><td>2026-12-16</td></tr>
 <tr><td>S4</td><td>NoxuTFT Set 19 系统表：https://noxutft.com/tft-shop-odds</td><td>基础收入、利息、连击、升级金币价目、刷新价</td><td>2026-12-16 更新</td></tr>
-<tr><td>S5</td><td>本队 harness 既有结论（内部）</td><td>强度上限 T3、样本门口径</td><td>2026-12-17</td></tr>
+<tr><td>S5</td><td>本队 harness 既有结论（内部）</td><td>证据等级上限 <code>exploratory_only</code>、样本门口径</td><td>2026-12-17</td></tr>
 <tr><td>S6</td><td>云顶国服客户端数据快照（chess.js / equip.js，本地快照，抓取 2026-12-16 05:59 UTC）</td><td>2.3 六条技能原文、第 3 节装备文本与合成公式字段、0.4 官方&quot;前 2 排/后 2 排&quot;措辞</td><td>2026-12-15 客户端构建</td></tr>
 </table>
 <p><strong>来源冲突处理</strong>：S3 与 S4 在&quot;连击奖励&quot;的档位上表述一致；S2 与 S3 在&quot;上 8 时点&quot;上属于经验分歧，已在 4.3 并列，<strong>不裁决</strong>；价目一处在 S4 与内部记录之间冲突，已在 4.2 并列并标【待核】（U16）。S5 与外部来源口径不同（平均名次 vs 游戏规则），不构成冲突。</p>
@@ -399,5 +404,5 @@
 <li>19.1d 的相关对照结论不适用（19.1d 已含在 19.2 基线内，不单独对照）。</li>
 <li>上一版的「前排」口径（&quot;坦克占前两排&quot;&quot;最厚的坦克&quot;）作废，统一按 0.4 的 P+F 判定。</li>
 </ol>
-<p><strong>免责</strong>：本稿为 T3 探索级内容。四节正文中，只有标注【机制】的条目有官方/客户端文本层面的确定性；【机制·多源】【机制推演】与【经验】条目均为可执行但未被本队实测验证的打法。请勿把任何条目理解为&quot;这样打胜率更高&quot;。</p>
+<p><strong>免责</strong>：本稿证据等级为 <code>exploratory_only</code>（探索级）；阵容强度 T0–T3 是另一套符号，本稿不设强度档。四节正文中，只有标注【机制】的条目有官方/客户端文本层面的确定性；【机制·多源】只有攻略站整理（多源一致但无官方原文）；【机制推演】与【经验】条目均为可执行但未被本队实测验证的打法。请勿把任何条目理解为&quot;这样打胜率更高&quot;。</p>
 </body></html>

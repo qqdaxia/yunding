@@ -30,10 +30,10 @@
 | M5 | `items` 空值表示 | 写入 `''`，DuckDB 读成 NULL（**302,812 行**）；`items=''` 过滤 0 命中 | 用"有无行"表达：无装备 = 0 行 + `item_n=0`，**禁止空串哨兵** | 任何 join/过滤静默漏 43.2% 单位行 |
 | M6 | `rarity` / `tier_current` / `tier_total` | raw 有，快照**全部丢弃** | 落 `rarity_raw`、`tier_current`、`tier_total` | 费用/档位不可用；`style`（0–5）与 `tier_current`（0–7）是**两种刻度**，二者以 0 违例满足 `style=0 ⟺ tier_current=0`，但非零段数值不同，不能互相替代 |
 | M7 | 抓取时间（知识时间） | 任何表、`manifest.json`（223 条，仅 path/bytes/sha256）都**没有 captured_at** | 新增 `dim_capture_batch` + 事实表 `captured_at`/`capture_batch_id` | 无法做 as-of 查询；改数后无法证明"当时看到的是哪一版" |
-| M8 | 未解析实体 | 94 个 `character_id` 中 **2 个**（`DA_19_Ahri` 11,508 行、`DA_Seraphine19_Indie` 9,885 行）在 `dim_tft_unit.name_en` 无对应；1 个装备占位 `TFT_Emblem_CHANGEME`（2,484 槽） | `unit_key/item_key` 置 NULL + 进 `key_quarantine`，**禁止按名称猜合并** | 这两个 id 实测 `rarity=1/3`（2 费/4 费档），而 dim 里的同名实体 `DA_Ahri19`/`DA_SeraphineIndie19` 是 4 费/2 费——按名称合并会把不同费用档并成一个 |
-| M9 | 文档与文件不一致 | `match_semantics_audit.md` §2 的 `DESCRIBE` 输出含 `dt` 列，**实际 4 张 CSV 都没有 `dt` 列** | 以文件为准；v2 用 `captured_at`/分区目录表达批次 | 下游按 `dt` 过滤会直接报列不存在 |
+| M8 | 未解析实体 | 94 个 `character_id` 中 **2 个**（`DA_19_Ahri` 11,508 行、`DA_Seraphine19_Indie` 9,885 行）在 `dim_tft_unit.name_en` 无精确键；1 个装备占位 `TFT_Emblem_CHANGEME`（2,484 槽） | `unit_key` 按 `dim_tft_lineup_unit_alias` 补、`cost` 按 D47 带 `cost_source`；仍进 `key_quarantine`，`reason=key_unresolved` | 是**键解析**问题，不是费用值问题：两个 id 的 `rarity` 分别为 3/1（4 费/2 费），alias 指向的实体 cost 也是 4/2，**三源一致**（D47） |
+| M9 | 读取参数造成的假列 | `match_semantics_audit.md` §2 的 `DESCRIBE` 输出含 `dt` 列，**实际文件没有 `dt` 列** | v2 用 `captured_at`/分区目录表达批次；读旧 CSV 一律 `hive_partitioning=false` | `read_csv_auto` 默认开启 hive 分区，会从目录名 `dt=…` 生成虚拟 `dt`，被误读成 schema 漂移 |
 | M10 | 快照 schema 漂移 | `dt=2026-12-16/matches.csv` 无 `source` 列，`dt=2026-12-17` 有 | 契约固定列集 + `schema_version`；旧快照只读归档 | 跨快照 union 会静默错位/缺列 |
-| M11 | 费用特征的静默缺失 | `src/model_v2.py` 用 `name_en ⋈ dim_tft_unit.cost`，只覆盖 **679,552/700,945（97.0%）**；未解析单位 cost 为 NaN，`groupby.sum()` 默认跳过（`mean_cost` 另以 0 填充） | 聚合必须同时给 `cost_unresolved_n`，NULL 标 NULL、不标 0 | 费用和 / 费用×星级系统性低估，且漏的恰是 2 费与 4 费变体 |
+| M11 | 费用补全无溯源标记 | 现行 `src/model_v2.py` 已按 `name_en` → `dim_tft_lineup_unit_alias` 补全，unresolved=0（21,393 行走 alias，值 4/2 与 rarity、ddragon 一致）；**但不记录 cost 来源** | D47：加 `cost_source`/`cost_ref`；未解析保持 NULL 并计 `cost_unresolved_n` | 无法区分"dim 实测"与"别名/推断"；别名表一改就查不出哪些行被动过 |
 
 ### 0.3 仍然缺的字段（源里就没有，v2 不编造）
 
@@ -70,6 +70,10 @@
 | traits.csv | 849,716 | `match_id, puuid, placement, trait, num_units, style` |
 
 派生规模（本次实测，非引用）：装备槽 **1,013,715**；有装备单位 **398,133**；三件套单位 **282,674**；同名装备重复单位 **31,347**；同名棋子 **2,813 人**；`units_n=0` 且无羁绊行 **69 人**（同时无 unit 行）。
+
+**`dt` 是虚拟列（M9 更正）**：`read_csv_auto('…/dt=2026-12-17/participants.csv')` 默认 `hive_partitioning=true`，会从目录名生成 `dt` 列——实测默认 **11 列**、加 `hive_partitioning=false` 后 **10 列**，与文件表头一致。文件本身（含 `dt=2026-12-20`）都没有 `dt` 列，因此这是**读取参数问题，不是 schema 漂移**；读旧 CSV 一律显式 `hive_partitioning=false`。
+
+**12-20 快照已变化（不在本文基线内，仅登记）**：`participants` 去掉 `total_damage`、加 `time_eliminated`；`units` 加 `unit_seq`/`item_n`；新增 `items.csv`（`match_id,puuid,unit_seq,item_slot,item`）；`traits`/`matches` 未变。因此"只能从 raw 拿"的范围缩小为 `win`、`rarity`、`tier_current`、`tier_total`、`gameCreation`、`platform` 六项（与 `model_v2_fieldmap.md` C2 一致）。
 
 ### 1.2 raw 字段可用性（`raw/matches.json`，当前 11,464 局；§中标注"快照子集"的按 10,443 局复算）
 
@@ -208,7 +212,9 @@ PK `(game,platform,match_id,puuid)`；FK → `fact_match`。
 | `unit_key` | VARCHAR(64) | `dim_tft_unit.name_en → unit_key` | 可空；未解析进 quarantine |
 | `star` | SMALLINT | raw `tier` | 1–4（4 星 139 行不得丢） |
 | `rarity_raw` | SMALLINT | raw `rarity` | 0–4（实测）；**≠ cost** |
-| `cost` | SMALLINT | `dim_tft_unit.cost` | 1/2/3/4/5/7；未解析为 NULL |
+| `cost` | SMALLINT | `dim_tft_unit.cost` → alias → rarity（D47） | 1/2/3/4/5/7；仍无证据为 NULL |
+| `cost_source` | VARCHAR(12) | D47 溯源标记 | NOT NULL；∈ `dim_exact/alias/rarity/none`，与 `cost` 空值一一对应 |
+| `cost_ref` | VARCHAR(120) | 溯源明细 | 如 `dim_tft_lineup_unit_alias:DA_19_Ahri`、`rarity:3` |
 | `is_shop` | BOOLEAN | dim | 可空 |
 | `item_n` | SMALLINT | `len(itemNames)` | 0–3 |
 | `quality_flags` | VARCHAR(200) | | 如 `unit_unresolved` |
@@ -324,11 +330,11 @@ WHERE patch_id = 'tft:19.2'
 
 | 实体 | raw id | 行数 | 判定 | 处置 |
 |---|---|---|---|---|
-| unit | `DA_19_Ahri` | 11,508 | dim 只有 `DA_Ahri19`（4 费）；本 id `rarity=1`，按实测 `rarity→cost` 映射落 2 费档 | quarantine，`reason=alias_candidate`，**不合并** |
-| unit | `DA_Seraphine19_Indie` | 9,885 | dim 只有 `DA_SeraphineIndie19`（2 费）；本 id `rarity=3`，按同一映射落 4 费档 | 同上 |
-| item | `TFT_Emblem_CHANGEME` | 2,484 槽 | Riot 占位符，非真实装备 | `reason=placeholder`，`item_key=NULL` |
+| unit | `DA_19_Ahri` | 11,508 | 实测 `rarity=3`（4 费档）；`dim_tft_unit` 无精确键，alias 指向 `tft:u:100572`（阿狸，cost 4） | 按 D47 补 `cost=4, cost_source='alias'`；quarantine 保留，`reason=key_unresolved` |
+| unit | `DA_Seraphine19_Indie` | 9,885 | 实测 `rarity=1`（2 费档）；alias 指向 `tft:u:100636`（萨勒芬妮，cost 2） | 按 D47 补 `cost=2, cost_source='alias'`；同上 |
+| item | `TFT_Emblem_CHANGEME` | 2,484 槽 | Riot 占位符，非真实装备 | `reason=placeholder`，`item_key=NULL`（无费用可补） |
 
-> 这两条必须写进偏差登记：**名称词序相近但费用档不同，属不同实体或未拆分变体，自动合并会污染费用特征。**
+> **更正（2026-12-20，依据 `docs/model_v2_fieldmap.md` §5.4/§7 与本次复核）**：本表早先版本把两个 id 的 `rarity` 写反了（误作 1/3），据此得出"按名称合并会污染费用"的结论**不成立**。实测 `DA_19_Ahri` rarity=3→4 费、`DA_Seraphine19_Indie` rarity=1→2 费，与 alias 目标实体的 cost（4/2）以及 ddragon 完全一致。因此这两条是**键解析缺口**（dim 无 `api_name` 精确行），不是费用档冲突；quarantine 仍需保留以守住"dim 无精确键"这条契约，但不再以"费用会被污染"为理由。见 D47。
 
 ---
 
@@ -403,7 +409,7 @@ WHERE patch_id = 'tft:19.2'
 
 ### 7.3 现在拿不到 / 只能从 raw 拿
 
-- **只能从 raw 拿（CSV 已永久丢失）**：`unit_seq`、`raw_seq`、`rarity`、`tier_current`、`tier_total`、`time_eliminated`、`win`、`players_eliminated`、`gameCreation`、`platform`。
+- **在 12-17 基线上只能从 raw 拿**：`unit_seq`、`raw_seq`、`rarity`、`tier_current`、`tier_total`、`time_eliminated`、`win`、`players_eliminated`、`gameCreation`、`platform`。12-20 快照已补 `unit_seq`/`time_eliminated`/`item_n`/`item_slot`，但仍缺 **`win`、`rarity`、`tier_current`、`tier_total`、`gameCreation`、`platform`、`raw_seq`** 七项，v2 装载仍以 raw 为准。
 - **raw 也没有**：强化、单位血量/伤害/击杀、站位、合成顺序、逐回合经济、对位、段位。
 - **raw 有但明确不入模**：`companion`（装饰）、`riotIdGameName/Tagline`（隐私）、`missions.PlayerScore2`（语义未公开）、`unit.name`（实测空串）、`endOfGameResult`（全部 GameComplete，无信息量）。
 
@@ -488,6 +494,7 @@ fact_match ─1:N─> fact_participant ─1:N─> fact_unit_slot ─1:N─> fact
 - 同名装备重复发生在 **31,347 个单位**上，所以 `item_slot_n` 与 `item_unit_n` 都不能替代"去重装备件数"；需要去重时必须用 `count(distinct item_key)`。
 - 任何 item 指标必须声明 `denominator ∈ {slot, unit}`，写入结果表的 `metric_unit` 字段。审计口径：按槽位计会把 19.2 切片虚增 **20,396 槽（3.25%）**，单件最高 +18.97%（`DA_ProtectorsVow` −2,449），见 `match_semantics_audit.md` §5.1。
 - `src/audit.py` 已经同时算了 `islot` 与 `iunit` 两套，v2 只是把它们变成稳定字段，不改算法。
+- **D48（口径敏感性，必读）**：同一假设 H2 在两种装备口径下结论强度差 5.6 倍——槽位口径 Δ=**−0.1009** [−0.1188,−0.0823]，去重装备名口径仅 **−0.0180** [−0.0310,−0.0049]；**82% 的效应来自同名装备重复计槽**。因此 item 类指标必须同时报 slot 与 dedup 两套，且不得仅凭槽位版 Δ 宣称"三件套更强"。详见 §12.2。
 
 ### 8.4 聚合 SQL（已在本机对 10,443 局跑通）
 
@@ -564,9 +571,11 @@ LEFT JOIN iagg_dupe d ON d.game=p.game AND d.platform=p.platform AND d.match_id=
 LEFT JOIN tagg      t ON t.game=p.game AND t.platform=p.platform AND t.match_id=p.match_id AND t.puuid=p.puuid;
 ```
 
-实测输出（10,443 局子集）：83,544 行；`sum(item_slot_n)=1,013,715`；`sum(item_unit_n)=398,133`；`sum(item_dupe_unit_n)=31,347`；`sum(full_item_n)=282,674`；`sum(units_n)=700,945`；`sum(trait_rows)=750,811`；`sum(trait_active_n)=512,613`；`sum(cost_sum)=2,243,333`；`sum(cost_unresolved_n)=21,393`；`sum(special_cost7_n)=14,607`；`max(cost_max)=7`；`units_n=0` 的 69 行全部保留。
+实测输出（10,443 局子集，D47 落地后）：83,544 行；`sum(item_slot_n)=1,013,715`；`sum(item_unit_n)=398,133`；`sum(item_dupe_unit_n)=31,347`；`sum(full_item_n)=282,674`；`sum(units_n)=700,945`；`sum(trait_rows)=750,811`；`sum(trait_active_n)=512,613`；`sum(cost_sum)=2,309,135`；`sum(cost_unresolved_n)=0`；`sum(special_cost7_n)=14,607`；`max(cost_max)=7`；`units_n=0` 的 69 行全部保留；`cost_source` 分布 = `dim_exact 679,552 + alias 21,393 + rarity 0 + none 0`。
 
-注：`cost_sum`/`cost_max` 只在 `unit_key` 解析成功时非空，因此**必须同时给 `cost_unresolved_n`**，否则 3.05% 的单位会把费用和静默压低；`special_cost7_n` 对应 4 个 7 费特殊单位（`smeech/rakan/sona/baronnashor`），PREREG 要求它们在语义核实前按特殊档单列。
+对照：D47 之前（cost 不补）`sum(cost_sum)=2,243,333`、`cost_unresolved_n=21,393`，即 21,393 行 alias 单位贡献 **65,802** 费用。两版行数完全相同，差异只在 `cost` 与来源标记。
+
+注：`cost_sum`/`cost_max` 只在有费用来源时非空，因此**必须同时给 `cost_unresolved_n`**；`special_cost7_n` 对应 4 个 7 费特殊单位（`smeech/rakan/sona/baronnashor`），PREREG 要求它们在语义核实前按特殊档单列。
 
 ### 8.5 泄漏与可用性边界（写死）
 
@@ -574,7 +583,7 @@ LEFT JOIN tagg      t ON t.game=p.game AND t.platform=p.platform AND t.match_id=
 2. `time_eliminated`、`last_round` 与 `placement` 近同义（前者均值 2,217.7→1,533.4s 严格单调；后者在现有模型里一进特征就把 MAE 从 0.9855 压到 0.6433），**不得作解释变量或模型特征**，只作描述与分层。
 3. `total_damage_to_players` / `players_eliminated` 恒 0，**不得入模**。
 4. `win_top4` 是 `placement` 的确定性函数，**不得与 `placement` 同时作为因变量**；top4 只作同号佐证（与团队主指标规范一致）。
-5. 统计门：单 patch n≥5,600 且 ≥2 个完整 patch；19.2 只有 1 个完整 patch → 一律 `exploratory_only`，上限 T3。
+5. 统计门：单 patch n≥5,600 且 ≥2 个完整 patch；19.2 只有 1 个完整 patch → 证据等级上限 `exploratory_only`；发布级上限观察。
 6. H2/H3 的 `verdict` 已置 `unit_invalid`（D41/D42）。v2 不复活旧的行级口径；复测只能走 H2b/H3b（`player-match`，每臂每玩家-局最多计 1 次）。
 
 ### 8.6 一致性对拍
@@ -591,7 +600,7 @@ LEFT JOIN tagg      t ON t.game=p.game AND t.platform=p.platform AND t.match_id=
 |---|---|---|---|
 | `units_n` | 人口 | `feat_board_v2.units_n` | 同名同义 |
 | `level` / `gold_left` | 终局等级 / 剩余金币 | 同名 | 同名同义 |
-| `total_cost` / `max_cost` / `mean_cost` | 用 `name_en ⋈ dim.cost` 求和 | `cost_sum` / `cost_max` / `cost_sum/units_n` | **现状静默漏 21,393 行未解析单位（3.05%）→ 费用和系统性低估**；v2 必须同时给 `cost_unresolved_n` |
+| `total_cost` / `max_cost` / `mean_cost` | `name_en` 精确命中，未命中走 alias 补全 | `cost_sum` / `cost_max` / `cost_sum/units_n` | alias 覆盖 21,393 行、unresolved=0（值 4/2 与 rarity 一致）；但现行**无 `cost_source`**，v2 按 D47 逐行标来源 |
 | `n5` / `n4` / `n3` | 按 cost 计数 | `n_cost5` / `n_cost4` / `n_cost3`（建议新增） | cost=7 的 4 个特殊单位不属 5 费，需单列 `special_cost7_n` |
 | `n_3star` / `n_2star` / `star_sum` | `tier>=3` / `tier==2` / Σtier | `star3_n` / `star2_n` / `star_sum` | 4 星 139 行需保留，`tier>=3` 把 4 星并入三星 |
 | `cost_star` | Σ cost×tier | `cost_star_sum`（建议新增） | 未解析单位的 cost 为 NULL，会静默变 0 |
@@ -607,7 +616,8 @@ LEFT JOIN tagg      t ON t.game=p.game AND t.platform=p.platform AND t.match_id=
 
 两条由此暴露的口径风险（本次实测，非推测）：
 
-- **`total_cost` 低估**：`dim_tft_unit.name_en` 只覆盖 679,552/700,945 个单位（97.0%），`DA_19_Ahri` 与 `DA_Seraphine19_Indie` 共 21,393 行 cost 为 NULL；现有实现里 `groupby.sum()` 默认跳过 NaN（`mean_cost` 用 0 填充），两种写法都让这部分单位不计费用，而它们恰是低/高费变体。
+- **费用来源不可审计**（不是数值算错）：alias 补全的 21,393 行值正确（4/2 与 raw `rarity`、ddragon 三源一致），但现行实现不记录 `cost_source`；alias 表一改、或出现新 id，就无法判断某行费用是 dim 实测还是补的。D47 要求逐行标记，`cost_unresolved_n` 只在 `cost_source='none'` 时计数（本次装载为 0）。
+- **`rarity` 只能推 0–3 档**：实测 `rarity 4` 同时覆盖 5 费与 4 个 7 费特殊单位，所以 D47 的 `rarity` 推断只允许 rarity 0–3（→1/2/3/4 费），rarity=4 必须走 `dim_exact`/`alias`，否则落 `none`。
 - **`last_round` 是泄漏变量**：现有实现的对照 `D1_leak_lastround` MAE **0.6433**，明显优于不含它的 `M1_gbdt` **0.9855**，这正说明 `last_round` 与名次近乎同义。v2 把它留在 `fact_participant` 只作描述，**不得进模型特征**（与 `time_eliminated` 同一条规则）。
 
 ---
@@ -689,11 +699,13 @@ ANTI JOIN v2_tft.fact_unit_slot u USING (game, platform, match_id, puuid);
 ```
 
 ```sql
--- 6) 未解析实体必须有 quarantine 记录
+-- 6) 溯源完整（D47）：alias 行必须指回别名表；none 行必须有 quarantine
 SELECT count(*) FROM v2_tft.fact_unit_slot u
-WHERE u.unit_key IS NULL AND NOT EXISTS (
-  SELECT 1 FROM v2_tft.key_quarantine q
-  WHERE q.game=u.game AND q.etype='unit' AND q.raw_id=u.character_id_raw);  -- 0
+WHERE (u.cost_source = 'alias'
+       AND (u.cost_ref IS NULL OR u.cost_ref NOT LIKE 'dim_tft_lineup_unit_alias:%'))
+   OR (u.cost_source = 'none' AND NOT EXISTS (
+        SELECT 1 FROM v2_tft.key_quarantine q
+        WHERE q.game=u.game AND q.etype='unit' AND q.raw_id=u.character_id_raw));  -- 0
 ```
 
 ```sql
@@ -705,7 +717,7 @@ SELECT (SELECT count(*) FROM (SELECT match_id,puuid,character_id,tier,items
         FROM v2_tft.fact_unit_slot GROUP BY ALL HAVING count(*)>1)) AS new_key_dup;  -- 861 | 0
 ```
 
-验收通过线（下列数字均已在内存库端到端复算）：第 1 项 = `10443 / 83544 / 700945 / 1013715 / 849716 / 0`；第 2–4、6 项 = 0；第 5 项 = 69（全部 `units_n=0`）；第 7 项 = `861 | 0`；`v1_compat.units` 与旧 `units.csv` 多重集差异 = 0，`eval.py` 双跑哈希一致。
+验收通过线（8 项，2026-12-20 D47 落地后在内存库全量重跑）：1) 行数 = `10443 / 83544 / 700945 / 1013715 / 849716 / 0`；2) 名次闭合 = 0；3) 语义约束 = 0；4) 槽位完整 = 0；5) 无单位参与者 = 69（全部 `units_n=0`）；6) 溯源 = 0；7) 唯一化 = `861 | 0`；8) `v1_compat.units` 与旧 `units.csv` 多重集差异 = 0。**本次 8/8 全过**；`eval.py` 双跑哈希一致另由 S5 负责。
 
 ---
 
@@ -722,6 +734,34 @@ SELECT (SELECT count(*) FROM (SELECT match_id,puuid,character_id,tier,items
 | Q7 | 19.1 是否补 `captured_at` | 回填（ledger/mtime）／留空 | 回填并标 `captured_at_backfilled`，不做静默默认 |
 | Q8 | 缺的两份输入文档 | `math_model_enhancement_plan.md`、`papers_data_survey.md` | 请确认是否另有存放位置；本文未引用其内容 |
 | Q9 | 与 `src/model_v2.py` 的字段对齐 | A. 消费端加 7 个派生列（本文）／B. 全部塞进核心视图 | A；并请模型侧确认 `n_active_traits` 是否改为排除 unique（现含 unique，与 `eval.py` 口径不一致） |
+
+---
+
+## 12. 决策记录
+
+### 12.1 D47（2026-12-20）费用缺失可按 alias 补，但必须带溯源
+
+| 项 | 内容 |
+|---|---|
+| 背景 | `dim_tft_unit` 无精确键的 2 个 unit id 共 21,393 行（12-17 口径 3.05%；12-20 口径 23,365 行 ≈ 3.035%，见 `model_v2_fieldmap.md` §3） |
+| 决策 | **允许**按 `dim_tft_lineup_unit_alias` 补 `cost`；alias 也无记录时**允许**按 raw `rarity` 推断 |
+| 强制 | 每行必须写 `cost_source` 与 `cost_ref`；`cost_source='none'` 时 `cost` 必须为 NULL（DDL CHECK 强制） |
+| 值域 | `dim_exact`（`dim_tft_unit.name_en` 精确命中）/ `alias`（别名表）/ `rarity`（`rarity→cost` 实测映射）/ `none` |
+| 禁止 | 无标记填满（`fillna(0)`、`sum()` 静默跳过）、按名称模糊匹配、把未解析写成 0 或 -1 |
+| 计数 | `cost_unresolved_n = count(cost_source='none')`；任何费用聚合必须同列报出 |
+| 现状 | 两个 id 的 alias 费用（4/2）、raw `rarity`（3/1）、ddragon 三源一致 → D47 落地后 unresolved 应为 0，但 `cost_source` 全为 `alias`，可逐行审计 |
+| 与 M8 的关系 | `key_quarantine` 记录**保留**（dim 无精确键是契约缺口），`reason` 改为 `key_unresolved`，不再以"费用会被污染"为由 |
+
+### 12.2 D48（2026-12-20）H2 槽位口径敏感性，不改变判定
+
+| 项 | 内容 |
+|---|---|
+| 事实 | 槽位口径 Δ=**−0.1009** [−0.1188,−0.0823]（n_a/n_b=59,555/29,889）；去重装备名口径 Δ=**−0.0180** [−0.0310,−0.0049]（59,236/39,188） |
+| 机制 | 202,865 个单位有 ≥3 槽，其中 **21,489 个去重后不足 3 件**；`slot=2` 的 36,173 个单位里 914 个去重后只有 1 件；B 臂 +31% |
+| 结论 | **82% 的效应量来自同名装备重复计槽**，不是"三件套更强" |
+| 判定 | H2 维持 `unit_invalid`（D41）；该发现**加强**而非推翻原判定 |
+| 对 v2 的要求 | `fact_item_slot` 必须能同时产出两套计数：`item_slot_n`（槽位）与 `count(distinct item_key)`（去重名）；报告强制披露两套 |
+| 来源 | `docs/model_v2_fieldmap.md` §4、C3、V3 |
 
 ---
 
@@ -777,3 +817,4 @@ PY
 | 日期 | 版本 | 变更 |
 |---|---|---|
 | 2026-12-20 | v2.0-draft | 首版：6 张事实表 + 2 张支撑表 + quarantine + 兼容视图；M1–M10 必须修清单；items 双计数接口；CSV→v2 映射与 S0–S7 迁移；未执行任何建库 |
+| 2026-12-20 | v2.0-draft.2 | 按 `model_v2_fieldmap.md` 复核：①更正 §6.4 两个 id 的 rarity（Ahri=3/4 费、Seraphine=1/2 费）并把 M8 理由改为"键解析"；②M9 降级为 DuckDB hive 虚拟列（`hive_partitioning=false`）；③新增 D47（`cost_source`/`cost_ref`，alias 可补费用但必须溯源）与 D48（H2 槽位 −0.1009 vs 去重名 −0.0180，82% 效应来自重复计槽）；④M11 改写为"补全无溯源"；⑤DDL 加 2 列，内存库全量重跑 **8/8 验收通过** |

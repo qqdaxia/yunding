@@ -48,9 +48,13 @@ def main():
     rows = list(csv.DictReader(open(SRC, encoding='utf-8', newline='')))
     checks = {'rows': len(rows), 'sum_ok': 0, 'avg_ok': 0, 'top4_ok': 0}
     out = []
+    tight_by_id = {}
     for r in rows:
         dist = {int(d['ranking']): int(d['count']) for d in json.loads(r['dist_json'])}
         n = sum(dist.values())
+        tight_by_id[r['compId']] = max(
+            math.ceil(sum(sorted(dist.values(), reverse=True)[:k]) / k)
+            for k in range(1, SEATS_PER_GAME + 1))
         if n == int(r['sampleCount']):
             checks['sum_ok'] += 1
         mean = sum(k * v for k, v in dist.items()) / n
@@ -76,7 +80,12 @@ def main():
                         x['count_semantics'], x['games_lower_bound'], x['games_upper_bound'],
                         x['avg_placement'], x['top4_rate'], x['tier'], x['snapshot_time'], x['source']])
     top = max(out, key=lambda x: x['games_lower_bound'])
+    top_tight = max(out, key=lambda x: tight_by_id[x['comp_id']])
     meeting = [x for x in out if x['games_lower_bound'] >= TEAM_N_GAMES]
+    proven_below = [x for x in out if x['sample_count'] < TEAM_N_GAMES]
+    indeterminate = [x for x in out if x['sample_count'] >= TEAM_N_GAMES]
+    proven_meeting = [x for x in out if x['games_lower_bound'] >= TEAM_N_GAMES]
+    indeterminate.sort(key=lambda x: -x['sample_count'])
     meta = {'source': 'dataj.cc', 'sha256': hashlib.sha256(raw).hexdigest(), 'bytes': len(raw),
             'snapshot_time': rows[0]['snapshot_time'], 'version_label': rows[0]['gameVersion'],
             'rows': len(rows),
@@ -89,25 +98,45 @@ def main():
                 'team_n_games': TEAM_N_GAMES,
                 'comps_meeting': len(meeting),
                 'comps_total': len(out),
-                'statement': f'33 套没有一套达到 5,600 局；按 games_lower_bound（下限）最高为'
-                             f'{top["name"]} {top["games_lower_bound"]:,} 局'
-                             f'（sampleCount {top["sample_count"]:,}）。',
+                'comps_proven_below': len(proven_below),
+                'comps_indeterminate': len(indeterminate),
+                'comps_proven_meeting': len(proven_meeting),
+                'statement': f'33 套三态：{len(proven_below)} 套可证低于 5,600；'
+                             f'{len(indeterminate)} 套区间覆盖 5,600、不可判定；'
+                             f'{len(proven_meeting)} 套可证达标。'
+                             f'games_lower_bound 最大 {top["games_lower_bound"]:,}（{top["name"]}）；'
+                             f'分布紧下界最大 {tight_by_id[top_tight["comp_id"]]:,}（{top_tight["name"]}）。',
                 'max_games_lower_bound': {'comp_id': top['comp_id'], 'name': top['name'],
                                           'sample_count': top['sample_count'],
                                           'games_lower_bound': top['games_lower_bound']},
+                'max_tight_lower_bound': {'comp_id': top_tight['comp_id'], 'name': top_tight['name'],
+                                          'sample_count': top_tight['sample_count'],
+                                          'tight_lower_bound': tight_by_id[top_tight['comp_id']]},
+                'indeterminate_comps': [{'comp_id': x['comp_id'], 'name': x['name'],
+                                         'sample_count': x['sample_count'],
+                                         'games_lower_bound': x['games_lower_bound'],
+                                         'tight_lower_bound': tight_by_id[x['comp_id']],
+                                         'games_upper_bound': x['games_upper_bound']}
+                                        for x in indeterminate],
             },
             'checks': checks,
             'caveats': ['非官方站，无 game 显式字段',
                         '版本只认「时间窗内」；标签 19.2 与官方 19.19.3 的对应未证，不得写成官方版本数据',
                         'sampleCount 已核为人次（player_seats），不得当对局数 n 使用',
-                        f'样本门槛：33 套下限最高 {top["games_lower_bound"]:,} 局 < {TEAM_N_GAMES:,}，'
-                        '本站不足以支撑任何达门槛结论',
+                        f'样本门槛三态（D46）：{len(proven_below)} 套可证低于 5,600；'
+                        f'{len(indeterminate)} 套区间覆盖 5,600、不可判定；'
+                        f'{len(proven_meeting)} 套可证达标。下限最高 {top["games_lower_bound"]:,}'
+                        f'（ceil(S/8)）／{tight_by_id[top_tight["comp_id"]]:,}（分布紧下界），'
+                        '均不是上限；不得写「实际不足 5,600」。',
                         '座位级 CI 已删（invalid_seat_level）',
                         '站点自标「数据范围 高分段」，非全分段口径'],
             'status': 'EXTERNAL_PASS' if checks['sum_ok'] == len(rows) else 'EXTERNAL_FAIL'}
     json.dump({'meta': meta, 'rows': out}, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('DATAJ', meta['status'], checks, 'hash', meta['sha256'][:16],
-          '| max_lower', top['name'], top['games_lower_bound'], '| meeting', len(meeting))
+          '| max_lower', top['name'], top['games_lower_bound'],
+          '| max_tight', top_tight['name'], tight_by_id[top_tight['comp_id']],
+          '| meeting', len(meeting))
+
     return 0 if meta['status'] == 'EXTERNAL_PASS' else 1
 
 

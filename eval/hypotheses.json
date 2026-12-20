@@ -27,7 +27,9 @@
   ],
   "avg_a": 4.4858,
   "avg_b": 4.5866,
-  "gate_met": true,
+  "gate_met": false,
+  "gate_met_published_record": true,
+  "gate_met_note": "发布时按棋子行聚合记为 true；按 D41 撤为 unit_invalid，gate_met 置 false；点估计与 CI 未改",
   "unit": "player-match",
   "verdict": "unit_invalid"
  },
@@ -43,7 +45,9 @@
   ],
   "avg_a": 4.3974,
   "avg_b": 5.3217,
-  "gate_met": true,
+  "gate_met": false,
+  "gate_met_published_record": true,
+  "gate_met_note": "发布时按棋子行聚合记为 true；按 D42 撤为 unit_invalid，gate_met 置 false；点估计与 CI 未改",
   "unit": "player-match",
   "verdict": "unit_invalid"
  },

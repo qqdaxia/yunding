@@ -4,7 +4,7 @@ table{border-collapse:collapse;width:100%;margin:8px 0 22px;font-size:14px}th,td
 th:first-child,td:first-child{text-align:left}th{background:#f6f6f6}.note{color:#666;font-size:13px}
 .banner{background:#fff4e5;border-left:4px solid #e8912d;padding:12px 14px;margin:14px 0}code{background:#f4f4f4;padding:1px 4px}</style>
 <h1>云顶之弈 Set 19 首轮数据报告</h1>
-<div class="banner"><b>判定：exploratory_only（样本门已过；单 patch 不满足 G5，上限 T3）</b>｜样本 7489 局，发布门槛 5600 局；主口径只含 Riot match-v1 官方记录，已排除外站 0 局（敏感度另列）。</div>
+<div class="banner"><b>判定：exploratory_only（样本门已过；单 patch 不满足 G5）｜证据等级上限 exploratory_only；发布级上限观察</b>｜样本 7489 局，发布门槛 5600 局；主口径只含 Riot match-v1 官方记录，已排除外站 0 局（敏感度另列）。</div>
 <p><b>口径</b>：游戏 tft｜平台 kr｜补丁 19.2（按 game_datetime 换 CST 推断，接口不给版本号）｜全量 patch 分布 19.1 3975 局｜19.2 7489 局｜数据日期 2026-12-20｜主口径来源 Riot TFT match-v1（排位 queue 1100），7489 局｜结果哈希 <code>953c48c711c97974</code>。</p>
 <p class="note">平均名次越低越好。区间为按对局聚类的自助法（B=2000，seed=20261216）；前四率区间为 Wilson。两者都只回答「这个数有多稳」，不回答「用了它会变强」。</p>
 <h2>棋子 · 表现最好（样本≥60）</h2>
@@ -100,7 +100,7 @@ th:first-child,td:first-child{text-align:left}th{background:#f6f6f6}.note{color:
 <li>只有最终棋盘，D 牌过程、站位、经济曲线不在接口内。<code>unit_seq</code> 是 units 数组序号，只用于唯一化，<b>不是站位</b>；<code>item_slot</code> 是装备栏顺序，不是合成顺序。</li>
 <li>伤害（total_damage_to_players）与击杀（players_eliminated）在 raw 中恒 0，已隔离出快照与指标，不作有效字段展示。</li>
 <li>主口径内 54 名参赛者终局无单位行（units_n=0），已保留在参赛者表并计入参赛人数，但不进入棋子/装备统计——不是被 join 丢掉。</li>
-<li>主口径 7489 局（发布门槛 5600）；仅一个完整 patch，G5 不满足，判级 exploratory_only、上限 T3。强度分级 T0–T3 只描述阵容强弱，与证据等级无关。</li>
+<li>主口径 7489 局（发布门槛 5600）；仅一个完整 patch，G5 不满足；证据等级上限 exploratory_only；发布级上限观察。强度分级 T0–T3 只描述阵容强弱，与证据等级无关。</li>
 </ul>
 <h2>门禁</h2><table><tr><th>门</th><th>状态</th><th>说明</th></tr>
 <tr><td>G2 样本量</td><td>pass</td><td>7489 / 5600</td></tr>

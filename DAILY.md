@@ -12,7 +12,7 @@ cd /workspace/tft_harness
 看三处：
 1. 输出里有没有 `NEW_VERSION`。有就说明换版本了，当天的快报要重读。
 2. `reports/quick.html` 顶部版本号和分母是否变化。
-3. 质量页 `reports/quality.html` 的 F_patch_mix 是否出现新版本。
+3. 质量页 `reports/quality.html` 的 `F_patch_mix`（CST 口径）是否出现新版本；同页 `F_patch_mix_PT_参照` 行只作历史对照，不可用于口径。
 
 ## 每天一次（建议 03:30，或手动）
 ```bash

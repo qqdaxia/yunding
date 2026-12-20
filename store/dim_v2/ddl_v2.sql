@@ -145,7 +145,9 @@ CREATE TABLE IF NOT EXISTS v2_tft.fact_unit_slot (
     unit_key          VARCHAR(64),             -- 'tft:u:100xxx'；未解析为 NULL
     star              SMALLINT     NOT NULL,   -- raw tier 1–4
     rarity_raw        SMALLINT     NOT NULL,   -- raw rarity 0–4（≠ cost）
-    cost              SMALLINT,                -- 来自 dim_tft_unit.cost 1/2/3/4/5/7
+    cost              SMALLINT,                -- 费用 1/2/3/4/5/7；未解析为 NULL（D47）
+    cost_source       VARCHAR(12)  NOT NULL,   -- dim_exact/alias/rarity/none（D47：禁止无标记填满）
+    cost_ref          VARCHAR(120),            -- 溯源：'dim_tft_lineup_unit_alias:DA_19_Ahri' 或 'rarity:3'
     is_shop           BOOLEAN,
     item_n            SMALLINT     NOT NULL,   -- 0–3
     quality_flags     VARCHAR(200),
@@ -158,7 +160,10 @@ CREATE TABLE IF NOT EXISTS v2_tft.fact_unit_slot (
     CHECK (star BETWEEN 1 AND 4),
     CHECK (rarity_raw BETWEEN 0 AND 9),
     CHECK (item_n BETWEEN 0 AND 3),
-    CHECK (cost IS NULL OR cost IN (1,2,3,4,5,6,7))
+    CHECK (cost IS NULL OR cost IN (1,2,3,4,5,6,7)),
+    CHECK (cost_source IN ('dim_exact','alias','rarity','none')),
+    CHECK ((cost IS NULL AND cost_source = 'none')
+        OR (cost IS NOT NULL AND cost_source IN ('dim_exact','alias','rarity')))
 );
 
 -- ---------------------------------------------------------------------

@@ -10,7 +10,7 @@ def main():
     if not os.path.exists(SRC):
         print('decision_guide skipped: no docs/decision_guide.md'); return 0
     md = open(SRC, encoding='utf-8').read()
-    banner = '<div class="note"><b>证据口径</b>：19.2 决策层攻略；机制句均附客户端技能文本或官方补丁原句；正文数字只保留等级、金币、人口、星级、装备件数五类；不承诺胜率。</div>'
+    banner = '<div class="note"><b>证据口径</b>：19.2 决策层攻略；机制句均附客户端技能文本或官方补丁原句；正文数字只保留等级、金币、人口、星级四类；并按【机制】【机制·多源】【机制推演】【经验】【待核】分级标注；不承诺胜率。证据等级上限 exploratory_only，与阵容强度 T0–T3 是两套符号。</div>'
     open(OUT, 'w', encoding='utf-8').write(md_page.page('云顶 19.2 决策层攻略', md, banner))
     print('decision_guide', os.path.getsize(OUT), 'bytes'); return 0
 
