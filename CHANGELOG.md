@@ -4,3 +4,4 @@
 - 2026-12-20 | README / CHANGELOG / publish script | manifest 229 文件 34c02946191a | commit ee3b9b2
 - 2026-12-20 | data wrap-up: manifest 243 + docs/model_v2/ddl_v2 | manifest 243 文件 7cd8166e8adf | commit 170ef1a
 - 2026-12-20 | CST 单一口径 / T0–T3 冻结 / D46 三态 / D47 D48 / v2 字段对照 | manifest 245 文件 2f278cefd63d | commit a717e3d
+- 2026-12-20 | D47 费用溯源落地、L1P 装备配对 K=545 / CR0 301 / 自助 189、D49 预注册口径更正 | manifest 247 文件 08ca9d10a535 | commit c228f88

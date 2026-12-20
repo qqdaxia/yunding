@@ -123,20 +123,49 @@ def build_board(root: str) -> tuple[pd.DataFrame, dict]:
     matches["patch"] = np.where(matches["game_datetime"] >= PATCH_19_2_MS,
                                 PATCH_LABELS[1], PATCH_LABELS[0])
 
-    # ---- 单位费用：character_id -> dim.api_name(name_en)；未命中走官方别名表
+    # ---- 单位费用（D47）：dim 精确 → 官方别名 → raw rarity → none
+    # 禁止 fillna(0)：未解析保持 NULL，来源写入 cost_source，未解析数随费用聚合同列报出。
     cost_by_name = dict(zip(dim_unit["name_en"], dim_unit["cost"]))
     unitkey_cost = dict(zip(dim_unit["unit_key"], dim_unit["cost"]))
     alias_cost = {r: unitkey_cost.get(k) for r, k in
                   zip(alias["raw_api_name"], alias["unit_key"])}
 
     units["cost"] = units["character_id"].map(cost_by_name)
-    direct_hit = int(units["cost"].notna().sum())
+    units["cost_source"] = np.where(units["cost"].notna(), "dim_exact", None)
+    units["cost_ref"] = np.where(units["cost"].notna(),
+                                 "dim_tft_unit:" + units["character_id"].astype(str), None)
+
     miss = units["cost"].isna()
     units.loc[miss, "cost"] = units.loc[miss, "character_id"].map(alias_cost)
-    alias_hit = int((miss & units["cost"].notna()).sum())
+    hit_alias = miss & units["cost"].notna()
+    units.loc[hit_alias, "cost_source"] = "alias"
+    units.loc[hit_alias, "cost_ref"] = (
+        "dim_tft_lineup_unit_alias:" + units.loc[hit_alias, "character_id"].astype(str))
+
+    # rarity → cost 仅 rarity 0..3 可判（1/2/3/4 费）；rarity=4 同时覆盖 5 费与 7 费特殊单位，
+    # 不可推断（docs/data_model_v2.md §10）。当前 units.csv 无 rarity 列，该支路 0 行。
+    if "rarity" in units.columns:
+        rar = pd.to_numeric(units["rarity"], errors="coerce")
+        rarity_cost = {0: 1, 1: 2, 2: 3, 3: 4}
+        miss = units["cost"].isna()
+        units.loc[miss, "cost"] = rar[miss].map(rarity_cost)
+        hit_rar = miss & units["cost"].notna()
+        units.loc[hit_rar, "cost_source"] = "rarity"
+        units.loc[hit_rar, "cost_ref"] = (
+            "rarity:" + rar[hit_rar].astype(int).astype(str))
+
+    units["cost_source"] = units["cost_source"].fillna("none")
+    cost_src_counts = {s: int((units["cost_source"] == s).sum())
+                       for s in ("dim_exact", "alias", "rarity", "none")}
+    direct_hit = cost_src_counts["dim_exact"]
+    alias_hit = cost_src_counts["alias"]
     miss2 = units["cost"].isna()
-    unresolved = int(miss2.sum())
-    units["cost"] = units["cost"].fillna(0.0)
+    unresolved = cost_src_counts["none"]
+    # 与 ddl_v2.sql 的 CHECK 对齐：none ⟺ cost IS NULL；枚举值不越界
+    units["cost_unresolved"] = (units["cost_source"] == "none").astype(np.int32)
+    source_ok = units["cost_source"].isin(["dim_exact", "alias", "rarity", "none"])
+    invariant_bad = int(((units["cost"].isna()) != (units["cost_source"] == "none")).sum()
+                        + (~source_ok).sum())
 
     # ---- 逐单位派生量
     it = units["items"].fillna("").astype(str)
@@ -162,6 +191,7 @@ def build_board(root: str) -> tuple[pd.DataFrame, dict]:
         "item_slots": g["n_items"].sum(),
         "n_units_3items": g["is3items"].sum(),
         "n_units_0items": g["is0items"].sum(),
+        "cost_unresolved_n": g["cost_unresolved"].sum(),   # D47：费用未解析单位数
     }).reset_index()
 
     # ---- 羁绊：style 0..4 有序档；style=5 仅 22 行（特殊），并入 4
@@ -211,6 +241,12 @@ def build_board(root: str) -> tuple[pd.DataFrame, dict]:
         "unit_cost_direct_hit_rows": direct_hit,
         "unit_cost_alias_hit_rows": alias_hit,
         "unit_cost_unresolved_rows": unresolved,
+        "unit_cost_source_counts": cost_src_counts,
+        "cost_unresolved_n": unresolved,
+        "unit_cost_source_check_violations": invariant_bad,
+        "unit_cost_alias_refs": sorted(
+            units.loc[units["cost_source"] == "alias", "cost_ref"].dropna().unique().tolist()),
+        "board_cost_unresolved_n_sum": int(df["cost_unresolved_n"].sum()),
         "unit_cost_unresolved_ids": sorted(
             units.loc[miss2, "character_id"].dropna().unique().tolist()),
         "players_without_units": int(len(parts) - len(board_u)),
@@ -757,6 +793,19 @@ def main():
         "pred_place": {k: float(v[0][i]) for k, v in res_raw.items()},
         "pred_top4": {k: float(v[1][i]) for k, v in res_raw.items()},
     }
+    # D47 复跑对照：pre 为 D47 落地前 state/model_v2/metrics.json 的 M1 点估计
+    pre_d47 = {"mae": 0.9855, "spearman_within_match_mean": 0.8600, "top4_auc": 0.9305}
+    post_d47 = {"mae": results["M1_gbdt"]["mae"],
+                "spearman_within_match_mean": results["M1_gbdt"]["spearman_within_match_mean"],
+                "top4_auc": results["M1_gbdt"]["top4_auc"]}
+    d47_compare = {
+        "pre_d47": pre_d47,
+        "post_d47": post_d47,
+        "delta": {k: post_d47[k] - pre_d47[k] for k in pre_d47},
+        "threshold": 0.01,
+        "keep_original_model": all(abs(post_d47[k] - pre_d47[k]) < 0.01 for k in pre_d47),
+        "note": "同一 19.1→19.2 划分与超参；D47 只增加 cost_source/cost_ref 溯源，不改变已解析费用取值",
+    }
     out = {
         "generated_at": pd.Timestamp.now(tz="Asia/Shanghai").isoformat(),
         "snapshot": SNAPSHOT,
@@ -772,6 +821,7 @@ def main():
                      "placement_mean": float(te["placement"].mean())},
         },
         "audit": audit,
+        "d47_rerun_compare": d47_compare,
         "features": FEATURES,
         "features_m2_extra": [c + PCT_SUFFIX for c in PCT_FEATURES],
         "feature_doc": {k: {"source": v[0], "note": v[1]}
