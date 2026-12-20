@@ -1,0 +1,47 @@
+{
+ "game": "tft",
+ "platform": "kr",
+ "regional": "asia",
+ "tiers": [
+  "challenger",
+  "grandmaster",
+  "master"
+ ],
+ "max_players_per_tier": 15,
+ "matches_per_player": 20,
+ "match_limit": 150,
+ "request_interval_sec": 1.25,
+ "bootstrap_B": 2000,
+ "bootstrap_seed": 20261216,
+ "stats": {
+  "r": 9,
+  "loss_budget_lv": 20,
+  "q_target": 0.05,
+  "pi0": 1.0
+ },
+ "min_n_unit": 60,
+ "min_n_trait_bp": 40,
+ "publish_min_matches": 5600,
+ "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
+ "patch_calendar": [
+  {
+   "patch": "19.1",
+   "start_pt": "2026-12-02"
+  },
+  {
+   "patch": "19.2",
+   "start_pt": "2026-12-16"
+  }
+ ],
+ "patch_calendar_note": "TFT match-v1 返回 game_version 无版本号；patch 按 game_datetime 换北京时间（CST）推断，19.2 首场为 2026-12-16 05:00 CST，属 inferred 不是接口实测",
+ "patch_calendar_ts": [
+  {
+   "patch": "19.1",
+   "start_cst": "2026-12-02T00:00:00+08:00"
+  },
+  {
+   "patch": "19.2",
+   "start_cst": "2026-12-16T05:00:00+08:00"
+  }
+ ]
+}

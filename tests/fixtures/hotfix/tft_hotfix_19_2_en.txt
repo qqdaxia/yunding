@@ -1,0 +1,9 @@
+# FIXTURE ONLY — self-made test fixture, NOT official Riot text.
+# 仅用于验证“热更无版本号时按规则挂到父 patch”。
+# Title: Teamfight Tactics Hotfix Notes — December 18
+# Published: 2026-12-18T10:00:00+08:00
+# URL: https://www.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-hotfix-19-2/
+# Hotfix: yes
+
+## Champions
+- Elise: Cocoon damage changed from 300/350/420/500 to 320/370/440/530.

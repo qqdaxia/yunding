@@ -1,0 +1,4 @@
+# 每日 09:10（北京时间）跑快线：版本监听 + 官方榜快报
+10 9 * * * cd /workspace/tft_harness && ./quickline.sh >> logs/quickline.log 2>&1
+# 每日 03:30 跑全量管线（逐局样本够才出结论）
+30 3 * * * cd /workspace/tft_harness && ./run_all.sh >> logs/run_all.log 2>&1

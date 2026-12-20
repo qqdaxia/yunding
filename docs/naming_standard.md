@@ -1,0 +1,33 @@
+# 命名规范落表（2026-12-18）
+
+## 主键
+- 实体主键 `game:etype:sid`，etype 取 unit/trait/item/augment/lineup，字母 u/t/i/a/l。
+- patch 带前缀：`tft:19.2` / `jjc:19.19.2`；跨库无共享视图。
+
+## 别名
+- `store/dim_v2/dim_alias.csv` 只增不改：`status=active` 参与解析，`candidate` 永不解析。
+- 归一函数：NFKC + 去全部空白 + casefold；`alias_norm` 必须等于该函数结果。
+- 同 (game,etype) 下 active 别名归一值唯一；不得与同表其他实体 canonical 名撞名。
+- 别名只影响显示与输入，不覆盖维表 `name`；数值表零改动。
+
+## 1:N
+- augment 同名多 id 合法，但必须在 `store/dim_v2/name_1n_whitelist.csv` 登记；
+  登记与库内重复名双向一致，新增同名未登记即失败。
+- augment 名称不得作连接键，连接一律用 `augment_id`。
+- JJC 当前层用 `store/dim`（19.19.3：94 可购/49 羁绊/172 装备/44 阵容），名称唯一；
+  旧 `dim_v2` JJC 半边是 19.19.2（487 行/104 canonical/364 强化），已过期，
+  仅强化 1:N 白名单沿用并标注，不得用于当前版本解析。
+
+## 校验
+- `python3 src/alias_check.py --selftest`：C1–C10 十项只读检查 + 8 个解析用例；
+  C10 按游戏核 patch：TFT 必须 tft:19.2，JJC 必须 jjc:19.19.3（强化单列告警）；
+  输出 `state/alias_check.json`，失败退出码 1，已接入 `run_all.sh`。
+- 已知限制：跨游戏同名 92 棋子 / 49 羁绊 / 139 装备，主键带 game 所以允许，
+  只报告不判失败；JJC 装备无 api_name，`Ionic Spark` 仅单源候选，不合并。
+
+## TFT 主键迁移（2026-12-18 裁定）
+- 现状：`store/dim` 用旧 key（如 `tft:u:akalitruedamage`），`store/dim_v2` 用 sid（100573），两者交集 0；
+  `dim_tft_unit_xwalk.csv` 103 行 / 102 sid 逐行桥接，1 个 ambiguous（Akali K/DA 与 True Damage 共用 100573）。
+- 裁定：**不原地迁移**。迁移要同步改 30+ 脚本与已发布页面，收益只是主键统一，风险高于收益。
+- 执行：旧表保持兼容（展示/历史页），新代码一律以 `dim_v2` 的 `game:etype:sid` 为准，需要旧 key 时过 crosswalk。
+- 例外：共用 sid 的变体用复合实体键 `tft:u:100573#akalikda`，待 sid 源拆分后消除。

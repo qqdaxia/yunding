@@ -1,0 +1,6 @@
+id,registered_at,game,hypothesis,metric,threshold,min_n,unit,status,verdict
+H1,2026-12-16,tft,KDA 六档比四档平均名次更低,avg_placement_delta,-0.10,5600,player-match,registered,exploratory_only
+H2,2026-12-16,tft,三件套成装比两件套平均名次更低,avg_placement_delta,-0.10,5600,player-match,registered,unit_invalid
+H3,2026-12-16,tft,五费核心阵容比四费核心平均名次更低,avg_placement_delta,-0.15,5600,player-match,registered,unit_invalid
+H2b,2026-12-20,tft,三件套成装比两件套平均名次更低（单位=玩家-局；H2 的复测）,avg_placement_delta,-0.10,5600,player-match,registered,pending
+H3b,2026-12-20,tft,五费核心阵容比四费核心平均名次更低（H3 复测：五费≥2 且最高费=5；等级分层）,avg_placement_delta,-0.15,5600,player-match,registered,pending

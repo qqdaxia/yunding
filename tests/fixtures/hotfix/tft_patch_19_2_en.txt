@@ -1,0 +1,25 @@
+# FIXTURE ONLY — self-made test fixture, NOT official Riot text.
+# 仅用于 hotfix diff 骨架端到端测试；数值与句子均为自造，不代表 19.2 实际公告。
+# Title: Teamfight Tactics Patch 19.2 Notes
+# Published: 2026-12-15T18:00:00+08:00
+# URL: https://www.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2-notes/
+
+## Champions
+- Elise: Cocoon damage increased from 280/330/400/470 to 300/350/420/500.
+- Elise: Mana changed from 60/120 to 50/110.
+- Zoe: Armor increased from 25 to 30.
+- Kennen: Magic Resist reduced from 45 to 40.
+- Kayn: Shield value changed from 230 to 260.
+- Kayn: Healing increased from 230 to 260.
+- Garen: Something about his spin feels different this patch.
+
+## Traits
+- 主宰 (Juggernaut): Breakpoint changed from 2/4/6 to 2/4/5.
+
+## Items
+- Ionic Spark: Ability Power increased from 20 to 25.
+- Ionic Spark: Attack Speed changed from 10% to 15%.
+- Unknown Blade: Attack Damage increased from 30 to 40.
+
+## Unmapped entities
+- Mirage Knight: Ability damage changed from 100 to 120.

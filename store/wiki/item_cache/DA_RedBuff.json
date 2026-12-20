@@ -1,0 +1,1 @@
+{"item_id": "DA_RedBuff", "name_cn": "红霸符", "title": "Red Buff", "source": "wiki", "AttackSpeed": 40.0, "Armor": 20.0, "Health": 200.0, "DamageAmp": 3.0, "passive": "Attacks deal 20% of the enemy's maximum Health as burn damage over 10 seconds and prevent healing."}

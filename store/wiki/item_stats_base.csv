@@ -1,0 +1,171 @@
+AD,AP,Armor,AttackSpeed,CritChance,DamageAmp,Health,MagicResist,Mana,Omnivamp,apiName,desc,item_id,name_cn,source,variants
+,,,,,,,20.0,,,TFT_Item_AdaptiveHelm,从所有来源中获得额外的@ManaPercIncrease*100@%法力值。携带者获得基于角色定位的一个额外加成：<br><br>坦克和战士：获得@FrontlineResists@护甲和魔抗。<br><br>其它角色定位：获得@BacklineADAP@%物理加成和法术加成。 ,DA_AdaptiveHelm,适应性头盔,cdragon,1
+,,,,,,,40.0,,,TFT5_Item_AdaptiveHelmRadiant,从所有来源中获得额外的<TFTRadiantItemBonus>@ManaPercIncrease*100@%</TFTRadiantItemBonus>法力值。携带者获得基于角色定位的一个额外加成：<br><br>坦克/战士：获得<TFTRadiantItemBonus>@FrontlineResists@</TFTRadiantItemBonus>护甲和魔抗。<br><br>射手/术师：获得<TFTRadiantItemBonus>@BacklineADAP@%</TFTRadiantItemBonus>物理加成和法术加成。 ,DA_AdaptiveHelm_Radiant,光明版适应性头盔,cdragon,1
+,10.0,,,,,,,,,TFT15_Item_SpellslingerEmblemItem,携带者获得【法师】羁绊。<br>携带者从所有来源中获得额外的@APIncrease*100@%法术加成。,DA_Arcanist19_Emblem,法师纹章,cdragon,4
+,30.0,,,,,,,,,TFT_Item_ArchangelsStaff,战斗开始时：在战斗期间，每@IntervalSeconds@秒获得@APPerInterval@%法术加成。,DA_ArchangelsStaff,大天使之杖,cdragon,1
+,60.0,,,,,,,,,TFT5_Item_ArchangelsStaffRadiant,战斗开始时：在战斗期间，每@IntervalSeconds@秒获得<TFTRadiantItemBonus>@APPerInterval@%</TFTRadiantItemBonus>法术加成。,DA_ArchangelsStaffRadiant,光明版大天使之杖,cdragon,1
+,,50.0,,,,400.0,,,,TFT_Item_Artifact_AegisOfDawn,每@TickRate@秒，从1格内的敌人们处偷取@ArmorStealPerTick@护甲，并治疗相当于携带者@TFTUnitProperty.item:TFT_Item_Artifact_AegisDuskDawn_Damage@%护甲值的生命值。<br><br>如果还携带了【黄昏圣盾】，则转而每@TickRateWithAegisOfDusk@秒触发这件装备的效果。<br><br><tftitemrules>治疗效果基于阶段提升。</tftitemrules>,DA_Artifact_AegisOfDawn,黎明圣盾,cdragon,1
+,,,,,,400.0,70.0,,,TFT_Item_Artifact_AegisOfDusk,每@TickRate@秒，从1格内的敌人们处偷取@MRStealPerTick@魔抗，并造成相当于携带者@TFTUnitProperty.item:TFT_Item_Artifact_AegisDuskDawn_Damage@%魔抗值的魔法伤害。<br><br>如果还携带了【黎明圣盾】，则转而每@TickRateWithAegisOfDawn@秒触发这件装备的效果。<br><br><tftitemrules>伤害基于阶段提升。</tftitemrules>,DA_Artifact_AegisOfDusk,黄昏圣盾,cdragon,1
+,60.0,,,,,,,,,TFT_Item_Artifact_BlightingJewel,造成魔法伤害时会将目标的魔抗削减@MRReduction@。如果目标的魔抗是0，则转而会为携带者提供@ManaGain@法力值。<br><br><rules>技能伤害每@ICD@秒仅能在每个敌人身上触发一次此效果。</rules>,DA_Artifact_BlightingJewel,枯萎珠宝,cdragon,1
+25.0,25.0,,,,,,,,,TFT_Item_Artifact_CappaJuice,携带者在每次参与击杀后带上一顶帽子。携带者从每顶帽子中获得@ADAPPerTakedown@%物理加成和法术加成。阵亡时，失去@PercentHatLoss*100@%总帽子数。&nbsp;(帽子数：&nbsp;@TFTUnitProperty.trait:TFT_Item_Artifact_CappaJuice_NumHats@),DA_Artifact_CappaJuice,帽子饮品,cdragon,1
+15.0,15.0,,,,,,,,,TFT_Item_Artifact_Dawncore,携带者的最大法力值缩减@FlatManaReduction@。后续的技能施放会使最大法力值缩减@ReductionPerCast*100@%，直至最小值@MinimumTotalMana@。,DA_Artifact_Dawncore,黎明核心,cdragon,1
+,,,,,,,,,,,,DA_Artifact_DeathsDefiance,死亡蔑视,no_cdragon_match,
+,40.0,,,,,,,,,TFT_Item_Artifact_EternalPact,战斗开始时：与生命值最高的那个友方弈子形成一个契约，如果其阵亡，则获得@ManaRegenToGrant@法力回复和@APToGrant@%法术加成。<br><br>当该友军使用其技能时，获得@ManaToGrant@法力值。每@ShieldCadence@秒，为该友军提供护盾值，数额相当于携带者的@PercentAPShield*100@%法术加成。,DA_Artifact_EternalPact,永恒契约,cdragon,1
+50.0,,,,,,,,,,TFT_Item_Artifact_Fishbones,携带者的攻击会瞄准随机的敌人。,DA_Artifact_Fishbones,鱼骨头,cdragon,1
+,,25.0,,,,200.0,25.0,,,TFT_Item_Artifact_ForbiddenIdol,护盾效果会将其@PercentShieldConversion@%的护盾值转化为最大生命值作为替代。,DA_Artifact_ForbiddenIdol,禁忌雕像,cdragon,1
+,15.0,,,,,,,,,TFT7_Item_ShimmerscaleGamblersBlade_Revival,获得 %i:scaleAS% @AttackSpeedPerGold*100@% x你的%i:goldCoins%金币存款的额外攻击速度(在%i:goldCoins%@AttackSpeedGoldLimit@金币时达到最大值)。<br><br>每次攻击有@ChanceToProc*100@%几率掉落%i:goldCoins% @GoldPerProc@金币。<br><br><tftitemrules>这局游戏已生成的金币：@TFTUnitProperty.item:TFT_Item_GoldGenerated@</tftitemrules>,DA_Artifact_GamblersBlade,投机者之刃,cdragon,3
+35.0,,,,2000.0,,,,,,TFT4_Item_OrnnTheCollector,携带者的攻击和技能会处决低于@ExecutePercent@%最大生命值的目标。处决有@GoldChance@%几率掉落%i:goldCoins%1金币。<br><br><TFTTrackerLabel>已收集的金币：</TFTTrackerLabel> <TFTHighlight>@TFTUnitProperty.item:TFT_Tracker_Value1@金币</TFTHighlight><br><tftitemrules>[唯一 - 每个弈子仅可装备1件]</tftitemrules>,DA_Artifact_GoldCollector,金币收集者,cdragon,1
+20.0,,,,,,150.0,,,,TFT_Item_Artifact_HellfireHatchet,攻击造成相当于携带者@MaxHealthPercentDamage*100@%最大生命值的额外物理伤害。每@MissingHealthPercent*100@%已损失生命值，获得@ASPerMissingHealthPercent*100@%攻击速度。,DA_Artifact_HellfireHatchet,恶火小斧,cdragon,1
+,,20.0,,,,250.0,20.0,,,TFT_Item_Artifact_HorizonFocus,将一名敌人晕眩时会引发闪电对其进行打击，造成相当于其@PercentHealthDamage@%最大生命值的魔法伤害。<br>,DA_Artifact_HorizonFocus,视界专注,cdragon,1
+,,60.0,,,,,60.0,,,TFT9_Item_OrnnHullbreaker,战斗开始时：如果邻格内没有己方弈子，获得@ExtraHealth@生命值、@ExtraADandAP@%物理加成和@ExtraADandAP@%法术加成。,DA_Artifact_Hullcrusher,碎舰者,cdragon,1
+30.0,30.0,30.0,,,,300.0,30.0,,,TFT4_Item_OrnnInfinityForce,<tftitemrules>成吨的一切！</tftitemrules>,DA_Artifact_InfinityForce,三相之力,cdragon,1
+,55.0,,,,,,,,,TFT_Item_Artifact_LichBane,携带者在每次技能施放后的第一次攻击造成@TFTUnitProperty.item:TFT_Item_Artifact_LichBane_Damage@额外魔法伤害。<br><br><tftitemrules>这个伤害基于阶段而提升。</tftitemrules>,DA_Artifact_LichBane,巫妖之祸,cdragon,1
+,,55.0,,,,,55.0,,,TFT_Item_Artifact_LightshieldCrest,每@TriggerRate@秒，为生命值百分比最低的那个友军提供护盾，护盾值相当于携带者@PercentOfResists@%的护甲与魔抗总和，持续@ShieldDuration@秒。<br><br>在阵亡时，将这个护盾效果提供给所有友军。,DA_Artifact_LightshieldCrest,光盾徽章,cdragon,1
+60.0,60.0,,,,,,,,,TFT_Item_Artifact_LudensTempest,在击杀目标时，会对与目标相距最近的两个敌人造成魔法伤害，伤害值为过量伤害的@PercentOfOverkill@%外加@BaseDamage@。,DA_Artifact_LudensTempest,卢登的激荡,cdragon,1
+15.0,10.0,,,,,,,,,TFT4_Item_OrnnMuramana,在施放第一个技能后，在@ManaDuration@秒里持续回复共@ManaRestore@法力值。<br><br><tftitemrules>[唯一 - 每位英雄仅限1件]</tftitemrules>,DA_Artifact_Manazane,魔蕴,cdragon,1
+,,,,,,,,,,TFT_Item_Artifact_Mittens,将携带者缩小，为其提供移动速度提升并免疫<TFTKeyword>减速</TFTKeyword>、<TFTKeyword>灼烧</TFTKeyword>以及<TFTKeyword>重伤</TFTKeyword>。<br><br>{{TFT_Keyword_Chill}}<br>{{TFT_Keyword_Burn}}<br>{{TFT_Keyword_Wound}},DA_Artifact_Mittens,连指手套,cdragon,1
+,,,,,,350.0,,,,TFT7_Item_ShimmerscaleMogulsMail_Revival,在承受伤害时提供@BaseResistsPerStack@护甲、@BaseResistsPerStack@魔抗和@BaseHealthPerStack@生命值，这个效果至多叠加至@StackCap@次。<br><br>在满层时，提供%i:goldCoins%@GoldAtFullStacks@金币。<br><br><tftitemrules>这局游戏已生成的金币：@TFTUnitProperty.item:TFT_Item_GoldGenerated@</tftitemrules>,DA_Artifact_MogulsMail,大亨之铠,cdragon,3
+,,,,,,,,,,,,DA_Artifact_NavoriFlickerblade,纳沃利烁刃,no_cdragon_match,
+,,,,,,,,,,TFT_Item_Artifact_RapidFirecannon,获得+1攻击距离，并且这个距离会在携带者每击杀一个敌人时提升1。,DA_Artifact_RapidFireCannon,疾射火炮,cdragon,1
+,25.0,10.0,,,,,10.0,,,TFT_Item_Artifact_SeekersArmguard,参与击杀后会使携带者的护甲、魔抗和法术加成提升@StatsPerTakedown@。,DA_Artifact_SeekersArmguard,探索者的护臂,cdragon,1
+140.0,,80.0,,,,,80.0,,,TFT_Item_Artifact_SilvermereDawn,为携带者提供免疫晕眩，并且携带者的攻击可以使目标晕眩@StunDuration@秒。<br><br><TFTShadowItemBonus>携带者的攻击速度被锁定在@AttackSpeedCap@。</TFTShadowItemBonus>,DA_Artifact_SilvermereDawn,密银黎明,cdragon,1
+,15.0,,,,,,,,,TFT_Item_Artifact_StatikkShiv,每第3次攻击对4名敌人造成@Damage@+@APScalar*100@%携带者法术加成的额外魔法伤害。,DA_Artifact_StatikkShiv,斯塔缇克电刃,cdragon,1
+,,20.0,,,,500.0,20.0,,,TFT_Item_Artifact_TheIndomitable,携带者的移动速度大幅降低。<br><br>获得@HealthPercBonus*100@%最大生命值、晕眩免疫，并将当前目标拉到近战距离。,DA_Artifact_TheIndomitable,顽强不屈,cdragon,1
+20.0,,,,,,300.0,,,,TFT_Item_Artifact_TitanicHydra,攻击对目标和邻格敌人造成相当于携带者@PercentMaxHealthSplash@%最大生命值外加@PercentAttackDamageSplash@%物理加成的额外物理伤害。,DA_Artifact_TitanicHydra,巨型九头蛇,cdragon,1
+,,,,,,300.0,,,,TFT_Item_Artifact_VoidGauntlet,战斗开始时：储存@InitialPercentHealthStore*100@％最大生命值，并且每秒多储存@PercentHealthStore*100@%。在阵亡时，释放相当于生命值储量的魔法伤害，分摊给半径@HexRadius@格内的敌人们。<br><br><rules>[唯一：一个弈子仅限一件]</rules>,DA_Artifact_VoidGauntlet,虚空护手,cdragon,1
+,,20.0,,,,400.0,20.0,,,TFT_Item_Artifact_WitsEnd,攻击造成@TFTUnitProperty.item:TFT_Item_Artifact_WitsEnd_Damage@额外魔法伤害。<br><br>治疗携带者，数额为@PercentHealing@%的所有已造成魔法伤害。<br><br><tftitemrules>这个伤害基于阶段而提升。</tftitemrules>,DA_Artifact_WitsEnd,智慧末刃,cdragon,1
+,25.0,25.0,,,,,25.0,,,TFT4_Item_OrnnZhonyasParadox,每场战斗一次：在@PercentHealthThreshold@%生命值时，携带者进入持续@InvulnDuration@秒的免疫伤害和无法被选取状态。<br><br><tftitemrules>[唯一 - 每位英雄仅限1件]</tftitemrules>,DA_Artifact_ZhonyasParadox,中娅悖论,cdragon,1
+,,,,,,,,,,,,DA_Bard19_UniqueItem,巴德的旅者号角,no_cdragon_match,
+15.0,15.0,,,,,,20.0,,,TFT_Item_Bloodthirster,每场战斗仅触发1次：在@HealthThreshold@%生命值时，获得一个护盾，护盾值相当于携带者@ShieldHealthPercent@%的最大生命值，至多持续@ShieldDuration@秒。,DA_Bloodthirster,饮血剑,cdragon,1
+30.0,30.0,,,,,,40.0,,,TFT5_Item_BloodthirsterRadiant,每场战斗一次：在@HealthThreshold@%生命值时，获得一个护盾，护盾值相当于携带者<TFTRadiantItemBonus>@ShieldHealthPercent@%</TFTRadiantItemBonus>的最大生命值，至多持续@ShieldDuration@秒。,DA_BloodthirsterRadiant,光明版饮血剑,cdragon,1
+,10.0,,,,,,,40.0,,TFT_Item_SeraphsEmbrace,每次施放技能获得@ManaRefund@法力值。<br><br>携带者在参与一次击杀后，会多造成@DamageAmp*100@%伤害，持续@TakedownTimer@秒。<br><br><tftitemrules>[唯一 - 每位英雄仅可装备1件]</tftitemrules>,DA_BlueBuff,蓝霸符,cdragon,3
+30.0,30.0,,,,,,,,,TFT5_Item_BlueBuffRadiant,从所有来源中获得<TFTRadiantItemBonus>@ModifiedADAP*100@%</TFTRadiantItemBonus>额外物理加成和法术加成。,DA_BlueBuffRadiant,光明版蓝霸符,cdragon,1
+,,20.0,,,,,,,,TFT15_Item_BastionEmblemItem,携带者获得【护卫】羁绊。<br>获得相当于@ResistConversionToADRatio*100@%护甲的物理加成。<br>获得相当于@ResistConversionToAPRatio*100@%魔抗的法术加成。,DA_Bodyguard19_Emblem,护卫纹章,cdragon,3
+,,50.0,,,,,,,,TFT_Item_BrambleVest,获得@PercentMaxHP*100@%最大生命值。<br><br>使来自攻击的伤害降低@AutoDamageReduction*100@%。在被任一攻击命中时，对邻格所有敌人造成<magicDamage>@1StarAoEDamage@魔法伤害</magicDamage>。<br><br><tftitemrules>冷却时间：@ICD@秒</tftitemrules>,DA_BrambleVest,棘刺背心,cdragon,1
+,,100.0,,,,,,,,TFT5_Item_BrambleVestRadiant,获得<TFTRadiantItemBonus>@PercentMaxHP*100@%</TFTRadiantItemBonus>最大生命值。<br><br>使来自攻击的伤害降低<TFTRadiantItemBonus>@AutoDamageReduction*100@%</TFTRadiantItemBonus>。在被任一攻击命中时，对邻格所有敌人造成<TFTRadiantItemBonus>@1StarAoEDamage@</TFTRadiantItemBonus>魔法伤害。<br><br><tftitemrules>冷却时间：@ICD@秒</tftitemrules>,DA_BrambleVestRadiant,光明版棘刺背心,cdragon,1
+,,,,,,150.0,,,,TFT_Item_Chalice,战斗开始时：提供@ChaliceAP@法术加成和@BonusInitialMana@法力值给携带者和同一排2格内的友军们。​​<br><br>​​<tftitemrules>[辅助装]</tftitemrules>,DA_ChaliceOfPower,能量圣杯,cdragon,1
+,,,,,,,,,,,,DA_Choreographer19_Emblem,编舞师纹章,no_cdragon_match,
+,,,,,,,,,,,,DA_Component_BFSword,暴风大剑,no_cdragon_match,
+,,20.0,,,,,,,,TFT_Item_ChainVest,%i:scaleArmor% +@Armor@护甲,DA_Component_ChainVest,锁子甲,cdragon,2
+,,,,,,,,,,TFT_Item_FryingPan,<tftitemrules>.……不然它怎么会在这里？</tftitemrules>,DA_Component_FryingPan,金锅锅,cdragon,1
+,,,,,,150.0,,,,TFT_Item_GiantsBelt,%i:scaleHealth% +@Health@生命值,DA_Component_GiantsBelt,巨人腰带,cdragon,1
+,10.0,,,,,,,,,TFT_Item_NeedlesslyLargeRod,%i:scaleAP% +@AP@法术加成,DA_Component_NeedlesslyLargeRod,无用大棒,cdragon,2
+,,,,,,,20.0,,,TFT_Item_NegatronCloak,%i:scaleMR% +@MagicResist@魔法抗性,DA_Component_NegatronCloak,负极斗篷,cdragon,1
+,,,,,,,,,,TFT_Item_RecurveBow,%i:scaleAS%+@AS@%攻击速度,DA_Component_RecurveBow,反曲之弓,cdragon,2
+,,,,2000.0,,,,,,TFT_Item_SparringGloves,+@CritChance@%暴击几率,DA_Component_SparringGloves,拳套,cdragon,1
+,,,,,,,,,,TFT_Item_Spatula,<tftitemrules>它必须做点什么...</tftitemrules>,DA_Component_Spatula,金铲铲,cdragon,5
+,,,,,,,,,,TFT_Item_TearOfTheGoddess,%i:TFTManaRegen% +@ManaRegen@法力回复,DA_Component_TearOfTheGoddess,女神之泪,cdragon,1
+,,,,,,,,,,TFT_Assist_ChampionDuplicator,英雄复制器,DA_Consumable_ChampionDuplicator,英雄复制器,cdragon,2
+,,,,,,,,,,TFT9_Consumable_GoldenItemRemover,用在一位英雄身上即可取下其所有装备，次数不限。将所有未来的【装备拆卸器】转化为【装备重铸器】。 ,DA_Consumable_GoldenItemRemover,金制装备拆卸器,cdragon,1
+,,,,,,,,,,TFT_Consumable_ItemRemover,用在一位英雄身上即可取下其所有装备。<br><br><tftitemrules>[无法对战斗中的英雄使用。]<br>[消耗品 - 这个物品会在使用后消失。]</tftitemrules>,DA_Consumable_ItemRemover,装备拆卸器,cdragon,1
+,,,,,,,,,,TFT17_MarketOffering_LesserDupe_Varus,用在一位3费或以下的弈子身上，即可生成一个该弈的1星版本到你的备战区。<br><br><tftitemrules>[消耗品 - 这个装备会在使用后消失。]</tftitemrules>,DA_Consumable_LesserChampionDuplicator,次级英雄复制器,cdragon,3
+,20.0,20.0,,,,100.0,,,,TFT_Item_Crownguard,战斗开始时：获得持续@ShieldDuration@秒的相当于@ShieldSize@%最大生命值的护盾值。<br><br>在护盾到期时，获得@ShieldBonusAP@%法术加成。<br>,DA_Crownguard,冕卫,cdragon,1
+,40.0,40.0,,,,200.0,,,,TFT5_Item_CrownguardRadiant,战斗开始时：获得持续@ShieldDuration@秒的相当于<TFTRadiantItemBonus>@ShieldSize@%</TFTRadiantItemBonus>最大生命值的护盾值。<br><br>在护盾到期时，获得<TFTRadiantItemBonus>@ShieldBonusAP@%法术加成</TFTRadiantItemBonus>。,DA_CrownguardRadiant,光明版冕卫,cdragon,1
+3000.0,,,,,,,,,,TFT_Item_FreeDeathblade,<tftitemrules>将完美的安宁和平静带给携带者——和所有面对它的人。</tftitemrules><br><br><br>@TFTUnitProperty.:TFT_Augment_TragicalBlade_TRAKey@,DA_Deathblade,死亡之刃,cdragon,3
+100.0,,,,,,,,,,TFT5_Item_DeathbladeRadiant,<tftitemrules>它在敌人面前发光。或在朋友面前。或在任何活着的东西面前，真的。</tftitemrules><br><br>@TFTUnitProperty.:TFT_Augment_TragicalBlade_TRAKey@,DA_DeathbladeRadiant,光明版死亡之刃,cdragon,1
+,,,,,,,,,,,,DA_DemonVision19_Emblem,摇滚恶魔纹章,no_cdragon_match,
+,,,,,,,60.0,,,TFT_Item_DragonsClaw,获得@PercentMaxHP*100@%最大生命值。<br><br>每@HealthRegenInterval@秒治疗@PercentHealthDamage@%最大生命值。,DA_DragonsClaw,巨龙之爪,cdragon,1
+,,,,,,,120.0,,,TFT5_Item_DragonsClawRadiant,获得<TFTRadiantItemBonus>@PercentMaxHP*100@%</TFTRadiantItemBonus>最大生命值。<br><br>每@HealthRegenInterval@秒治疗<TFTRadiantItemBonus>@PercentHealthDamage@%</TFTRadiantItemBonus>最大生命值。,DA_DragonsClawRadiant,光明版巨龙之爪,cdragon,1
+10.0,10.0,20.0,,,,,,,,TFT_Item_GuardianAngel,在@HealthThreshold@%生命值时，短暂变为不可被选取状态、摆脱负面效果、并治疗@MissingHealthRestore*100@%已损失生命值。,DA_EdgeOfNight,夜之锋刃,cdragon,1
+30.0,30.0,40.0,,,,,,,,TFT5_Item_GuardianAngelRadiant,在@HealthThreshold@%生命值时，短暂变为不可被选取状态、摆脱负面效果、并<TFTRadiantItemBonus>治疗所有已损失生命值</TFTRadiantItemBonus>。,DA_EdgeOfNightRadiant,光明版夜之锋刃,cdragon,1
+,,,,,,250.0,20.0,,,TFT_Item_SpectralGauntlet,@HexRange@格内的敌人们会被施加@ARReductionAmount@%<TFTKeyword>护甲削减</TFTKeyword>。在战斗的最初@BonusResistDuration@秒获得@BonusResists@护甲和魔抗。<br><br><tftitemrules><tftbold>护甲击碎</tftbold>：降低护甲值</tftitemrules>,DA_Evenshroud,薄暮法袍,cdragon,1
+,,,,,,500.0,40.0,,,TFT5_Item_SpectralGauntletRadiant,@HexRange@格内的敌人们会被施加@ARReductionAmount@%<TFTKeyword>护甲削减</TFTKeyword>。在战斗的最初<TFTRadiantItemBonus>@BonusResistDuration@秒</TFTRadiantItemBonus>获得<TFTRadiantItemBonus>@BonusResists@护甲和魔抗</TFTRadiantItemBonus>。<br><br><tftitemrules><tftbold>护甲击碎</tftbold>：降低护甲值</tftitemrules>,DA_EvenshroudRadiant,光明版薄暮法袍,cdragon,1
+,,,,,,,,,,,,DA_Frontman19_Emblem,主唱纹章,no_cdragon_match,
+,,25.0,,,,100.0,25.0,,,TFT_Item_GargoyleStoneplate,每有一个敌人正在以携带者为目标，携带者就会获得@ArmorPerEnemy@护甲和@MRPerEnemy@魔抗。,DA_GargoyleStoneplate,石像鬼石板甲,cdragon,2
+,,50.0,,,,300.0,50.0,,,TFT5_Item_GargoyleStoneplateRadiant,每有一个敌人正在以携带者为目标，携带者就会获得<TFTRadiantItemBonus>@ArmorPerEnemy@</TFTRadiantItemBonus>护甲和<TFTRadiantItemBonus>@MRPerEnemy@</TFTRadiantItemBonus>魔抗。,DA_GargoyleStoneplate_Radiant,光明版石像鬼石板甲,cdragon,1
+15.0,15.0,,,,15.0,,,,,TFT_Item_MadredsBloodrazor,对抗坦克时获得@DamageAmp*100@%额外伤害增幅。,DA_GiantSlayer,巨人杀手,cdragon,2
+30.0,30.0,,,,30.0,,,,,TFT5_Item_GiantSlayerRadiant,对抗坦克时获得<TFTRadiantItemBonus>@DamageAmp*100@%</TFTRadiantItemBonus>额外伤害增幅。,DA_GiantSlayer_Radiant,光明版巨人杀手,cdragon,1
+,10.0,,,,,,,,,TFT_Item_GuinsoosRageblade,每秒获得@AttackSpeedPerStack@%可叠加的攻击速度。,DA_GuinsoosRageblade,鬼索的狂暴之刃,cdragon,4
+,20.0,,,,,,,,,TFT5_Item_GuinsoosRagebladeRadiant,每秒获得<TFTRadiantItemBonus>@AttackSpeedPerStack@%</TFTRadiantItemBonus>可叠加的攻击速度。,DA_GuinsoosRagebladeRadiant,光明版鬼索的狂暴之刃,cdragon,1
+,,,,2000.0,,,,,,TFT_Item_UnstableConcoction,获得2个效果：<li>@AD_NotStatBar*100@%物理加成和@AP_NotStatBar@%法术加成。<li>@StatOmnivamp_NotStatBar*100@%全能吸血。<br><br>生命值高于@HealthThreshold*100@%时，物理加成和法术加成翻倍。生命值低于@HealthThreshold*100@%时，全能吸血效果翻倍。,DA_HandOfJustice,正义之手,cdragon,3
+,,,,4000.0,,,,,,TFT5_Item_HandOfJusticeRadiant,获得2个效果：<li><TFTRadiantItemBonus>@AD_NotStatBar*100@%</TFTRadiantItemBonus>物理加成和<TFTRadiantItemBonus>@AP_NotStatBar@%</TFTRadiantItemBonus>法术加成。<li><TFTRadiantItemBonus>@StatOmnivamp_NotStatBar*100@%</TFTRadiantItemBonus>全能吸血。<br><br>生命值高于@HealthThreshold*100@%时，物理加成和法术加成翻倍。生命值低于@HealthThreshold*100@%时，全能吸血效果翻倍。,DA_HandOfJusticeRadiant,光明版正义之手,cdragon,1
+,,,,,,,,,,,,DA_Heartsteel19_Emblem,心之钢纹章,no_cdragon_match,
+,,,,,,,,,,,,DA_Heartsteel19_PrismaticQuestItem,【心之钢】棱彩任务,no_cdragon_match,
+,,,,,,,,,,,,DA_Heavenscale19_DangerousItem,异兽绘卷,no_cdragon_match,
+,,,,,,,,,,,,DA_Heavenscale19_HeavenlyPrayer,天祈绘卷,no_cdragon_match,
+20.0,20.0,,,,,,,,1800.0,TFT_Item_HextechGunblade,为生命值百分比最低的友军提供相当于@AllyHealing*100@%造成伤害值的治疗。<br><br><TFTTrackerLabel>友军治疗：</TFTTrackerLabel> <TFTHighlight>@TFTUnitProperty.item:TFT_Tracker_Value1@</TFTHighlight>,DA_HextechGunblade,海克斯科技枪刃,cdragon,2
+40.0,40.0,,,,,,,,3500.0,TFT5_Item_HextechGunbladeRadiant,为生命值百分比最低的友军提供相当于<TFTRadiantItemBonus>@AllyHealing*100@%</TFTRadiantItemBonus>造成伤害值的治疗。<br><br><TFTTrackerLabel>友军治疗：</TFTTrackerLabel> <TFTHighlight>@TFTUnitProperty.item:TFT_Tracker_Value1@</TFTHighlight>,DA_HextechGunbladeRadiant,光明版海克斯科技枪刃,cdragon,1
+,,,,,,,,,,,,DA_Hitmaker19_Emblem,音乐制作人纹章,no_cdragon_match,
+,,,,,,,,,,,,DA_IllBeats19_Emblem,大触打击乐纹章,no_cdragon_match,
+35.0,,,,3500.0,,,,,,TFT_Item_InfinityEdge,获得<TFTKeyword>【技能暴击】</TFTKeyword>。<br><br>{{TFT_Keyword_Precision}},DA_InfinityEdge,无尽之刃,cdragon,2
+75.0,,,,7500.0,,,,,,TFT5_Item_InfinityEdgeRadiant,获得<TFTKeyword>【技能暴击】</TFTKeyword>。<br><br>{{TFT_Keyword_Precision}},DA_InfinityEdgeRadiant,光明版无尽之刃,cdragon,1
+,15.0,,,,,250.0,35.0,,,TFT_Item_IonicSpark,对@HexRange@格内的敌人们施加@MRShred@%<TFTKeyword>魔抗击碎</TFTKeyword>。在敌人施放一次技能时，对该敌人造成相当于该敌人@ManaRatio@%法力值消耗的魔法伤害。<br><tftitemrules><tftbold>魔抗击碎</tftbold>：降低魔抗值</tftitemrules>,DA_IonicSpark,离子火花,cdragon,1
+,,,,,,,,,,,,DA_IonicSpark19_Emblem,离子火花纹章,no_cdragon_match,
+,,,,,,,,,,,,DA_IonicSpark19_GreaterEncore,安可应援,no_cdragon_match,
+,,,,,,,,,,,,DA_IonicSpark19_LargeAPConsumable,大型海克斯组合,no_cdragon_match,
+,,,,,,,,,,,,DA_IonicSpark19_LargeASConsumable,大型鲨鱼薯片,no_cdragon_match,
+,,,,,,,,,,,,DA_IonicSpark19_LargeCritConsumable,大型猫咪卷包,no_cdragon_match,
+,,,,,,,,,,,,DA_IonicSpark19_LargeHPConsumable,大型芹菜碎粒,no_cdragon_match,
+,,,,,,,,,,,,DA_IonicSpark19_LesserEncore,小型安可应援,no_cdragon_match,
+,,,,,,,,,,,,DA_IonicSpark19_PrismaticQuestItem,【离子火花】棱彩任务,no_cdragon_match,
+,,,,,,,,,,,,DA_IonicSpark19_SmallADConsumable,无畏护符,no_cdragon_match,
+,,,,,,,,,,,,DA_IonicSpark19_SmallAPConsumable,热情护符,no_cdragon_match,
+,,,,,,,,,,,,DA_IonicSpark19_SmallASConsumable,元气护符,no_cdragon_match,
+,,,,,,,,,,,,DA_IonicSpark19_SmallCritConsumable,幸运护符,no_cdragon_match,
+,,,,,,,,,,,,DA_IonicSpark19_SmallHPConsumable,喜悦护符,no_cdragon_match,
+,30.0,,,,,500.0,70.0,,,TFT5_Item_IonicSparkRadiant,对@HexRange@格内的敌人们施加@MRShred@%<TFTKeyword>魔抗击碎</TFTKeyword>。在敌人施放一次技能时，对该敌人造成相当于该敌人<TFTRadiantItemBonus>@ManaRatio@%</TFTRadiantItemBonus>法力值消耗的魔法伤害。<br><tftitemrules>[直接伤害类装备]<br><tftbold>魔抗击碎</tftbold>：降低魔抗值</tftitemrules>,DA_IonicSparkRadiant,光明版离子火花,cdragon,1
+20.0,20.0,,,,120.0,450.0,,,,TFT_Item_Artifact_TalismanOfAscension,在@Seconds@秒后，获得@MaxHealthPercent@%最大生命值和@DamageAmp*100@%伤害增幅，持续到战斗环节结束。,DA_Item_Artifact_TalismanOfAscension,飞升护符,cdragon,1
+,,,,,,,,,,,,DA_Jazz19_Emblem,爵士乐纹章,no_cdragon_match,
+,35.0,,,3500.0,,,,,,TFT_Item_JeweledGauntlet,获得<TFTKeyword>【技能暴击】</TFTKeyword>。<br><br>{{TFT_Keyword_Precision}},DA_JeweledGauntlet,珠光护手,cdragon,2
+,75.0,,,7500.0,,,,,,TFT5_Item_JeweledGauntletRadiant,获得<TFTKeyword>【技能暴击】</TFTKeyword>。<br><br>{{TFT_Keyword_Precision}},DA_JeweledGauntletRadiant,光明版珠光护手,cdragon,1
+,,,30.0,,,,20.0,,,TFT15_Item_JuggernautEmblemItem,携带者获得【主宰】羁绊。<br>在@HealthBreakpoint*100@%以上生命值时，获得@AttackSpeed*100@%攻击速度。,DA_Juggernaut19_Emblem,主宰纹章,cdragon,2
+,,,,,,,,,,,,DA_KDA19_Emblem,K/DA纹章,no_cdragon_match,
+,,,,,,,,,,,,DA_KDA19_PrismaticQuestItem,【KDA】棱彩任务,no_cdragon_match,
+10.0,,,,,,,20.0,,,TFT_Item_RunaansHurricane,攻击提供@ADOnAttack*100@%可叠加的物理加成，至多至@MaxStacks@次攻击。在@MaxStacks@次攻击后，获得@ASCapstone*100@%攻击速度。,DA_KrakensFury,海妖之怒,cdragon,1
+20.0,,,,,,,40.0,,,TFT5_Item_RunaansHurricaneRadiant,攻击提供<TFTRadiantItemBonus>@ADOnAttack*100@%</TFTRadiantItemBonus>可叠加的物理加成，至多至@MaxStacks@次攻击。在@MaxStacks@次攻击后，获得<TFTRadiantItemBonus>@ASCapstone*100@%</TFTRadiantItemBonus>攻击速度。,DA_KrakensFury_Radiant,光明版海妖之怒,cdragon,1
+15.0,,,,2000.0,,,,,,TFT_Item_LastWhisper,来自攻击和技能的伤害会对目标施加持续@ArmorBreakDuration@秒的@ArmorReductionPercent@%<TFTKeyword>护甲击碎</TFTKeyword>。这个效果不会叠加。<br><br><tftitemrules><tftbold>护甲击碎</tftbold>：降低护甲值</tftitemrules>,DA_LastWhisper,最后的轻语,cdragon,1
+45.0,,,,4000.0,,,,,,TFT5_Item_LastWhisperRadiant,来自攻击和技能的伤害会对目标施加持续<TFTRadiantItemBonus>到战斗环节结束</TFTRadiantItemBonus>的@ArmorReductionPercent@% <TFTKeyword>护甲击碎</TFTKeyword>。这个效果不会叠加。<br><br><tftitemrules><tftbold>护甲击碎</tftbold>：降低护甲值</tftitemrules>,DA_LastWhisperRadiant,光明版最后的轻语,cdragon,1
+,,,,,,,,,,TFT_Consumable_RecommendedArmory,用在一个弈子身上即可开启一个武器库，包含为其特别定制的装备。<br><br><rules>这些装备都是基于该弈子的推荐装备。</rules>,DA_LuckyItemChest,幸运装备宝箱,cdragon,1
+,,,,,,,,,,TFT_Assist_MasterworkUpgrade,杰作升级,DA_MasterworkUpgrade,杰作升级,cdragon,3
+,20.0,,,,,150.0,,,,TFT_Item_Morellonomicon,攻击和技能的伤害对敌人们造成持续@BurnDuration@秒的@BurnPercent@%<TFTKeyword>灼烧</TFTKeyword>效果和@GrievousWoundsPercent@%<TFTKeyword>重伤</TFTKeyword>效果。<br><br><tftitemrules><tftbold>灼烧</tftbold>：每秒造成目标一部分最大生命值的真实伤害<br><tftbold>重伤</tftbold>：降低受到的治疗效果</tftitemrules>,DA_Morellonomicon,莫雷洛秘典,cdragon,1
+,35.0,,,,,300.0,,,,TFT5_Item_MorellonomiconRadiant,攻击和技能的伤害对敌人们造成持续<TFTRadiantItemBonus>@BurnDuration@</TFTRadiantItemBonus>秒的@BurnPercent@%<TFTKeyword>灼烧</TFTKeyword>效果和@GrievousWoundsPercent@%<TFTKeyword>重伤</TFTKeyword>效果。<br><br><tftitemrules><tftbold>灼烧</tftbold>：每秒造成目标一部分最大生命值的真实伤害<br><tftbold>重伤</tftbold>：降低受到的治疗效果</tftitemrules>,DA_MorellonomiconRadiant,光明版莫雷洛秘典,cdragon,1
+,,,,,,,,,,,,DA_Mosher19_Emblem,舞者纹章,no_cdragon_match,
+,15.0,,,2000.0,,150.0,,,,TFT_Item_Leviathan,每次普攻提供@BaseManaOnHit@额外法力值，如果暴击则提升至@ManaOnCrit@额外法力值。,DA_NashorsTooth,纳什之牙,cdragon,1
+,30.0,,,4000.0,,300.0,,,,TFT5_Item_LeviathanRadiant,每次普攻提供<TFTRadiantItemBonus>@BaseManaOnHit@</TFTRadiantItemBonus>额外法力值，如果暴击则提升至<TFTRadiantItemBonus>@ManaOnCrit@</TFTRadiantItemBonus>额外法力值。,DA_NashorsToothRadiant,光明版纳什之牙,cdragon,1
+,,,,,,,,,,,,DA_Oceansong19_Emblem,海之歌纹章,no_cdragon_match,
+,,,,,,,,,,,,DA_Pentakill19_Emblem,五杀乐队纹章,no_cdragon_match,
+,,,,,,,,,,,,DA_Pentakill19_PrismaticQuestItem,【五杀乐队】棱彩任务,no_cdragon_match,
+,,25.0,,,,,25.0,,,TFT_Item_FrozenHeart,战斗开始时：获得@CombatStartMana@法力值。<br><br>在@HealthThreshold@%生命值时，获得@TriggerMana@法力值和相当于@ShieldHealthPercent@%最大生命值的护盾值。,DA_ProtectorsVow,圣盾使的誓约,cdragon,1
+,,50.0,,,,,50.0,,,TFT5_Item_FrozenHeartRadiant,战斗开始时：获得<TFTRadiantItemBonus>@CombatStartMana@</TFTRadiantItemBonus>法力值。<br><br>在@HealthThreshold@%生命值时，获得<TFTRadiantItemBonus>@TriggerMana@法力值</TFTRadiantItemBonus>和相当于<TFTRadiantItemBonus>@ShieldHealthPercent@%最大生命值</TFTRadiantItemBonus>的护盾值。,DA_ProtectorsVowRadiant,光明版圣盾使的誓约,cdragon,1
+,,,,2000.0,,,20.0,,,TFT_Item_Quicksilver,战斗开始时：获得持续@SpellShieldDuration@秒的控制免疫效果。<br><br>每秒获得@ProcAttackSpeed*100@%可叠加的攻击速度。,DA_Quicksilver,水银,cdragon,1
+,,,,4000.0,,,40.0,,,TFT5_Item_QuicksilverRadiant,战斗开始时：获得持续<TFTRadiantItemBonus>@SpellShieldDuration@</TFTRadiantItemBonus>秒的控制免疫效果。<br><br>每秒获得<TFTRadiantItemBonus>@ProcAttackSpeed*100@%</TFTRadiantItemBonus>可叠加的攻击速度。,DA_QuicksilverRadiant,光明版水银,cdragon,1
+,55.0,,,,,,,,,TFT_Item_RabadonsDeathcap,<tftitemrules>这顶不起眼的帽子可以帮助你创造，或毁灭，这个世界本身。</tftitemrules><br><br>@TFTUnitProperty.:TFT_Augment_DeadlierCaps_TRAKey@,DA_RabadonsDeathcap,灭世者的死亡之帽,cdragon,2
+,100.0,,,,,,,,,TFT5_Item_RabadonsDeathcapRadiant,<tftitemrules>它见证过——并释放过——奇迹和灾难。</tftitemrules><br><br>@TFTUnitProperty.:TFT_Augment_DeadlierCaps_TRAKey@,DA_RabadonsDeathcap_Radiant,光明版灭世者的死亡之帽,cdragon,1
+,,,,,,,,,,TFT_Consumable_RecommendedArmoryRadiant,用在一个弈子身上即可开启一个特别适合该弈子的<TFTRadiantItemBonus>光明</TFTRadiantItemBonus>武器库。<br><br><rules>这些装备都是基于弈子的推荐装备。</rules>,DA_RadiantLuckyItemChest,光明版幸运装备宝箱,cdragon,1
+,,,,,,150.0,,,,TFT4_Item_OrnnRanduinsSanctum,战斗开始时：提供%i:scaleArmor% @BonusDefense@护甲和%i:scaleMR% @BonusDefense@魔抗给携带者和邻格的友军们。<br><br>​​<tftitemrules>[辅助装]</tftitemrules>,DA_RanduinsOmen,兰顿之兆,cdragon,1
+,,,,,,,,,,TFT_Item_RapidFireCannon,攻击和技能的伤害对敌人们造成持续@Duration@秒的@BurnPercent@%<TFTKeyword>灼烧</TFTKeyword>效果和@HealingReductionPct@%<TFTKeyword>重伤</TFTKeyword>效果。<br><br><tftitemrules><tftbold>灼烧</tftbold>：每秒造成目标一部分最大生命值的真实伤害<br><tftbold>重伤</tftbold>：降低受到的治疗效果</tftitemrules>,DA_RedBuff,红霸符,cdragon,1
+,,,,,,,,,,TFT5_Item_RapidFirecannonRadiant,攻击和技能的伤害对敌人们造成持续@Duration@秒的<TFTRadiantItemBonus>@BurnPercent@%</TFTRadiantItemBonus><TFTKeyword>灼烧</TFTKeyword>效果和@HealingReductionPct@%<TFTKeyword>重伤</TFTKeyword>效果。<br><br><tftitemrules><tftbold>灼烧</tftbold>：每秒造成目标一部分最大生命值的真实伤害<br><tftbold>重伤</tftbold>：降低受到的治疗效果</tftitemrules><br>,DA_RedBuffRadiant,光明版红霸符,cdragon,1
+,,,,,,,,,,TFT_Consumable_ItemReroller,拆卸所有装备并将它们随机变形为拥有相似类型和品质的全新装备。<br><br><tftitemrules>[消耗品 - 这个物品会在使用后消失。]</tftitemrules>,DA_Reforger,装备重铸器,cdragon,2
+,,,,,,,,,,,,DA_Renegade19_Emblem,非主流纹章,no_cdragon_match,
+,,,,,,,,,,TFT14_Consumable_Salvager,对一个弈子使用，即可移除其所有装备并将它们拆解为基础装备。<br><br><tftitemrules>[消耗品 - 这个装备会在使用后消失。]</tftitemrules>,DA_ScissorSalvager,打捞术,cdragon,3
+15.0,15.0,,,,,,,,,TFT_Item_SpearOfShojin,每次普攻提供@FlatManaRestore@额外法力值。,DA_SpearOfShojin,朔极之矛,cdragon,2
+30.0,30.0,,,,,,,,,TFT5_Item_SpearOfShojinRadiant,每次普攻提供<TFTRadiantItemBonus>@FlatManaRestore@额外法力值。</TFTRadiantItemBonus>,DA_SpearOfShojinRadiant,光明版朔极之矛,cdragon,1
+,,,,,,300.0,,,,TFT_Item_Redemption,每秒回复@MissingHealthHeal*100@%已损失生命值。,DA_SpiritVisage,振奋盔甲,cdragon,3
+,,,,,,700.0,,,,TFT5_Item_RedemptionRadiant,每秒回复<TFTRadiantItemBonus>@MissingHealthHeal*100@%</TFTRadiantItemBonus>已损失生命值。,DA_SpiritVisage_Radiant,光明版振奋盔甲,cdragon,1
+,,20.0,,2000.0,,250.0,,,,TFT_Item_NightHarvester,获得@BaseDurability*100@%伤害减免。在高于@ThresholdForEmpower*100@%生命值时，转而获得@EmpoweredDurability*100@%伤害减免。<br><br>@TFTUnitProperty.:TFT_Augment_WarmogsBuckle_TRAKey@,DA_SteadfastHeart,坚定之心,cdragon,2
+,,40.0,,4000.0,,600.0,,,,TFT5_Item_NightHarvesterRadiant,获得<TFTRadiantItemBonus>@BaseDurability*100@%</TFTRadiantItemBonus>伤害减免。在高于@ThresholdForEmpower*100@%生命值时，转而获得<TFTRadiantItemBonus>@EmpoweredDurability*100@%</TFTRadiantItemBonus>伤害减免。<br><br>@TFTUnitProperty.:TFT_Augment_WarmogsBuckle_TRAKey@,DA_SteadfastHeartRadiant,光明版坚定之心,cdragon,1
+45.0,,,,,,300.0,,,,TFT_Item_SteraksGage,在@HealthThreshold@%生命值时，获得相当于携带者@PercentHealthShield*100@%最大生命值的护盾值，在@ShieldDuration@秒内快速衰减。,DA_SteraksGage,斯特拉克的挑战护手,cdragon,1
+90.0,,,,,,600.0,,,,TFT5_Item_SteraksGageRadiant,在@HealthThreshold@%生命值时，获得相当于携带者<TFTRadiantItemBonus>@PercentHealthShield*100@%</TFTRadiantItemBonus>最大生命值的护盾值，在<TFTRadiantItemBonus>@ShieldDuration@</TFTRadiantItemBonus>秒内快速衰减。,DA_SteraksGageRadiant,光明版斯特拉克的挑战护手,cdragon,1
+,,,,2000.0,,150.0,,,,TFT_Item_PowerGauntlet,暴击提供持续@Duration@秒的@BuffDamageAmp*100@%伤害增幅，可叠加至多@MaxStacks@次。,DA_StrikersFlail,强袭者的链枷,cdragon,1
+,,,,4000.0,,300.0,,,,TFT5_Item_TrapClawRadiant,暴击提供持续@Duration@秒的<TFTRadiantItemBonus>@BuffDamageAmp*100@%</TFTRadiantItemBonus>伤害增幅，可叠加至多@MaxStacks@次。,DA_StrikersFlailRadiant,光明版强袭者的链枷,cdragon,1
+,,20.0,,,,150.0,,,,TFT_Item_RedBuff,获得@BonusPercentHP*100@%最大生命值。<br><br>每过@ICD@秒，对@HexRange@格内的一名敌人施加持续@BurnDuration@秒的@BurnPercent@%<TFTKeyword>灼烧</TFTKeyword>效果和@GrievousWoundsPercent@%<TFTKeyword>重伤</TFTKeyword>效果。<br><br><tftitemrules><tftbold>灼烧</tftbold>：每秒造成目标一部分最大生命值的真实伤害<br><tftbold>重伤</tftbold>：降低受到的治疗效果</tftitemrules>,DA_SunfireCape,日炎斗篷,cdragon,2
+,,40.0,,,,300.0,,,,TFT5_Item_SunfireCapeRadiant,获得<TFTRadiantItemBonus>@BonusPercentHP*100@%</TFTRadiantItemBonus>最大生命值。<br><br>每@ICD@秒，对@HexRange@格内的一名敌人施加持续@BurnDuration@秒的<TFTRadiantItemBonus>@BurnPercent@%</TFTRadiantItemBonus><TFTKeyword>灼烧</TFTKeyword>效果和@GrievousWoundsPercent@%<TFTKeyword>重伤</TFTKeyword>效果。<br><br><tftitemrules><tftbold>灼烧</tftbold>：每秒造成目标一部分最大生命值的真实伤害<br><tftbold>重伤</tftbold>：降低受到的治疗效果</tftitemrules>,DA_SunfireCape_Radiant,光明版日炎斗篷,cdragon,1
+,,,,,,,,,,,,DA_Swiftstriker19_Emblem,迅击鼓手纹章,no_cdragon_match,
+,,,,,,,,,,TFT_Item_TacticiansRing,你的队伍获得+@MaxArmySizeIncrease@最大队伍规模。<br><br>在战斗@Timer@秒后，有@PercentGoldChance@%几率掉落1金币。<br><br><tftitemrules>“……以及一点运气。”</tftitemrules>,DA_TacticiansCape,金锅铲冠冕,cdragon,2
+,,,,,,,,,,TFT_Item_ForceOfNature,你的队伍获得+@MaxArmySizeIncrease@最大队伍规模。<br><br>在你赢下战斗时，有@PercentGoldChance@%几率掉落1金币。<br><br><tftitemrules>“……某位英雄的心……”</tftitemrules>,DA_TacticiansCrown,金铲铲冠冕,cdragon,2
+,,,,,,,,,,TFT_Item_TacticiansScepter,你的队伍获得+@MaxArmySizeIncrease@最大队伍规模。<br><br>在携带者阵亡时，有@PercentGoldChance@%几率掉落1金币。<br><br><tftitemrules>“充满了某位哲学家的智慧……”</tftitemrules>,DA_TacticiansShield,金锅锅冠冕,cdragon,2
+,,,,2000.0,,150.0,,,,TFT_Item_ThiefsGloves,每一回合：装备2件随机装备。<br><br><tftitemrules>[需要用掉3个装备格。]</tftitemrules><br>@TFTUnitProperty.:TFT_BindOnEquipTRA@,DA_ThiefsGloves,窃贼手套,cdragon,4
+,,,,2000.0,,150.0,,,,TFT5_Item_ThiefsGlovesRadiant,每一回合：装备2件随机<TFTRadiantItemBonus>光明</TFTRadiantItemBonus>武器。<br><br><tftitemrules>[需要用掉3个装备格。]</tftitemrules><br>@TFTUnitProperty.:TFT_BindOnEquipTRA@,DA_ThiefsGlovesRadiant,光明版窃贼手套,cdragon,1
+,,20.0,,,,,,,,TFT_Item_TitansResolve,在攻击或承受伤害时获得@StackingAD*100@%物理加成和@StackingSP@%法术加成，至多可叠加@StackCap@次。<br><br>在叠满层数后，获得@StackedAmp*100@%伤害增幅，并获得控制免疫。,DA_TitansResolve,泰坦的坚决,cdragon,1
+,,40.0,,,,,,,,TFT5_Item_TitansResolveRadiant,在攻击或承受伤害时获得<TFTRadiantItemBonus>@StackingAD*100@%</TFTRadiantItemBonus>物理加成和<TFTRadiantItemBonus>@StackingSP@%</TFTRadiantItemBonus>法术加成，至多可叠加@StackCap@次。<br><br>在叠满层数后，获得<TFTRadiantItemBonus>@StackedAmp*100@%</TFTRadiantItemBonus>伤害增幅，并获得控制免疫。,DA_TitansResolve_Radiant,光明版泰坦的坚决,cdragon,1
+,,,,,,,,,,,,DA_TrueDamage19_Emblem,真实伤害纹章,no_cdragon_match,
+,,,,,,,,,,,,DA_TrueDamage19_PrismaticQuestItem,【真实伤害】棱彩任务,no_cdragon_match,
+,,,,,,,,,,,,DA_Virtuosos19_Emblem,古典乐纹章,no_cdragon_match,
+,35.0,,,,,,,,,TFT_Item_StatikkShiv,来自攻击和技能的伤害会对目标施加持续@MRShredDuration@秒的@MRShred@%<TFTKeyword>魔抗击碎</TFTKeyword>。这个效果不会叠加。<br><br><tftitemrules><tftbold>魔抗击碎</tftbold>：降低魔抗值</tftitemrules>,DA_VoidStaff,虚空之杖,cdragon,1
+,75.0,,,,,,,,,TFT5_Item_StatikkShivRadiant,来自攻击和技能的伤害会对目标施加持续<TFTRadiantItemBonus>至战斗环节结束</TFTRadiantItemBonus>的@MRShred@%<TFTKeyword>魔抗击碎</TFTKeyword>。这个效果不会叠加。<br><br><tftitemrules><tftbold>魔抗击碎</tftbold>：降低魔抗值</tftitemrules>,DA_VoidStaffRadiant,光明版虚空之杖,cdragon,1
+,,,,,,500.0,,,,TFT_Item_WarmogsArmor,获得@BonusPercentHP*100@%最大生命值。<br>,DA_WarmogsArmor,狂徒铠甲,cdragon,3
+,,,,,,1200.0,,,,TFT5_Item_WarmogsArmorRadiant,获得<TFTRadiantItemBonus>@BonusPercentHP*100@%</TFTRadiantItemBonus>最大生命值。,DA_WarmogsArmorRadiant,光明版狂徒铠甲,cdragon,1
+,,,3000.0,,,150.0,,,,TFT_Item_ZekesHerald,战斗开始时：提供%i:scaleAS% @AttackSpeed@%攻击速度给携带者和同一排2格内的友军们。​​<br><br>​​<tftitemrules>[辅助装]</tftitemrules>,DA_ZekesHerald,基克的先驱,cdragon,2
+,,,,,,150.0,,,,TFT_Item_TitanicHydra,战斗环节开始时：<TFTKeyword>嘲讽</TFTKeyword>。<br>在阵亡后，一个【虚空生物】会爬起来<TFTKeyword>嘲讽</TFTKeyword>附近的敌人。从召唤单位上爬起来的【虚空生物】会被大幅削弱。<br><br><tftitemrules><tftbold>嘲讽</tftbold>：能够攻击且已将嘲讽者纳入攻击距离的敌人都必须攻击嘲讽者</tftitemrules>,DA_ZZRotPortal,兹若特传送门,cdragon,2
+,,,,,,,,,,TFT_Consumable_ChampionDuplicator_I,用在一位1费弈子身上，即可生成一个该弈子的1星版本。,TFT_Consumable_ChampionDuplicator_I,微型英雄复制器,cdragon,1
+,,,,,,,,,,TFT15_Item_ProdigyEmblemItem,携带者获得【天才】羁绊。<br>施放技能时，为生命值百分比最低的那个友军提供相当于@ManaConversion*100@%法力花费的护盾值。,TFT_Emblem_CHANGEME,天才纹章,cdragon,1

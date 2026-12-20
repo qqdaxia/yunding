@@ -1,0 +1,527 @@
+{
+ "units": {
+  "ahri": {
+   "name": "阿狸",
+   "cost": 4,
+   "traits": []
+  },
+  "akalitruedamage": {
+   "name": "阿卡丽",
+   "cost": 5,
+   "traits": []
+  },
+  "akalikda": {
+   "name": "阿卡丽",
+   "cost": 5,
+   "traits": []
+  },
+  "alistar": {
+   "name": "阿利斯塔",
+   "cost": 4,
+   "traits": []
+  },
+  "alune": {
+   "name": "拉露恩",
+   "cost": 4,
+   "traits": []
+  },
+  "amumu": {
+   "name": "阿木木",
+   "cost": 3,
+   "traits": []
+  },
+  "annie": {
+   "name": "安妮",
+   "cost": 2,
+   "traits": []
+  },
+  "aphelios": {
+   "name": "厄斐琉斯",
+   "cost": 5,
+   "traits": []
+  },
+  "ashe": {
+   "name": "艾希",
+   "cost": 2,
+   "traits": []
+  },
+  "aurora": {
+   "name": "阿萝拉",
+   "cost": 4,
+   "traits": []
+  },
+  "bard": {
+   "name": "巴德",
+   "cost": 3,
+   "traits": []
+  },
+  "baronnashor": {
+   "name": "纳什男爵",
+   "cost": 7,
+   "traits": []
+  },
+  "braum": {
+   "name": "布隆",
+   "cost": 3,
+   "traits": []
+  },
+  "briar": {
+   "name": "贝蕾亚",
+   "cost": 3,
+   "traits": []
+  },
+  "camille": {
+   "name": "卡蜜尔",
+   "cost": 2,
+   "traits": []
+  },
+  "draven": {
+   "name": "德莱文",
+   "cost": 3,
+   "traits": []
+  },
+  "drmundo": {
+   "name": "蒙多医生",
+   "cost": 5,
+   "traits": []
+  },
+  "ekko": {
+   "name": "艾克",
+   "cost": 3,
+   "traits": []
+  },
+  "elise": {
+   "name": "伊莉丝",
+   "cost": 1,
+   "traits": []
+  },
+  "evelynn": {
+   "name": "伊芙琳",
+   "cost": 3,
+   "traits": []
+  },
+  "ezreal": {
+   "name": "伊泽瑞尔",
+   "cost": 2,
+   "traits": []
+  },
+  "galio": {
+   "name": "加里奥",
+   "cost": 3,
+   "traits": []
+  },
+  "garen": {
+   "name": "盖伦",
+   "cost": 4,
+   "traits": []
+  },
+  "gnar": {
+   "name": "纳尔",
+   "cost": 1,
+   "traits": []
+  },
+  "gragas": {
+   "name": "古拉加斯",
+   "cost": 2,
+   "traits": []
+  },
+  "graves": {
+   "name": "格雷福斯",
+   "cost": 4,
+   "traits": []
+  },
+  "gwen": {
+   "name": "格温",
+   "cost": 5,
+   "traits": []
+  },
+  "illaoi": {
+   "name": "俄洛伊",
+   "cost": 2,
+   "traits": []
+  },
+  "janna": {
+   "name": "迦娜",
+   "cost": 5,
+   "traits": []
+  },
+  "jax": {
+   "name": "贾克斯",
+   "cost": 2,
+   "traits": []
+  },
+  "jhin": {
+   "name": "烬",
+   "cost": 4,
+   "traits": []
+  },
+  "jinx": {
+   "name": "金克丝",
+   "cost": 4,
+   "traits": []
+  },
+  "kaisa": {
+   "name": "卡莎",
+   "cost": 3,
+   "traits": []
+  },
+  "karthus": {
+   "name": "卡尔萨斯",
+   "cost": 2,
+   "traits": []
+  },
+  "katarina": {
+   "name": "卡特琳娜",
+   "cost": 1,
+   "traits": []
+  },
+  "kayle": {
+   "name": "凯尔",
+   "cost": 4,
+   "traits": []
+  },
+  "kayn": {
+   "name": "凯隐",
+   "cost": 1,
+   "traits": []
+  },
+  "kennen": {
+   "name": "凯南",
+   "cost": 1,
+   "traits": []
+  },
+  "kobuko": {
+   "name": "可酷伯",
+   "cost": 1,
+   "traits": []
+  },
+  "ksante": {
+   "name": "奎桑提",
+   "cost": 3,
+   "traits": []
+  },
+  "leesin": {
+   "name": "李青",
+   "cost": 5,
+   "traits": []
+  },
+  "leona": {
+   "name": "蕾欧娜",
+   "cost": 4,
+   "traits": []
+  },
+  "lillia": {
+   "name": "莉莉娅",
+   "cost": 1,
+   "traits": []
+  },
+  "locke": {
+   "name": "洛克",
+   "cost": 4,
+   "traits": []
+  },
+  "lucian": {
+   "name": "卢锡安",
+   "cost": 2,
+   "traits": []
+  },
+  "lulu": {
+   "name": "璐璐",
+   "cost": 2,
+   "traits": []
+  },
+  "lux": {
+   "name": "拉克丝",
+   "cost": 2,
+   "traits": []
+  },
+  "malzahar": {
+   "name": "玛尔扎哈",
+   "cost": 3,
+   "traits": []
+  },
+  "mel": {
+   "name": "梅尔",
+   "cost": 4,
+   "traits": []
+  },
+  "missfortune": {
+   "name": "厄运小姐",
+   "cost": 5,
+   "traits": []
+  },
+  "mordekaiser": {
+   "name": "莫德凯撒",
+   "cost": 5,
+   "traits": []
+  },
+  "nasus": {
+   "name": "内瑟斯",
+   "cost": 2,
+   "traits": []
+  },
+  "neeko": {
+   "name": "妮蔻",
+   "cost": 1,
+   "traits": []
+  },
+  "nidalee": {
+   "name": "奈德丽",
+   "cost": 5,
+   "traits": []
+  },
+  "nunu": {
+   "name": "努努和威朗普",
+   "cost": 5,
+   "traits": []
+  },
+  "olaf": {
+   "name": "奥拉夫",
+   "cost": 1,
+   "traits": []
+  },
+  "pyke": {
+   "name": "派克",
+   "cost": 5,
+   "traits": []
+  },
+  "qiyana": {
+   "name": "奇亚娜",
+   "cost": 2,
+   "traits": []
+  },
+  "rakan": {
+   "name": "洛",
+   "cost": 7,
+   "traits": []
+  },
+  "rell": {
+   "name": "芮尔",
+   "cost": 5,
+   "traits": []
+  },
+  "renataglasc": {
+   "name": "烈娜塔·戈拉斯克",
+   "cost": 2,
+   "traits": []
+  },
+  "renekton": {
+   "name": "雷克顿",
+   "cost": 2,
+   "traits": []
+  },
+  "samira": {
+   "name": "莎弥拉",
+   "cost": 2,
+   "traits": []
+  },
+  "senna": {
+   "name": "赛娜",
+   "cost": 3,
+   "traits": []
+  },
+  "seraphineindie": {
+   "name": "萨勒芬妮",
+   "cost": 2,
+   "traits": []
+  },
+  "sett": {
+   "name": "瑟提",
+   "cost": 1,
+   "traits": []
+  },
+  "shyvana": {
+   "name": "希瓦娜",
+   "cost": 4,
+   "traits": []
+  },
+  "smeech": {
+   "name": "史密奇",
+   "cost": 7,
+   "traits": []
+  },
+  "sona": {
+   "name": "娑娜",
+   "cost": 7,
+   "traits": []
+  },
+  "swain": {
+   "name": "斯维因",
+   "cost": 3,
+   "traits": []
+  },
+  "syndra": {
+   "name": "辛德拉",
+   "cost": 3,
+   "traits": []
+  },
+  "taliyah": {
+   "name": "塔莉垭",
+   "cost": 5,
+   "traits": []
+  },
+  "taric": {
+   "name": "塔里克",
+   "cost": 1,
+   "traits": []
+  },
+  "teemo": {
+   "name": "提莫",
+   "cost": 5,
+   "traits": []
+  },
+  "thresh": {
+   "name": "锤石",
+   "cost": 4,
+   "traits": []
+  },
+  "tibbers": {
+   "name": "提伯斯",
+   "cost": 3,
+   "traits": []
+  },
+  "tristana": {
+   "name": "崔丝塔娜",
+   "cost": 2,
+   "traits": []
+  },
+  "twistedfate": {
+   "name": "崔斯特",
+   "cost": 5,
+   "traits": []
+  },
+  "varus": {
+   "name": "韦鲁斯",
+   "cost": 1,
+   "traits": []
+  },
+  "vayne": {
+   "name": "薇恩",
+   "cost": 4,
+   "traits": []
+  },
+  "vi": {
+   "name": "蔚",
+   "cost": 5,
+   "traits": []
+  },
+  "viego": {
+   "name": "佛耶戈",
+   "cost": 3,
+   "traits": []
+  },
+  "vladimir": {
+   "name": "弗拉基米尔",
+   "cost": 5,
+   "traits": []
+  },
+  "wukong": {
+   "name": "孙悟空",
+   "cost": 4,
+   "traits": []
+  },
+  "xayah": {
+   "name": "霞",
+   "cost": 4,
+   "traits": []
+  },
+  "yasuo": {
+   "name": "亚索",
+   "cost": 4,
+   "traits": []
+  },
+  "yone": {
+   "name": "永恩",
+   "cost": 4,
+   "traits": []
+  },
+  "yorick": {
+   "name": "约里克",
+   "cost": 4,
+   "traits": []
+  },
+  "yunara": {
+   "name": "芸阿娜",
+   "cost": 1,
+   "traits": []
+  },
+  "yuumi": {
+   "name": "悠米",
+   "cost": 4,
+   "traits": []
+  },
+  "zac": {
+   "name": "扎克",
+   "cost": 4,
+   "traits": []
+  },
+  "zeri": {
+   "name": "泽丽",
+   "cost": 5,
+   "traits": []
+  },
+  "ziggs": {
+   "name": "吉格斯",
+   "cost": 1,
+   "traits": []
+  },
+  "zoe": {
+   "name": "佐伊",
+   "cost": 1,
+   "traits": []
+  }
+ },
+ "traits": {
+  "akalitruedamageuniquetrait": "说唱女王",
+  "alistaruniquetrait": "乡村音乐",
+  "amumuuniquetrait": "EMO",
+  "arcanist": "法师",
+  "baronnashoruniquetrait": "一只怪乐团",
+  "bodyguard": "护卫",
+  "choreographer": "编舞师",
+  "collab": "合奏",
+  "demonvision": "摇滚恶魔",
+  "drmundouniquetrait": "唱片大亨",
+  "edm": "电子舞曲",
+  "encore": "安可",
+  "frontman": "主唱",
+  "garenuniquetrait": "合成器浪潮",
+  "glitterbomb": "高能流行",
+  "gwenuniquetrait": "灵罗吉他",
+  "heartsteel": "心之钢",
+  "heavenscale": "国风",
+  "hitmaker": "音乐制作人",
+  "illbeats": "大触打击乐",
+  "ionicspark": "离子火花",
+  "jannauniquetrait": "乐风仙子",
+  "jazz": "爵士乐",
+  "juggernaut": "主宰",
+  "kda": "K/DA",
+  "malzaharuniquetrait": "作曲家",
+  "manager": "经纪人",
+  "missfortuneuniquetrait": "8比特音乐",
+  "mosher": "舞者",
+  "mysticinstrument": "神秘乐器",
+  "nidaleeuniquetrait": "马里亚奇",
+  "nunuuniquetrait": "迪斯科",
+  "oceansong": "海之歌",
+  "pentakill": "五杀乐队",
+  "prodigy": "天才",
+  "rakanuniquetrait": "幻翎BOYS",
+  "relluniquetrait": "节奏大师",
+  "renegade": "非主流",
+  "rnb": "R&B",
+  "seraphineindietrait": "独立音乐人",
+  "seraphinerisingstartrait": "明日新星",
+  "seraphinesuperstartrait": "超级巨星",
+  "sonauniquetrait": "音乐总监",
+  "swiftstriker": "迅击鼓手",
+  "teemouniquetrait": "气氛大王",
+  "trickshot": "花式射手",
+  "truedamage": "真实伤害",
+  "twistedfateuniquetrait": "探戈",
+  "virtuosos": "古典乐",
+  "zeriuniquetrait": "哥特"
+ },
+ "version": "16.24.1"
+}

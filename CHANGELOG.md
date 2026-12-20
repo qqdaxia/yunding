@@ -1,0 +1,4 @@
+# 更新日志
+
+- 2026-12-20 | 首次公开快照 `ee3b9b2`：TFT/JJC 两套独立攻略 harness（TFT 19.2 主口径 7,489 局，H1 exploratory_only、H2/H3 unit_invalid，判级上限 T3；JJC 19.19.3） | manifest 223 文件 d9d81461af0d | commit ee3b9b2
+- 2026-12-20 | README / CHANGELOG / publish script | manifest 229 文件 34c02946191a | commit ee3b9b2

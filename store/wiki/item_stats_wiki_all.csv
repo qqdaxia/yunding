@@ -1,0 +1,171 @@
+AD,AP,Armor,AttackSpeed,CritChance,DamageAmp,Durability,Health,MagicResist,ManaRegen,Omnivamp,StartingMana,item_id,name_cn,passive,slug,source
+,15.0,,,,,,,30.0,6.0,,15.0,DA_AdaptiveHelm,适应性头盔,"Combat start: The holder gains two effects, regardless of starting position. Front Two Rows: 45 Armor and Magic Resist . Gain 1 Mana when struck by an attack. Back Two Rows: 45 Ability Power . Gain 15 Mana every 3 seconds.",Radiant_Adaptive_Helm,wiki
+,15.0,,,,,,,30.0,6.0,,15.0,DA_AdaptiveHelm_Radiant,光明版适应性头盔,"Combat start: The holder gains two effects, regardless of starting position. Front Two Rows: 45 Armor and Magic Resist . Gain 1 Mana when struck by an attack. Back Two Rows: 45 Ability Power . Gain 15 Mana every 3 seconds.",Radiant_Adaptive_Helm,wiki
+,10.0,,,,,,150.0,,,,,DA_Arcanist19_Emblem,法师纹章,The holder gains the Arcanist trait.,Arcanist_Emblem,wiki
+,,,,,,,,,,,,DA_ArchangelsStaff,大天使之杖,,,no_page
+,,,,,,,,,,,,DA_ArchangelsStaffRadiant,光明版大天使之杖,,,no_page
+,,50.0,,,,,400.0,,,,,DA_Artifact_AegisOfDawn,黎明圣盾,"Every 2. 5 seconds, steal 3 Armor from enemies within 1 hex and heal for 15% of the holder's Armor . Healing increases based on Stage.",Aegis_of_Dawn,wiki
+,,,,,,,400.0,70.0,,,,DA_Artifact_AegisOfDusk,黄昏圣盾,"Every 2. 5 seconds, steal 3 Magic Resist from enemies within 1 hex and deal 15% of the holder's Magic Resist as magic damage . Damage increases based on Stage.",Aegis_of_Dusk,wiki
+,40.0,,,,,,,,2.0,,15.0,DA_Artifact_BlightingJewel,枯萎珠宝,"Dealing magic damage reduces the target's Magic Resist by 4. If their Magic Resist is 0, this grants the holder 10 mana instead.",Blighting_Jewel,wiki
+25.0,25.0,,25.0,,,,,,,,,DA_Artifact_CappaJuice,帽子饮品,The holder dons a Hat on each takedown. The holder gains 1% Attack Damage and Ability Power per Hat. On death lose 20% of all Hats.,Cappa_Juice,wiki
+20.0,20.0,,,,,,,,1.0,,,DA_Artifact_Dawncore,黎明核心,"The holder's Abilities cost 10 less Mana to cast. Subsequent casts make the Ability cost 5% less, to a minimum of 15.",Dawncore,wiki
+,,,,,,,,,,,,DA_Artifact_DeathsDefiance,死亡蔑视,,,no_page
+,35.0,,,,,,,,1.0,,,DA_Artifact_EternalPact,永恒契约,"Once per combat, bind to the highest Max Health allied champion. If they die, gain 10 Mana Regen and 40% Ability Power . When the ally uses their ability, gain 10 Mana . Every 6 seconds, shield your ally for 200% of the holder's Ability Power .",Eternal_Pact,wiki
+35.0,,,35.0,,,,,,,,,DA_Artifact_Fishbones,鱼骨头,"Doubles the holder's attack range , and causes each of their attacks to target a random enemy.",Fishbones,wiki
+,,25.0,,,,,200.0,25.0,2.0,,,DA_Artifact_ForbiddenIdol,禁忌雕像,Shields have 50% of their value converted to maximum Health instead.,Forbidden_Idol,wiki
+,,,,,,,,,,,,DA_Artifact_GamblersBlade,投机者之刃,,,no_page
+35.0,,,,20.0,,,,,,,,DA_Artifact_GoldCollector,金币收集者,Attacks and Abilities execute enemies below 12% of their maximum Health . Executions on champions have a 25% chance to drop 1 gold .,Gold_Collector,wiki
+,,,,,,,400.0,,,20.0,,DA_Artifact_HellfireHatchet,恶火小斧,"Attacks deal 3% of the holder's max Health as bonus physical damage . For every 1% missing Health , gain 1.5% Attack Speed .",Hellfire_Hatchet,wiki
+,25.0,20.0,,,,,250.0,20.0,2.0,,15.0,DA_Artifact_HorizonFocus,视界专注,"Stunning an enemy causes lightning to strike them, dealing an additional 20% of their maximum Health as magic damage .",Horizon_Focus,wiki
+,,60.0,,,,,,60.0,,,,DA_Artifact_Hullcrusher,碎舰者,"Combat start: If there are no adjacent allies, gain 500 Health , 15% Attack Damage and 15% Ability Power .",Hullcrusher,wiki
+30.0,30.0,30.0,30.0,,,,300.0,30.0,,,25.0,DA_Artifact_InfinityForce,三相之力,,Infinity_Force,wiki
+,30.0,,20.0,,,,,,,,15.0,DA_Artifact_LichBane,巫妖之祸,The holder's first attack after each ability cast deals 200 / 270 / 340 / 410 / 480 (based on Stage) bonus magic damage . Damage increases based on Stage.,Lich_Bane,wiki
+,,40.0,,,,,,40.0,,,,DA_Artifact_LightshieldCrest,光盾徽章,"Every 3 seconds, Shields the lowest percent Health ally for 50% of the holder's combined Armor and Magic Resist . On death grants this shield to all allies.",Lightshield_Crest,wiki
+,,,,,,,,,,,,DA_Artifact_LudensTempest,卢登的激荡,,,no_page
+15.0,15.0,,15.0,,,,,,1.0,,15.0,DA_Artifact_Manazane,魔蕴,"After casting the first time in combat, gain 110 Mana over 5 seconds.",Manazane,wiki
+,,,60.0,20.0,15.0,25.0,,,,,,DA_Artifact_Mittens,连指手套,The wearer is also a Yordle trait.,Mittens,wiki
+,,,,,,,,,,,,DA_Artifact_MogulsMail,大亨之铠,,,no_page
+,,,,,,,,,,,,DA_Artifact_NavoriFlickerblade,纳沃利烁刃,,,no_page
+,,,55.0,,5.0,,,,,,,DA_Artifact_RapidFireCannon,疾射火炮,Increases the wearer's attack range by 1 hex .,Rapid_Firecannon,wiki
+,,,,,,,,,,,,DA_Artifact_SeekersArmguard,探索者的护臂,,,no_page
+150.0,,30.0,,,,,,30.0,,20.0,,DA_Artifact_SilvermereDawn,密银黎明,Grants immunity to stuns and the holder's attacks Stun the target for 0. 8 seconds.,Silvermere_Dawn,wiki
+,15.0,,15.0,,,,,,,,15.0,DA_Artifact_StatikkShiv,斯塔缇克电刃,Every 3rd attack deals 35 magic damage and 30% Shreds 4 enemies for 5 seconds.,Statikk_Shiv,wiki
+,,20.0,,,,,500.0,20.0,,,,DA_Artifact_TheIndomitable,顽强不屈,The holder's Move Speed is drastically reduced .,The_Indomitable,wiki
+15.0,,,15.0,,,,200.0,,,,,DA_Artifact_TitanicHydra,巨型九头蛇,Basic attacks deal 3% of your maximum health magic damage to the target and adjacent enemies behind them.,Titanic_Hydra,wiki
+,,,,,,10.0,300.0,,,,,DA_Artifact_VoidGauntlet,虚空护手,"Store 30% max Health plus 2. 5 % more every second. On death, unleash the stored Health as magic damage split between enemies within 4 hexes.",Void_Gauntlet,wiki
+,,,,,,,,,,,,DA_Artifact_WitsEnd,智慧末刃,,,no_page
+,,,,,,,,,,,,DA_Artifact_ZhonyasParadox,中娅悖论,,,no_page
+,,,,,,,,,,,,DA_Bard19_UniqueItem,巴德的旅者号角,,,no_page
+10.0,30.0,,,,,,,20.0,,40.0,,DA_Bloodthirster,饮血剑,"Physical damage heals the holder for 60% of the damage dealt . Upon falling below 40% Health , the holder gains a 40% max Health shield that lasts up to 5 seconds.",Radiant_Bloodthirster,wiki
+10.0,30.0,,,,,,,20.0,,40.0,,DA_BloodthirsterRadiant,光明版饮血剑,"Physical damage heals the holder for 60% of the damage dealt . Upon falling below 40% Health , the holder gains a 40% max Health shield that lasts up to 5 seconds.",Radiant_Bloodthirster,wiki
+60.0,10.0,,,,,,,,12.0,,30.0,DA_BlueBuff,蓝霸符,"After casting their Ability, the holder gains 30 Mana .",Radiant_Blue_Buff,wiki
+60.0,10.0,,,,,,,,12.0,,30.0,DA_BlueBuffRadiant,光明版蓝霸符,"After casting their Ability, the holder gains 30 Mana .",Radiant_Blue_Buff,wiki
+,,,,,,,150.0,,,,,DA_Bodyguard19_Emblem,护卫纹章,The holder gains the Bodyguard trait.,Bodyguard_Emblem,wiki
+,,40.0,,,,,,,,,,DA_BrambleVest,棘刺背心,"Negates all bonus damage from incoming critical strikes . On being hit by an attack, deal 250 / 300 / 350 (based on ★ Star Level) magic damage to all adjacent enemies. (once every 2. 5 seconds)",Radiant_Bramble_Vest,wiki
+,,40.0,,,,,,,,,,DA_BrambleVestRadiant,光明版棘刺背心,"Negates all bonus damage from incoming critical strikes . On being hit by an attack, deal 250 / 300 / 350 (based on ★ Star Level) magic damage to all adjacent enemies. (once every 2. 5 seconds)",Radiant_Bramble_Vest,wiki
+,,,,,,,250.0,,,,,DA_ChaliceOfPower,能量圣杯,Combat start: Grant 25 Ability Power and 10 Mana to the holder and allies within 2 hexes in the same row.,Chalice_of_Power,wiki
+,,,,,,,200.0,,1.0,,,DA_Choreographer19_Emblem,编舞师纹章,The holder gains the Choreographer trait and an additional bonus based on if they're placed in the front 2 rows or back 2 rows. Front: 25% increased healing and shielding . Back: 20% Attack Speed and additional movement speed .,Choreographer_Emblem,wiki
+,,,,,,,,,,,,DA_Component_BFSword,暴风大剑,,,no_page
+,,,,,,,,,,,,DA_Component_ChainVest,锁子甲,,,no_page
+,,,,,,,,,,,,DA_Component_FryingPan,金锅锅,,,no_page
+,,,,,,,,,,,,DA_Component_GiantsBelt,巨人腰带,,,no_page
+,,,,,,,,,,,,DA_Component_NeedlesslyLargeRod,无用大棒,,,no_page
+,,,,,,,,,,,,DA_Component_NegatronCloak,负极斗篷,,,no_page
+,,,,,,,,,,,,DA_Component_RecurveBow,反曲之弓,,,no_page
+,,,,,,,,,,,,DA_Component_SparringGloves,拳套,,,no_page
+,,,,,,,,,,,,DA_Component_Spatula,金铲铲,,,no_page
+,,,,,,,,,,,,DA_Component_TearOfTheGoddess,女神之泪,,,no_page
+,,,,,,,,,,,,DA_Consumable_ChampionDuplicator,英雄复制器,,,no_page
+,,,,,,,,,,,,DA_Consumable_GoldenItemRemover,金制装备拆卸器,,,no_page
+,,,,,,,,,,,,DA_Consumable_ItemRemover,装备拆卸器,,,no_page
+,,,,,,,,,,,,DA_Consumable_LesserChampionDuplicator,次级英雄复制器,,,no_page
+,10.0,20.0,,,,,150.0,,,,,DA_Crownguard,冕卫,Combat start: Gain a 25% max Health Shield for 8 seconds.,Crownguard,wiki
+,10.0,20.0,,,,,150.0,,,,,DA_CrownguardRadiant,光明版冕卫,Combat start: Gain a 25% max Health Shield for 8 seconds.,Crownguard,wiki
+20.0,,,,,12.0,,,,,,,DA_Deathblade,死亡之刃,Contributing to a kill grants the holder 15 Attack Damage for the rest of combat. This effect can stack any number of times (starting at 4).,Radiant_Deathblade,wiki
+20.0,,,,,12.0,,,,,,,DA_DeathbladeRadiant,光明版死亡之刃,Contributing to a kill grants the holder 15 Attack Damage for the rest of combat. This effect can stack any number of times (starting at 4).,Radiant_Deathblade,wiki
+,,,,,,,,,,,,DA_DemonVision19_Emblem,摇滚恶魔纹章,,,no_page
+,,,,,,,,,,,,DA_DragonsClaw,巨龙之爪,,,no_page
+,,,,,,,,,,,,DA_DragonsClawRadiant,光明版巨龙之爪,,,no_page
+10.0,10.0,20.0,15.0,,,,,,,,,DA_EdgeOfNight,夜之锋刃,"At 40% Health , briefly become untargetable, shed negative effects, and heal 15% missing health .",Edge_of_Night,wiki
+10.0,10.0,20.0,15.0,,,,,,,,,DA_EdgeOfNightRadiant,光明版夜之锋刃,"At 40% Health , briefly become untargetable, shed negative effects, and heal 15% missing health .",Edge_of_Night,wiki
+,,,,,,,250.0,20.0,,,,DA_Evenshroud,薄暮法袍,30% Sunder enemies with 2 hexes. Gain 15 Armor and Magic Resist for the first 15 seconds of combat. Sunder: Reduce Armor.,Evenshroud,wiki
+,,,,,,,250.0,20.0,,,,DA_EvenshroudRadiant,光明版薄暮法袍,30% Sunder enemies with 2 hexes. Gain 15 Armor and Magic Resist for the first 15 seconds of combat. Sunder: Reduce Armor.,Evenshroud,wiki
+,,,,,,,200.0,,,,,DA_Frontman19_Emblem,主唱纹章,"The holder gains the Frontman trait. Every 5 seconds, the next attack deals 12% of the holder's max Health as magic damage .",Frontman_Emblem,wiki
+,,20.0,,,,,250.0,20.0,,,,DA_GargoyleStoneplate,石像鬼石板甲,The holder gains 30 Armor and 30 Magic Resist for each enemy targeting them.,Radiant_Gargoyle_Stoneplate,wiki
+,,20.0,,,,,250.0,20.0,,,,DA_GargoyleStoneplate_Radiant,光明版石像鬼石板甲,The holder gains 30 Armor and 30 Magic Resist for each enemy targeting them.,Radiant_Gargoyle_Stoneplate,wiki
+15.0,15.0,,15.0,,15.0,,,,,,,DA_GiantSlayer,巨人杀手,Gain 15% additional Damage Amp against Tanks.,Giant_Slayer,wiki
+15.0,15.0,,15.0,,15.0,,,,,,,DA_GiantSlayer_Radiant,光明版巨人杀手,Gain 15% additional Damage Amp against Tanks.,Giant_Slayer,wiki
+,,,,,,,,,,,,DA_GuinsoosRageblade,鬼索的狂暴之刃,,,no_page
+,,,,,,,,,,,,DA_GuinsoosRagebladeRadiant,光明版鬼索的狂暴之刃,,,no_page
+,,,,15.0,,,,,1.0,,15.0,DA_HandOfJustice,正义之手,"Gain 2 effects: · 15% Attack Damage and 15 Ability Power . · 15% Omnivamp . Each round, randomly double 1 of these effects.",Hand_of_Justice,wiki
+,,,,15.0,,,,,1.0,,15.0,DA_HandOfJusticeRadiant,光明版正义之手,"Gain 2 effects: · 15% Attack Damage and 15 Ability Power . · 15% Omnivamp . Each round, randomly double 1 of these effects.",Hand_of_Justice,wiki
+10.0,10.0,20.0,,,,,150.0,20.0,,,,DA_Heartsteel19_Emblem,心之钢纹章,The holder joins the HEARTSTEEL band.,HEARTSTEEL_Emblem,wiki
+,,,,,,,,,,,,DA_Heartsteel19_PrismaticQuestItem,【心之钢】棱彩任务,,,no_page
+,,,,,,,,,,,,DA_Heavenscale19_DangerousItem,异兽绘卷,,,no_page
+,,,,,,,,,,,,DA_Heavenscale19_HeavenlyPrayer,天祈绘卷,,,no_page
+10.0,10.0,,,,,,,,2.0,35.0,,DA_HextechGunblade,海克斯科技枪刃,The holder's magic and true damage from Abilities heal them for 40% of the damage dealt. Excess healing fuels a shield that protects the holder against up to 300 damage. The holder also heals their lowest health ally for the same amount.,Radiant_Hextech_Gunblade,wiki
+10.0,10.0,,,,,,,,2.0,35.0,,DA_HextechGunbladeRadiant,光明版海克斯科技枪刃,The holder's magic and true damage from Abilities heal them for 40% of the damage dealt. Excess healing fuels a shield that protects the holder against up to 300 damage. The holder also heals their lowest health ally for the same amount.,Radiant_Hextech_Gunblade,wiki
+10.0,,,,,,,,,,,,DA_Hitmaker19_Emblem,音乐制作人纹章,The holder gains the Hitmaker trait. Become an additional Big Shot .,Hitmaker_Emblem,wiki
+,,,15.0,,,,250.0,,,,,DA_IllBeats19_Emblem,大触打击乐纹章,The holder gains the ILLBEATS trait.,ILLBEATS_Emblem,wiki
+35.0,,,,35.0,,,,,,,,DA_InfinityEdge,无尽之刃,Gain Precision .,Infinity_Edge,wiki
+35.0,,,,35.0,,,,,,,,DA_InfinityEdgeRadiant,光明版无尽之刃,Gain Precision .,Infinity_Edge,wiki
+,15.0,,,,,,350.0,35.0,,,,DA_IonicSpark,离子火花,"30% Shred enemies within 2 hexes. When enemies cast an Ability, deal magic damage equal to 150% of the Mana spent . Shred: Reduce Magic Resist.",Ionic_Spark,wiki
+,,20.0,20.0,,,,,20.0,,,,DA_IonicSpark19_Emblem,离子火花纹章,The holder gains the Ionic Spark trait.,Ionic_Spark_Emblem,wiki
+,,,,,,,,,,,,DA_IonicSpark19_GreaterEncore,安可应援,,,no_page
+,,,,,,,,,,,,DA_IonicSpark19_LargeAPConsumable,大型海克斯组合,,,no_page
+,,,,,,,,,,,,DA_IonicSpark19_LargeASConsumable,大型鲨鱼薯片,,,no_page
+,,,,,,,,,,,,DA_IonicSpark19_LargeCritConsumable,大型猫咪卷包,,,no_page
+,,,,,,,,,,,,DA_IonicSpark19_LargeHPConsumable,大型芹菜碎粒,,,no_page
+,,,,,,,,,,,,DA_IonicSpark19_LesserEncore,小型安可应援,,,no_page
+,,,,,,,,,,,,DA_IonicSpark19_PrismaticQuestItem,【离子火花】棱彩任务,,,no_page
+,,,,,,,,,,,,DA_IonicSpark19_SmallADConsumable,无畏护符,,,no_page
+,,,,,,,,,,,,DA_IonicSpark19_SmallAPConsumable,热情护符,,,no_page
+,,,,,,,,,,,,DA_IonicSpark19_SmallASConsumable,元气护符,,,no_page
+,,,,,,,,,,,,DA_IonicSpark19_SmallCritConsumable,幸运护符,,,no_page
+,,,,,,,,,,,,DA_IonicSpark19_SmallHPConsumable,喜悦护符,,,no_page
+,15.0,,,,,,350.0,35.0,,,,DA_IonicSparkRadiant,光明版离子火花,"30% Shred enemies within 2 hexes. When enemies cast an Ability, deal magic damage equal to 150% of the Mana spent . Shred: Reduce Magic Resist.",Ionic_Spark,wiki
+,,,,,,,,,,,,DA_Item_Artifact_TalismanOfAscension,飞升护符,,,no_page
+,,,,,,,150.0,,,,,DA_Jazz19_Emblem,爵士乐纹章,The holder joins the Jazz band.,Jazz_Emblem,wiki
+,10.0,,,15.0,,,,,,,,DA_JeweledGauntlet,珠光护手,The holder's magic and true damage from their Ability can critically strike . The holder gains 90% bonus Critical Strike Damage .,Radiant_Jeweled_Gauntlet,wiki
+,10.0,,,15.0,,,,,,,,DA_JeweledGauntletRadiant,光明版珠光护手,The holder's magic and true damage from their Ability can critically strike . The holder gains 90% bonus Critical Strike Damage .,Radiant_Jeweled_Gauntlet,wiki
+,,20.0,,,,,350.0,20.0,,,,DA_Juggernaut19_Emblem,主宰纹章,The holder gains the Juggernaut trait.,Juggernaut_Emblem,wiki
+,,,,,,,,,,,,DA_KDA19_Emblem,K/DA纹章,,,no_page
+,,,,,,,,,,,,DA_KDA19_PrismaticQuestItem,【KDA】棱彩任务,,,no_page
+,,,,,,,,,,,,DA_KrakensFury,海妖之怒,,,no_page
+,,,,,,,,,,,,DA_KrakensFury_Radiant,光明版海妖之怒,,,no_page
+35.0,,,10.0,15.0,,,,,,,,DA_LastWhisper,最后的轻语,"When the holder inflicts a critical hit, the target's Armor is reduced by 70% for the rest of combat . This effect does not stack.",Radiant_Last_Whisper,wiki
+35.0,,,10.0,15.0,,,,,,,,DA_LastWhisperRadiant,光明版最后的轻语,"When the holder inflicts a critical hit, the target's Armor is reduced by 70% for the rest of combat . This effect does not stack.",Radiant_Last_Whisper,wiki
+,,,,,,,,,,,,DA_LuckyItemChest,幸运装备宝箱,,,no_page
+,,,,,,,,,,,,DA_MasterworkUpgrade,杰作升级,,Masterwork_Upgrade,wiki
+,10.0,,25.0,,,,150.0,,2.0,,,DA_Morellonomicon,莫雷洛秘典,"When the holder deals magic or true damage from an Ability burns the target, dealing 120% of the target's maximum Health as true damage over 30 seconds, and reducing healing by 50% for the duration.",Radiant_Morellonomicon,wiki
+,10.0,,25.0,,,,150.0,,2.0,,,DA_MorellonomiconRadiant,光明版莫雷洛秘典,"When the holder deals magic or true damage from an Ability burns the target, dealing 120% of the target's maximum Health as true damage over 30 seconds, and reducing healing by 50% for the duration.",Radiant_Morellonomicon,wiki
+,,,,,,,150.0,,,,,DA_Mosher19_Emblem,舞者纹章,The holder gains the Mosher trait.,Mosher_Emblem,wiki
+,,,,,,,,,,,,DA_NashorsTooth,纳什之牙,,,no_page
+,,,,,,,,,,,,DA_NashorsToothRadiant,光明版纳什之牙,,,no_page
+,,,,,,,,,,,,DA_Oceansong19_Emblem,海之歌纹章,,,no_page
+,,20.0,,,,,,,,,,DA_Pentakill19_Emblem,五杀乐队纹章,The holder joins the Pentakill band.,Pentakill_Emblem,wiki
+,,,,,,,,,,,,DA_Pentakill19_PrismaticQuestItem,【五杀乐队】棱彩任务,,,no_page
+,,,,,,,,,,,,DA_ProtectorsVow,圣盾使的誓约,,,no_page
+,,,,,,,,,,,,DA_ProtectorsVowRadiant,光明版圣盾使的誓约,,,no_page
+,,,15.0,20.0,,,,20.0,,,,DA_Quicksilver,水银,Become Unstoppable for the first 18 seconds of combat.,Quicksilver,wiki
+,,,15.0,20.0,,,,20.0,,,,DA_QuicksilverRadiant,光明版水银,Become Unstoppable for the first 18 seconds of combat.,Quicksilver,wiki
+,,,,,,,,,,,,DA_RabadonsDeathcap,灭世者的死亡之帽,,,no_page
+,,,,,,,,,,,,DA_RabadonsDeathcap_Radiant,光明版灭世者的死亡之帽,,,no_page
+,,,,,,,,,,,,DA_RadiantLuckyItemChest,光明版幸运装备宝箱,,,no_page
+,,,,,,,,,,,,DA_RanduinsOmen,兰顿之兆,,,no_page
+,,20.0,40.0,,3.0,,200.0,,,,,DA_RedBuff,红霸符,Attacks deal 20% of the enemy's maximum Health as burn damage over 10 seconds and prevent healing.,Red_Buff,wiki
+,,20.0,40.0,,3.0,,200.0,,,,,DA_RedBuffRadiant,光明版红霸符,Attacks deal 20% of the enemy's maximum Health as burn damage over 10 seconds and prevent healing.,Red_Buff,wiki
+,,,,,,,,,,,,DA_Reforger,装备重铸器,,Reforger,wiki
+,,,,20.0,,,,,,,,DA_Renegade19_Emblem,非主流纹章,The holder gains the Renegade trait.,Renegade_Emblem,wiki
+,,,,,,,,,,,,DA_ScissorSalvager,打捞术,,,no_page
+10.0,50.0,,,,,,,,2.0,,15.0,DA_SpearOfShojin,朔极之矛,The holder's attacks restore 15 additional Mana .,Radiant_Spear_of_Shojin,wiki
+10.0,50.0,,,,,,,,2.0,,15.0,DA_SpearOfShojinRadiant,光明版朔极之矛,The holder's attacks restore 15 additional Mana .,Radiant_Spear_of_Shojin,wiki
+,,,,,,15.0,400.0,,4.0,,15.0,DA_SpiritVisage,振奋盔甲,Restore 5% of missing Health each second,Radiant_Spirit_Visage,wiki
+,,,,,,15.0,400.0,,4.0,,15.0,DA_SpiritVisage_Radiant,光明版振奋盔甲,Restore 5% of missing Health each second,Radiant_Spirit_Visage,wiki
+,,20.0,,20.0,,,250.0,,,,,DA_SteadfastHeart,坚定之心,"Gain 5% Durability . While above 50% Health , instead gain 15% Durability .",Steadfast_Heart,wiki
+,,20.0,,20.0,,,250.0,,,,,DA_SteadfastHeartRadiant,光明版坚定之心,"Gain 5% Durability . While above 50% Health , instead gain 15% Durability .",Steadfast_Heart,wiki
+,,,,,,,,,,,,DA_SteraksGage,斯特拉克的挑战护手,,,no_page
+,,,,,,,,,,,,DA_SteraksGageRadiant,光明版斯特拉克的挑战护手,,,no_page
+,,,,,,,,,,,,DA_StrikersFlail,强袭者的链枷,,,no_page
+,,,,,,,,,,,,DA_StrikersFlailRadiant,光明版强袭者的链枷,,,no_page
+,,20.0,,,,,150.0,,,,,DA_SunfireCape,日炎斗篷,Gain 8% max health .,Sunfire_Cape,wiki
+,,20.0,,,,,150.0,,,,,DA_SunfireCape_Radiant,光明版日炎斗篷,Gain 8% max health .,Sunfire_Cape,wiki
+,,,20.0,,,,,,,,,DA_Swiftstriker19_Emblem,迅击鼓手纹章,The holder gains the Swiftstriker trait. Attacks deal 12 / 22 / 33 / 42 / 50 (based on Stage) bonus true damage . Damage increases based on Stage.,Swiftstriker_Emblem,wiki
+,,,,,,,,,,,,DA_TacticiansCape,金锅铲冠冕,,,no_page
+,,,,,,,,,,,,DA_TacticiansCrown,金铲铲冠冕,,,no_page
+,,,,,,,,,,,,DA_TacticiansShield,金锅锅冠冕,,,no_page
+,,,,,,,,,,,,DA_ThiefsGloves,窃贼手套,,,no_page
+,,,,,,,,,,,,DA_ThiefsGlovesRadiant,光明版窃贼手套,,,no_page
+,,,,,,,,,,,,DA_TitansResolve,泰坦的坚决,,,no_page
+,,,,,,,,,,,,DA_TitansResolve_Radiant,光明版泰坦的坚决,,,no_page
+10.0,,,25.0,,,,,,,,,DA_TrueDamage19_Emblem,真实伤害纹章,The holder joins the True Damage band.,True_Damage_Emblem,wiki
+,,,,,,,,,,,,DA_TrueDamage19_PrismaticQuestItem,【真实伤害】棱彩任务,,,no_page
+,,,,,,,,,,,,DA_Virtuosos19_Emblem,古典乐纹章,,,no_page
+,50.0,,30.0,,,,,,,,15.0,DA_VoidStaff,虚空之杖,Attacks and Magic damage shred 30% of target's Magic Resist for the rest of combat . This effect does not stack.,Radiant_Void_Staff,wiki
+,50.0,,30.0,,,,,,,,15.0,DA_VoidStaffRadiant,光明版虚空之杖,Attacks and Magic damage shred 30% of target's Magic Resist for the rest of combat . This effect does not stack.,Radiant_Void_Staff,wiki
+,,,,,,,,,,,,DA_WarmogsArmor,狂徒铠甲,,,no_page
+,,,,,,,,,,,,DA_WarmogsArmorRadiant,光明版狂徒铠甲,,,no_page
+,,,,,,,,,,,,DA_ZekesHerald,基克的先驱,,,no_page
+,,,,,,,,,,,,DA_ZZRotPortal,兹若特传送门,,,no_page
+,,,,,,,,,,,,TFT_Consumable_ChampionDuplicator_I,微型英雄复制器,,,no_page
+,,,,,,,,,,,,TFT_Emblem_CHANGEME,天才纹章,,,no_page

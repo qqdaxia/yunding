@@ -1,0 +1,28 @@
+{
+  "kb": "TFT mechanics KB v1",
+  "set": "Set 19 · Prismatic Tour",
+  "patch": "19.2",
+  "access_date": "2026-12-16",
+  "files": {
+    "index.html": {
+      "bytes": 72496,
+      "sha256": "3dddc8d12df608247bd70f025311d8145cd64dd7d461f386afd24b21772cfe63"
+    },
+    "tft-mechanics-set19-19.2.yaml": {
+      "bytes": 34536,
+      "sha256": "8e426214148749616513c442c10e61396ed050fa6967baf6b6500bd3a880f56f"
+    },
+    "tft-mechanics-set19-19.2.csv": {
+      "bytes": 18691,
+      "sha256": "85b0c6cdd4d3aefc9fe209dd6dd27d44e4b5d2f06a5386c846f4d6971ce51f21"
+    },
+    "tft-counter-matrix-template.yaml": {
+      "bytes": 13842,
+      "sha256": "6a4bb07adb628132c1e1f26c9eb3ff773a0082aef3ac14928d07e0e2f824e6b9"
+    },
+    "tft-counter-matrix-template.csv": {
+      "bytes": 7780,
+      "sha256": "658951e3e88eb6c0d5dbae94a09c05b568542605122a9e562ec2386a368bb150"
+    }
+  }
+}

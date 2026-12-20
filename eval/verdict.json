@@ -1,0 +1,30 @@
+{
+ "result_hash": "953c48c711c97974f4c47acd22199428d9979108c02bfab78030bb44ff0b43af",
+ "verdict": "exploratory_only",
+ "gates": {
+  "G0_single_patch": {
+   "patch": "19.2",
+   "n_in_slice": 7489,
+   "excluded_other_patch": 3975,
+   "excluded_external": 0,
+   "attribution": "inferred_by_game_datetime",
+   "status": "pass"
+  },
+  "G2_sample": {
+   "n_matches": 7489,
+   "need": 5600,
+   "status": "pass"
+  },
+  "G5_patches": {
+   "n_patches": 1,
+   "need": 2,
+   "status": "exploratory_only"
+  },
+  "G7_reproducible": {
+   "status": "pass",
+   "baseline_result_hash": "953c48c711c97974f4c47acd22199428d9979108c02bfab78030bb44ff0b43af",
+   "baseline_reset_reason": "P0-3 \u5feb\u7167 schema \u53d8\u66f4\uff1a\u8865 time_eliminated\uff0c\u52a0 unit_seq/item_slot \u552f\u4e00\u5316\uff0citems \u6539\u4e3a n_slots+n_units\uff0c\u6052 0 \u5b57\u6bb5\u9694\u79bb\uff1bresult_hash \u91cd\u7b97\uff0c\u65e7\u57fa\u7ebf 3f80f60f2a857e42 \u4f5c\u5e9f\uff1bH2/H3 \u4ecd unit_invalid",
+   "baseline_reset_at": "2026-12-20"
+  }
+ }
+}

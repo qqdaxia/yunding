@@ -1,0 +1,8 @@
+{
+ "total": 150,
+ "covered": 137,
+ "wiki_module_192": 137,
+ "cdragon_stale": 0,
+ "conflicts": 8,
+ "source": "wiki_module Current(19.1 基线) + 19.2 patch notes 4 处基础属性改动"
+}

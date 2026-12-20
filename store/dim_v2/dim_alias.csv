@@ -1,0 +1,6 @@
+﻿game,etype,entity_key,sid,alias,alias_norm,lang,source,signal,status,created_at,note
+tft,item,tft:i:93765,93765,Ionic Spark,ionicspark,en,dim_tft_item.api_name,official_api,active,2026-12-18,api_name DA_IonicSpark
+tft,item,tft:i:93741,93741,Item Remover,itemremover,en,dim_tft_item.api_name,official_api,active,2026-12-18,api_name DA_Consumable_ItemRemover
+tft,item,tft:i:93788,93788,Reforger,reforger,en,dim_tft_item.api_name,official_api,active,2026-12-18,api_name DA_Reforger
+jjc,item,jjc:i:2019,2019,Ionic Spark,ionicspark,en,dim_jjc_item.name,weak_single_source,candidate,2026-12-18,"JJC has no api_name; same Chinese name as TFT item 93765, do not auto-merge"
+jjc,lineup,jjc:l:5017,5017,【花射主宰-卡莎】4花式射手4主宰3五杀乐队,【花射主宰-卡莎】4花式射手4主宰3五杀乐队,zh,fact_jjc_lineup.name,same_lineup_id,active,2026-12-18,same lineup_id 5017; dim_jjc_lineup uses the other spelling

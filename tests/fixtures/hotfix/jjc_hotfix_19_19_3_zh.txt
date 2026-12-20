@@ -1,0 +1,9 @@
+# FIXTURE ONLY — 自造测试 fixture，非官方公告原文。
+# 仅用于验证掌盟/金铲铲 source adapter 与 store/dim 映射。
+# Title: 金铲铲之战 热更新公告
+# Published: 2026-12-18T12:00:00+08:00
+# URL: https://jcc.qq.com/web/detail.html?id=fixture-hotfix
+# Hotfix: yes
+
+## 棋子
+- 伊莉丝：护甲从 40 调整为 45。

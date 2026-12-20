@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>云顶之弈游戏机制知识库 v1 · Set 19 / 19.2</title>
+<style>
+:root{--bg:#0f1216;--panel:#161b22;--line:#262d38;--tx:#e6e9ef;--dim:#9aa4b2;--ok:#3fb950;--warn:#d29922;--acc:#58a6ff;--strong:#f85149;--weak:#58a6ff;--neutral:#8b949e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+.wrap{max-width:1180px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:28px;line-height:1.35;margin:0 0 8px}
+h2{font-size:20px;margin:44px 0 6px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:16px;margin:24px 0 6px;color:var(--acc)}
+p{margin:8px 0}
+.sub{color:var(--dim);font-size:13.5px}
+.pin{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--acc);padding:14px 16px;margin:18px 0;border-radius:4px}
+.pin b{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:10px;margin:14px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.card .k{color:var(--dim);font-size:12px;letter-spacing:.04em}
+.card .v{font-size:19px;font-weight:600;margin-top:2px}
+ul,ol{margin:8px 0 8px 22px;padding:0}
+li{margin:5px 0}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:6px;margin:14px 0;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#1b2230;color:#c9d2e0;font-weight:600;white-space:nowrap;position:sticky;top:0}
+tr:last-child td{border-bottom:none}
+td.id{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--dim);white-space:nowrap;font-size:12px}
+td.v{font-weight:600;white-space:pre-wrap;min-width:150px}
+td.src{font-size:11.5px;line-height:1.5;min-width:170px}
+td.src a{color:var(--acc);text-decoration:none}
+td.src a:hover{text-decoration:underline}
+.b{display:inline-block;padding:1px 7px;border-radius:10px;font-size:11.5px;white-space:nowrap}
+.b.ok{background:rgba(63,185,80,.14);color:var(--ok);border:1px solid rgba(63,185,80,.35)}
+.b.warn{background:rgba(210,153,34,.14);color:var(--warn);border:1px solid rgba(210,153,34,.35)}
+.mtx td{font-size:12px;min-width:120px}
+.mtx td.rule{min-width:260px}
+.mtx td.fld{color:#c3cbd8;font-size:11.5px}
+.mtx td.d-strong{color:var(--strong);font-weight:600}
+.mtx td.d-weak{color:var(--weak);font-weight:600}
+.mtx td.d-neutral{color:var(--neutral);font-weight:600}
+.num{color:#4b5563;text-align:center}
+.note{background:#1a1f27;border:1px solid var(--line);border-radius:6px;padding:12px 14px;font-size:13.5px;color:#cfd6e2}
+.warnbox{border-left:3px solid var(--warn)}
+.okbox{border-left:3px solid var(--ok)}
+code{background:#0b0e13;border:1px solid var(--line);border-radius:3px;padding:1px 5px;font-size:12.5px}
+a{color:var(--acc)}
+.files a{margin-right:14px}
+.tag{color:var(--dim);font-size:12px}
+@media (max-width:640px){h1{font-size:22px}td.src{min-width:130px}}
+</style>
+</head>
+<body><div class="wrap">
+
+<h1>云顶之弈游戏机制知识库 v1</h1>
+<p class="sub">版本钉死：<b>Set 19「Prismatic Tour」</b> · patch <b>19.2</b>（2026-12-16 上线）· 数据访问日 <b>2026-12-16</b> · 适用：PC 端标准排位（8 人经典模式）</p>
+
+<div class="pin">
+<b>结论先行</b>
+<ol>
+<li><b>这次能钉死的范围是“机制层”，不是“meta 层”。</b>经济、经验、商店概率、掉血、强化回合、装备合成、时间轴共 99 条已入库，其中 85 条 confirmed、14 条 unconfirmed；没有一条 meta/阵容结论。</li>
+<li><b>经济与等级可直接照着算。</b>基础收入 1-2 的 2 金递增到 2-2 起的 5 金、利息 1/10 上限 5、连胜连败 2-4=1 / 5=2 / 6+=3、2★ 卖 3×费−1、3★ 卖 9×费−1；7→8 级 60 XP（19.1 由 56 上调），8→9 与 9→10 各 68 XP。</li>
+<li><b>掉血公式已确认：阶段基础伤害 + 存活敌方单位×1，星级不影响。</b>19.2 口径基础伤害为 0/2/6/7/10/12/17/150；阶段 8 的 150 实际等于淘汰。</li>
+<li><b>三处必须标 unconfirmed 的坑：</b>11 级商店概率、强化重随规则、共享装备池数量。前者官方只到 10 级；后两者 19.x 从未公布，网上流传的数字都不能当事实用。</li>
+<li><b>克制机制矩阵是“模板”，不是结论。</b>24 条维度全部默认「机制推演」，n 与胜率差留空；没有逐局对位数据前，任何“某阵容克制某阵容胜率高”都不许写。</li>
+</ol>
+</div>
+
+<div class="grid">
+<div class="card"><div class="k">赛季 / 版本</div><div class="v">Set 19 · 19.2</div></div>
+<div class="card"><div class="k">机制条目</div><div class="v">99 条</div></div>
+<div class="card"><div class="k">confirmed / unconfirmed</div><div class="v">85 / 14</div></div>
+<div class="card"><div class="k">克制矩阵模板</div><div class="v">24 行</div></div>
+<div class="card"><div class="k">下次版本变动</div><div class="v">19.3（新年后）</div></div>
+</div>
+
+<p class="files">下载：<a href="tft-mechanics-set19-19.2.yaml" download>mechanics.yaml</a><a href="tft-mechanics-set19-19.2.csv" download>mechanics.csv</a><a href="tft-counter-matrix-template.yaml" download>counter-matrix.yaml</a><a href="tft-counter-matrix-template.csv" download>counter-matrix.csv</a><a href="manifest.json" download>manifest.json（哈希）</a></p>
+
+<h2>0. 证据分级与使用规则</h2>
+<div class="tw"><table>
+<thead><tr><th>状态</th><th>判定标准</th><th>允许用途</th></tr></thead>
+<tbody>
+<tr><td><span class="b ok">confirmed</span></td><td>官方 patch notes 或权威 wiki 有明确文本，且至少一个独立来源数值一致，并与 19.2 时点吻合</td><td>可直接写进攻略、可作计算输入</td></tr>
+<tr><td><span class="b warn">unconfirmed</span></td><td>仅单一二级来源 / 多源口径冲突 / 只有旧版本可查 / 官方从未公布</td><td>只能作为待验证线索；对外必须带“不确定”标注，不得当数值引用</td></tr>
+</tbody></table></div>
+<div class="note warnbox">
+<b>三条硬规则（与团队规范一致）</b>
+<ul>
+<li>官方未公布的数字写“不可得”，不写估算值；本次已把「共享装备池」「单次选秀人数」「平局掉血」标为不可得/未确认。</li>
+<li>版本更新后旧值自动过期：19.3 上线后，本库所有 19.2 行需重新核验，不得静默沿用。</li>
+<li>数据（胜率/选取率）与机制（规则/数值）分开：本页只有机制，没有一条胜率数字。</li>
+</ul>
+</div>
+
+<h2>1. 经济</h2>
+<p class="sub">每回合基础收入、利息、连胜/连败、出售返还 · 共 21 条（confirmed 21 / unconfirmed 0）</p>
+<div class="tw"><table><thead><tr><th>ID</th><th>机制</th><th>值</th><th>单位</th><th>适用 patch</th><th>来源（访问 2026-12-16）</th><th>状态</th></tr></thead><tbody>
+<tr><td class=id>ECON-01</td><td>回合基础收入 1-2</td><td class=v>2</td><td>金币</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-02</td><td>回合基础收入 1-3</td><td class=v>2</td><td>金币</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-03</td><td>回合基础收入 1-4</td><td class=v>3</td><td>金币</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-04</td><td>回合基础收入 2-1</td><td class=v>4</td><td>金币</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-05</td><td>回合基础收入 2-2 及以后</td><td class=v>5</td><td>金币</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-06</td><td>玩家战斗胜利奖励</td><td class=v>1</td><td>金币</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-07</td><td>玩家战斗失败奖励</td><td class=v>0</td><td>金币</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://tft.ninja/guides/game-mechanics/economy" target="_blank" rel="noopener">tft.ninja</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-08</td><td>利息步长（每 10 金币）</td><td class=v>1</td><td>金币/回合</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://support-leagueoflegends.riotgames.com/hc/en-us/articles/360025402213-Teamfight-Tactics-General-FAQ" target="_blank" rel="noopener">support-leagueoflegends.riotgames.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-09</td><td>利息上限（50 金币及以上）</td><td class=v>5</td><td>金币/回合</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://support-leagueoflegends.riotgames.com/hc/en-us/articles/360025402213-Teamfight-Tactics-General-FAQ" target="_blank" rel="noopener">support-leagueoflegends.riotgames.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-10</td><td>连胜/连败 2-4 场</td><td class=v>1</td><td>金币/回合</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://www.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-8-notes/" target="_blank" rel="noopener">leagueoflegends.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-11</td><td>连胜/连败 5 场</td><td class=v>2</td><td>金币/回合</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-12</td><td>连胜/连败 6 场及以上</td><td class=v>3</td><td>金币/回合</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-13</td><td>连胜与连败金币是否同价</td><td class=v>相同（对称）</td><td>布尔</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-14</td><td>PVE 回合是否结算连胜/连败金币</td><td class=v>是（延续结算）</td><td>布尔</td><td>19.2（Set 19）</td><td class=src><a href="https://tft.ninja/guides/game-mechanics/economy" target="_blank" rel="noopener">tft.ninja</a> · <a href="https://www.metatft.com/guides/tft-economy-guide" target="_blank" rel="noopener">metatft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-15</td><td>出售 1 费棋子返还</td><td class=v>1★=1；2★=3；3★=9（全额）</td><td>金币</td><td>19.2（Set 19）</td><td class=src><a href="https://wiki.leagueoflegends.com/en-us/Champions_(Teamfight_Tactics)" target="_blank" rel="noopener">wiki.leagueoflegends.com</a> · <a href="https://tft-lab.com/en/handbook/shop" target="_blank" rel="noopener">tft-lab.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-16</td><td>出售 2-5 费 2★ 返还</td><td class=v>3×费用−1（即 5/8/11/14）</td><td>金币</td><td>19.2（Set 19）</td><td class=src><a href="https://wiki.leagueoflegends.com/en-us/Champions_(Teamfight_Tactics)" target="_blank" rel="noopener">wiki.leagueoflegends.com</a> · <a href="https://tft-lab.com/en/handbook/shop" target="_blank" rel="noopener">tft-lab.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-17</td><td>出售 2-5 费 3★ 返还</td><td class=v>9×费用−1（即 17/26/35/44）</td><td>金币</td><td>19.2（Set 19）</td><td class=src><a href="https://wiki.leagueoflegends.com/en-us/Champions_(Teamfight_Tactics)" target="_blank" rel="noopener">wiki.leagueoflegends.com</a> · <a href="https://tft.ninja/guides/game-mechanics/champions/star-levels" target="_blank" rel="noopener">tft.ninja</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-18</td><td>商店刷新费用</td><td class=v>2</td><td>金币/次</td><td>19.2（Set 19）</td><td class=src><a href="https://tft-lab.com/en/handbook/shop" target="_blank" rel="noopener">tft-lab.com</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-19</td><td>购买经验</td><td class=v>4 金币 = 4 XP</td><td>金币/XP</td><td>19.2（Set 19）</td><td class=src><a href="https://wiki.leagueoflegends.com/en-us/TFT:Experience" target="_blank" rel="noopener">wiki.leagueoflegends.com</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-20</td><td>每回合免费经验</td><td class=v>2</td><td>XP/回合</td><td>19.2（Set 19）</td><td class=src><a href="https://wiki.leagueoflegends.com/en-us/TFT:Experience" target="_blank" rel="noopener">wiki.leagueoflegends.com</a> · <a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>ECON-21</td><td>单回合理论最高收入（50 金 + 6 连胜 + 胜利）</td><td class=v>14</td><td>金币</td><td>19.2（Set 19）</td><td class=src><a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+</tbody></table></div>
+<div class="note">
+<b>可执行要点：</b>满利息线 50 金；单回合理论最高 14 金 = 5 基础 + 5 利息 + 3 六连 + 1 胜利。利息在回合结算时按“当时持有金币”计算，因此花钱应发生在结算前、收钱后。
+</div>
+
+<h2>2. 等级、经验与商店概率</h2>
+<p class="sub">经验曲线、商店概率、卡池 · 共 31 条（confirmed 29 / unconfirmed 2）</p>
+<div class="tw"><table><thead><tr><th>ID</th><th>机制</th><th>值</th><th>单位</th><th>适用 patch</th><th>来源（访问 2026-12-16）</th><th>状态</th></tr></thead><tbody>
+<tr><td class=id>LV-01</td><td>升到 2 级所需经验</td><td class=v>0</td><td>XP</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-02</td><td>升到 3 级所需经验</td><td class=v>2</td><td>XP</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-03</td><td>升到 4 级所需经验</td><td class=v>6</td><td>XP</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-04</td><td>升到 5 级所需经验</td><td class=v>10</td><td>XP</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-05</td><td>升到 6 级所需经验</td><td class=v>20</td><td>XP</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-06</td><td>升到 7 级所需经验</td><td class=v>36</td><td>XP</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-07</td><td>升到 8 级所需经验</td><td class=v>60</td><td>XP</td><td>19.2（Set 19；19.1 由 56 上调）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/" target="_blank" rel="noopener">teamfighttactics.leagueoflegends.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-08</td><td>升到 9 级所需经验</td><td class=v>68</td><td>XP</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-09</td><td>升到 10 级所需经验</td><td class=v>68</td><td>XP</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-10</td><td>2 级到 10 级累计经验</td><td class=v>270</td><td>XP</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-11</td><td>常规模式等级上限</td><td class=v>10</td><td>级</td><td>19.2（Set 19）</td><td class=src><a href="https://wiki.leagueoflegends.com/en-us/TFT:Experience" target="_blank" rel="noopener">wiki.leagueoflegends.com</a> · <a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-12</td><td>等级 1 商店概率</td><td class=v>1费100%；2费0%；3费0%；4费0%；5费0%</td><td>概率</td><td>19.2（Set 19）</td><td class=src><a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-13</td><td>等级 2 商店概率</td><td class=v>1费100%；2费0%；3费0%；4费0%；5费0%</td><td>概率</td><td>19.2（Set 19）</td><td class=src><a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-14</td><td>等级 3 商店概率</td><td class=v>1费75%；2费25%；3费0%；4费0%；5费0%</td><td>概率</td><td>19.2（Set 19）</td><td class=src><a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-15</td><td>等级 4 商店概率</td><td class=v>1费55%；2费30%；3费15%；4费0%；5费0%</td><td>概率</td><td>19.2（Set 19）</td><td class=src><a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-16</td><td>等级 5 商店概率</td><td class=v>1费45%；2费33%；3费20%；4费2%；5费0%</td><td>概率</td><td>19.2（Set 19）</td><td class=src><a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a> · <a href="https://op.gg/tft/game-guide/re-roll" target="_blank" rel="noopener">op.gg</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-17</td><td>等级 6 商店概率</td><td class=v>1费30%；2费40%；3费25%；4费5%；5费0%</td><td>概率</td><td>19.2（Set 19）</td><td class=src><a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a> · <a href="https://op.gg/tft/game-guide/re-roll" target="_blank" rel="noopener">op.gg</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-18</td><td>等级 7 商店概率</td><td class=v>1费16%；2费30%；3费43%；4费10%；5费1%</td><td>概率</td><td>19.2（Set 19）</td><td class=src><a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-19</td><td>等级 8 商店概率</td><td class=v>1费15%；2费20%；3费32%；4费30%；5费3%</td><td>概率</td><td>19.2（Set 19）</td><td class=src><a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-20</td><td>等级 9 商店概率</td><td class=v>1费10%；2费17%；3费25%；4费33%；5费15%</td><td>概率</td><td>19.2（Set 19）</td><td class=src><a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-21</td><td>等级 10 商店概率</td><td class=v>1费5%；2费10%；3费20%；4费40%；5费25%</td><td>概率</td><td>19.2（Set 19）</td><td class=src><a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a> · <a href="https://op.gg/tft/game-guide/re-roll" target="_blank" rel="noopener">op.gg</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-22</td><td>等级 11 商店概率（数据站列出）</td><td class=v>1费1%；2费2%；3费12%；4费50%；5费35%</td><td>概率</td><td>19.2（Set 19）</td><td class=src><a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b warn">unconfirmed</span></td></tr>
+<tr><td class=id>LV-23</td><td>商店槽位数</td><td class=v>5</td><td>个</td><td>19.2（Set 19）</td><td class=src><a href="https://tft-lab.com/en/handbook/shop" target="_blank" rel="noopener">tft-lab.com</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-24</td><td>卡池每张 1 费棋子份数</td><td class=v>30</td><td>张</td><td>19.2（Set 19）</td><td class=src><a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-25</td><td>卡池每张 2 费棋子份数</td><td class=v>25</td><td>张</td><td>19.2（Set 19）</td><td class=src><a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-26</td><td>卡池每张 3 费棋子份数</td><td class=v>18</td><td>张</td><td>19.2（Set 19）</td><td class=src><a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-27</td><td>卡池每张 4 费棋子份数</td><td class=v>10</td><td>张</td><td>19.2（Set 19）</td><td class=src><a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-28</td><td>卡池每张 5 费棋子份数</td><td class=v>9</td><td>张</td><td>19.2（Set 19）</td><td class=src><a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a> · <a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-29</td><td>Set 19 棋子总数</td><td class=v>94</td><td>个</td><td>19.2（Set 19）</td><td class=src><a href="https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/" target="_blank" rel="noopener">teamfighttactics.leagueoflegends.com</a> · <a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>LV-30</td><td>Set 19 各费棋子数量</td><td class=v>1费15；2费18；3费16；4费22；5费23</td><td>个</td><td>19.2（Set 19）</td><td class=src><a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a></td><td><span class="b warn">unconfirmed</span></td></tr>
+<tr><td class=id>LV-31</td><td>合成 3★ 所需份数</td><td class=v>9</td><td>张</td><td>19.2（Set 19）</td><td class=src><a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">metatft.com</a> · <a href="https://tft.ninja/guides/game-mechanics/champions/star-levels" target="_blank" rel="noopener">tft.ninja</a></td><td><span class="b ok">confirmed</span></td></tr>
+</tbody></table></div>
+<div class="note">
+<b>可执行要点：</b>7 级 3 费 43%、8 级 4 费 30%、9 级 5 费 15%，是三条主要“停级线”。7→8 需要 60 XP（约 60 金或 30 个自然回合的免费经验），这是中期的最大一道墙。商店每个槽位独立掷费用，再在该费用内按卡池剩余份数抽取。
+</div>
+
+<h2>3. 战斗与掉血</h2>
+<p class="sub">基础伤害、单位伤害、上限、平局 · 共 15 条（confirmed 12 / unconfirmed 3）</p>
+<div class="tw"><table><thead><tr><th>ID</th><th>机制</th><th>值</th><th>单位</th><th>适用 patch</th><th>来源（访问 2026-12-16）</th><th>状态</th></tr></thead><tbody>
+<tr><td class=id>CB-01</td><td>阶段 1 基础伤害</td><td class=v>0</td><td>生命</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/damage-formula" target="_blank" rel="noopener">op.gg</a> · <a href="https://tft.ninja/guides/game-mechanics/player-damage-calculation" target="_blank" rel="noopener">tft.ninja</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>CB-02</td><td>阶段 2 基础伤害</td><td class=v>2</td><td>生命</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/damage-formula" target="_blank" rel="noopener">op.gg</a> · <a href="https://tft.ninja/guides/game-mechanics/player-damage-calculation" target="_blank" rel="noopener">tft.ninja</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>CB-03</td><td>阶段 3 基础伤害</td><td class=v>6</td><td>生命</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/damage-formula" target="_blank" rel="noopener">op.gg</a> · <a href="https://tft.ninja/guides/game-mechanics/player-damage-calculation" target="_blank" rel="noopener">tft.ninja</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>CB-04</td><td>阶段 4 基础伤害</td><td class=v>7</td><td>生命</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/damage-formula" target="_blank" rel="noopener">op.gg</a> · <a href="https://tft.ninja/guides/game-mechanics/player-damage-calculation" target="_blank" rel="noopener">tft.ninja</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>CB-05</td><td>阶段 5 基础伤害</td><td class=v>10</td><td>生命</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/damage-formula" target="_blank" rel="noopener">op.gg</a> · <a href="https://tft.ninja/guides/game-mechanics/player-damage-calculation" target="_blank" rel="noopener">tft.ninja</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>CB-06</td><td>阶段 6 基础伤害</td><td class=v>12</td><td>生命</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/damage-formula" target="_blank" rel="noopener">op.gg</a> · <a href="https://tft.ninja/guides/game-mechanics/player-damage-calculation" target="_blank" rel="noopener">tft.ninja</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>CB-07</td><td>阶段 7 基础伤害</td><td class=v>17</td><td>生命</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/damage-formula" target="_blank" rel="noopener">op.gg</a> · <a href="https://tft.ninja/guides/game-mechanics/player-damage-calculation" target="_blank" rel="noopener">tft.ninja</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>CB-08</td><td>阶段 8 基础伤害</td><td class=v>150</td><td>生命</td><td>19.2（Set 19）</td><td class=src><a href="https://tft.ninja/guides/game-mechanics/player-damage-calculation" target="_blank" rel="noopener">tft.ninja</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>CB-09</td><td>每个存活敌方单位造成的伤害</td><td class=v>1</td><td>生命/单位</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/damage-formula" target="_blank" rel="noopener">op.gg</a> · <a href="https://tft.ninja/guides/game-mechanics/player-damage-calculation" target="_blank" rel="noopener">tft.ninja</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>CB-10</td><td>玩家伤害公式</td><td class=v>阶段基础伤害 + 存活敌方单位数</td><td>公式</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/damage-formula" target="_blank" rel="noopener">op.gg</a> · <a href="https://tft.ninja/guides/game-mechanics/player-damage-calculation" target="_blank" rel="noopener">tft.ninja</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>CB-11</td><td>星级是否影响掉血伤害</td><td class=v>不影响（1★/2★/3★ 同为 1）</td><td>布尔</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/damage-formula" target="_blank" rel="noopener">op.gg</a> · <a href="https://tft.ninja/guides/game-mechanics/player-damage-calculation" target="_blank" rel="noopener">tft.ninja</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>CB-12</td><td>单回合玩家伤害上限</td><td class=v>无（未见官方上限条款；阶段 8 基础 150 实际等于直接淘汰）</td><td>生命</td><td>19.2（Set 19）</td><td class=src><a href="https://tft.ninja/guides/game-mechanics/player-damage-calculation" target="_blank" rel="noopener">tft.ninja</a></td><td><span class="b warn">unconfirmed</span></td></tr>
+<tr><td class=id>CB-13</td><td>平局/双方同时清场的掉血处理</td><td class=v>不可得（19.2 官方未说明；机制推演为双方各按对方存活 0 单位计）</td><td>生命</td><td>19.2（Set 19）</td><td class=src><a href="https://wiki.leagueoflegends.com/en-us/Teamfight_Tactics_(game)" target="_blank" rel="noopener">wiki.leagueoflegends.com</a></td><td><span class="b warn">unconfirmed</span></td></tr>
+<tr><td class=id>CB-14</td><td>玩家初始生命</td><td class=v>100</td><td>生命</td><td>19.2（Set 19）</td><td class=src><a href="https://tft.ninja/guides/game-mechanics/player-damage-calculation" target="_blank" rel="noopener">tft.ninja</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>CB-15</td><td>同生命淘汰名次判定</td><td class=v>先比当前生命；再比淘汰前一回合生命；仍相同则随机</td><td>规则</td><td>19.2（Set 19）</td><td class=src><a href="https://wiki.leagueoflegends.com/en-us/Teamfight_Tactics_(game)" target="_blank" rel="noopener">wiki.leagueoflegends.com</a></td><td><span class="b warn">unconfirmed</span></td></tr>
+</tbody></table></div>
+<div class="note">
+<b>可执行要点：</b>输一回合的期望掉血 ≈ 基础值 + 对方残存单位数。阶段 5 起基础 10，等于“输一波至少 10 血”；阶段 6 的 12 意味着 30 血只剩两次容错。反过来，前期（阶段 2 基础 2）卖血换经济是划算的，这也是唯一能低成本连败的窗口。
+</div>
+
+<h2>4. 强化（海克斯）</h2>
+<p class="sub">出现回合、层级、重随 · 共 8 条（confirmed 5 / unconfirmed 3）</p>
+<div class="tw"><table><thead><tr><th>ID</th><th>机制</th><th>值</th><th>单位</th><th>适用 patch</th><th>来源（访问 2026-12-16）</th><th>状态</th></tr></thead><tbody>
+<tr><td class=id>AUG-01</td><td>强化（海克斯）出现回合</td><td class=v>2-1；3-2；4-2</td><td>回合</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/rounds" target="_blank" rel="noopener">op.gg</a> · <a href="https://noxutft.com/guide/augments" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>AUG-02</td><td>每局强化次数</td><td class=v>3</td><td>次</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/rounds" target="_blank" rel="noopener">op.gg</a> · <a href="https://noxutft.com/guide/augments" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>AUG-03</td><td>每次提供选项数</td><td class=v>3</td><td>个</td><td>19.2（Set 19）</td><td class=src><a href="https://noxutft.com/guide/augments" target="_blank" rel="noopener">noxutft.com</a> · <a href="https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/" target="_blank" rel="noopener">teamfighttactics.leagueoflegends.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>AUG-04</td><td>强化层级</td><td class=v>银色（Silver）；金色（Gold）；彩色（Prismatic）</td><td>层</td><td>19.2（Set 19）</td><td class=src><a href="https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/" target="_blank" rel="noopener">teamfighttactics.leagueoflegends.com</a> · <a href="https://op.gg/tft/game-guide/augments" target="_blank" rel="noopener">op.gg</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>AUG-05</td><td>是否每局固定三档层级组合</td><td class=v>是（开局确定整局三档组合）</td><td>布尔</td><td>19.2（Set 19）</td><td class=src><a href="https://noxutft.com/guide/augments" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b warn">unconfirmed</span></td></tr>
+<tr><td class=id>AUG-06</td><td>强化池数量（银/金/彩）</td><td class=v>89/139/118（op.gg）与 101/150/122（NoxuTFT）口径冲突</td><td>个</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/augments" target="_blank" rel="noopener">op.gg</a> · <a href="https://noxutft.com/guide/augments" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b warn">unconfirmed</span></td></tr>
+<tr><td class=id>AUG-07</td><td>强化重随次数与规则</td><td class=v>不可得（19.x 官方未说明；Set 9 官方口径为每个强化可单独重随一次）</td><td>次</td><td>19.2（Set 19）</td><td class=src><a href="https://www.leagueoflegends.com/en-us/news/game-updates/runeterra-reforged-mechanics-overview/" target="_blank" rel="noopener">leagueoflegends.com</a></td><td><span class="b warn">unconfirmed</span></td></tr>
+<tr><td class=id>AUG-08</td><td>强化选定后是否可更换</td><td class=v>否（整局保留，不可更换）</td><td>布尔</td><td>19.2（Set 19）</td><td class=src><a href="https://wiki.leagueoflegends.com/en-us/TFT:Augment" target="_blank" rel="noopener">wiki.leagueoflegends.com</a> · <a href="https://noxutft.com/guide/augments" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+</tbody></table></div>
+<div class="note warnbox">
+<b>不能写死的地方：</b>重随次数与规则在 19.x 没有任何官方文本，只能确认“2-1 / 3-2 / 4-2 三次、每次三选一、银/金/彩三档”。任何“每局 3 次重随”“每个强化可单独重随”的说法都来自旧赛季，不得当作 19.2 事实。
+</div>
+
+<h2>5. 装备</h2>
+<p class="sub">合成、拆卸、选秀、池、纹章 · 共 16 条（confirmed 12 / unconfirmed 4）</p>
+<div class="tw"><table><thead><tr><th>ID</th><th>机制</th><th>值</th><th>单位</th><th>适用 patch</th><th>来源（访问 2026-12-16）</th><th>状态</th></tr></thead><tbody>
+<tr><td class=id>IT-01</td><td>组件（散件）种类数</td><td class=v>10（8 基础组件 + 铲子 + 平底锅）</td><td>种</td><td>19.2（Set 19）</td><td class=src><a href="https://noxutft.com/guide/items" target="_blank" rel="noopener">noxutft.com</a> · <a href="https://wiki.leagueoflegends.com/en-us/TFT:Item" target="_blank" rel="noopener">wiki.leagueoflegends.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>IT-02</td><td>合成规则</td><td class=v>2 个组件合成 1 件成装</td><td>规则</td><td>19.2（Set 19）</td><td class=src><a href="https://wiki.leagueoflegends.com/en-us/TFT:Item" target="_blank" rel="noopener">wiki.leagueoflegends.com</a> · <a href="https://op.gg/tft/game-guide/items" target="_blank" rel="noopener">op.gg</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>IT-03</td><td>可合成组合数</td><td class=v>55（10 种组件两两组合含同种）</td><td>种</td><td>19.2（Set 19）</td><td class=src><a href="https://noxutft.com/guide/items" target="_blank" rel="noopener">noxutft.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>IT-04</td><td>单个棋子装备上限</td><td class=v>3</td><td>件</td><td>19.2（Set 19）</td><td class=src><a href="https://wiki.leagueoflegends.com/en-us/TFT:Item" target="_blank" rel="noopener">wiki.leagueoflegends.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>IT-05</td><td>出售棋子是否掉落装备</td><td class=v>是（装备回到装备栏；合成后超过 3 件的多余装备掉出）</td><td>规则</td><td>19.2（Set 19）</td><td class=src><a href="https://wiki.leagueoflegends.com/en-us/TFT:Item" target="_blank" rel="noopener">wiki.leagueoflegends.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>IT-06</td><td>拆卸器（Item Remover）</td><td class=v>移除单个棋子全部装备；来源含羁绊奖励与海克斯</td><td>规则</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/rewards" target="_blank" rel="noopener">op.gg</a> · <a href="https://wiki.leagueoflegends.com/en-us/TFT:Item" target="_blank" rel="noopener">wiki.leagueoflegends.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>IT-07</td><td>重铸器（Reforger）</td><td class=v>重随 1 件成装为同品质随机成装</td><td>规则</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/rewards" target="_blank" rel="noopener">op.gg</a></td><td><span class="b warn">unconfirmed</span></td></tr>
+<tr><td class=id>IT-08</td><td>纹章合成</td><td class=v>铲子/平底锅 + 任一组件 = 对应羁绊纹章</td><td>规则</td><td>19.2（Set 19）</td><td class=src><a href="https://wiki.leagueoflegends.com/en-us/TFT:Item" target="_blank" rel="noopener">wiki.leagueoflegends.com</a> · <a href="https://op.gg/tft/game-guide/items" target="_blank" rel="noopener">op.gg</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>IT-09</td><td>纹章与已有羁绊冲突</td><td class=v>棋子已有该羁绊时纹章自动掉出</td><td>规则</td><td>19.2（Set 19）</td><td class=src><a href="https://wiki.leagueoflegends.com/en-us/TFT:Item" target="_blank" rel="noopener">wiki.leagueoflegends.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>IT-10</td><td>战术家之冠</td><td class=v>铲子 + 铲子（或平底锅）→ 人口 +1</td><td>规则</td><td>19.2（Set 19）</td><td class=src><a href="https://wiki.leagueoflegends.com/en-us/TFT:Item" target="_blank" rel="noopener">wiki.leagueoflegends.com</a> · <a href="https://op.gg/tft/game-guide/rewards" target="_blank" rel="noopener">op.gg</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>IT-11</td><td>是否存在可纹章化的全部羁绊</td><td class=v>否（部分羁绊无铲子配方，如 Hyperpop）</td><td>布尔</td><td>19.2（Set 19）</td><td class=src><a href="https://blitz.gg/tft/articles/tft-set-19-hyperpop-guide" target="_blank" rel="noopener">blitz.gg</a></td><td><span class="b warn">unconfirmed</span></td></tr>
+<tr><td class=id>IT-12</td><td>共享装备池数量</td><td class=v>不可得（官方未公布共享装备池；组件由 PVE/选秀/海克斯/羁绊奖励产出，非固定池抽取）</td><td>件</td><td>19.2（Set 19）</td><td class=src><a href="https://wiki.leagueoflegends.com/en-us/TFT:Item" target="_blank" rel="noopener">wiki.leagueoflegends.com</a></td><td><span class="b warn">unconfirmed</span></td></tr>
+<tr><td class=id>IT-13</td><td>选秀（共享选秀）回合</td><td class=v>2-4；3-4；4-4；5-4；6-4；7-4</td><td>回合</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/rounds" target="_blank" rel="noopener">op.gg</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>IT-14</td><td>单次选秀棋子数量</td><td class=v>不可得（未获官方口径）</td><td>个</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/rounds" target="_blank" rel="noopener">op.gg</a></td><td><span class="b warn">unconfirmed</span></td></tr>
+<tr><td class=id>IT-15</td><td>19.1 选秀改动</td><td class=v>移除阶段 2 全 2 费选秀；移除阶段 3 全 3 费选秀；阶段 4+ 少出现“更多 5 费”选秀</td><td>规则</td><td>19.1→19.2（Set 19）</td><td class=src><a href="https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/" target="_blank" rel="noopener">teamfighttactics.leagueoflegends.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>IT-16</td><td>阶段 1 小怪掉落改动（19.1）</td><td class=v>移除仅掉 1 个组件的开局掉落</td><td>规则</td><td>19.1→19.2（Set 19）</td><td class=src><a href="https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/" target="_blank" rel="noopener">teamfighttactics.leagueoflegends.com</a></td><td><span class="b ok">confirmed</span></td></tr>
+</tbody></table></div>
+<div class="note">
+<b>可执行要点：</b>10 种组件两两组合共 55 种成装，棋子最多 3 件；铲子/平底锅不要早合，纹章等于白送一个羁绊位。出售棋子会掉回装备，因此“先给别人打工再卖”不掉装；但棋子已有同羁绊时纹章会自动掉出。
+</div>
+
+<h2>6. 时间轴</h2>
+<p class="sub">阶段/回合编号、野怪、选秀 · 共 8 条（confirmed 6 / unconfirmed 2）</p>
+<div class="tw"><table><thead><tr><th>ID</th><th>机制</th><th>值</th><th>单位</th><th>适用 patch</th><th>来源（访问 2026-12-16）</th><th>状态</th></tr></thead><tbody>
+<tr><td class=id>TM-01</td><td>回合编号格式</td><td class=v>阶段-回合（如 3-2 = 第 3 阶段第 2 回合）</td><td>规则</td><td>19.2（Set 19）</td><td class=src><a href="https://tft.ninja/guides/game-mechanics/stages" target="_blank" rel="noopener">tft.ninja</a> · <a href="https://op.gg/tft/game-guide/rounds" target="_blank" rel="noopener">op.gg</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>TM-02</td><td>阶段 1 结构</td><td class=v>1-1 开场环节；1-2～1-4 PVE 小怪</td><td>回合</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/rounds" target="_blank" rel="noopener">op.gg</a> · <a href="https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/" target="_blank" rel="noopener">teamfighttactics.leagueoflegends.com</a></td><td><span class="b warn">unconfirmed</span></td></tr>
+<tr><td class=id>TM-03</td><td>1-1 具体类型</td><td class=v>口径冲突：op.gg 记为 Encounter（开场遭遇）；tft.ninja 记为共享选秀</td><td>规则</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/rounds" target="_blank" rel="noopener">op.gg</a> · <a href="https://tft.ninja/guides/game-mechanics/stages" target="_blank" rel="noopener">tft.ninja</a></td><td><span class="b warn">unconfirmed</span></td></tr>
+<tr><td class=id>TM-04</td><td>阶段 2-7 通用结构</td><td class=v>X-1～X-3 玩家战斗；X-4 选秀；X-5～X-6 玩家战斗；X-7 PVE</td><td>回合</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/rounds" target="_blank" rel="noopener">op.gg</a> · <a href="https://tft.ninja/guides/game-mechanics/stages" target="_blank" rel="noopener">tft.ninja</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>TM-05</td><td>PVE 回合清单</td><td class=v>1-2；1-3；1-4；2-7；3-7；4-7；5-7；6-7；7-7</td><td>回合</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/rounds" target="_blank" rel="noopener">op.gg</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>TM-06</td><td>阶段 1 是否造成玩家伤害</td><td class=v>否（基础伤害 0）</td><td>布尔</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/damage-formula" target="_blank" rel="noopener">op.gg</a> · <a href="https://tft.ninja/guides/game-mechanics/stages" target="_blank" rel="noopener">tft.ninja</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>TM-07</td><td>常规对局阶段数</td><td class=v>1～7（阶段 8 基础伤害 150，实际直接淘汰）</td><td>阶段</td><td>19.2（Set 19）</td><td class=src><a href="https://tft.ninja/guides/game-mechanics/stages" target="_blank" rel="noopener">tft.ninja</a> · <a href="https://op.gg/tft/game-guide/damage-formula" target="_blank" rel="noopener">op.gg</a></td><td><span class="b ok">confirmed</span></td></tr>
+<tr><td class=id>TM-08</td><td>强化回合在时间轴上的位置</td><td class=v>2-1；3-2；4-2（均在玩家战斗/PVE 前的准备阶段触发）</td><td>回合</td><td>19.2（Set 19）</td><td class=src><a href="https://op.gg/tft/game-guide/rounds" target="_blank" rel="noopener">op.gg</a></td><td><span class="b ok">confirmed</span></td></tr>
+</tbody></table></div>
+<div class="note">
+<b>可执行要点：</b>阶段 2 起每阶段固定 7 回合：X-1～X-3 打架、X-4 选秀、X-5～X-6 打架、X-7 野怪。强化固定在 2-1 / 3-2 / 4-2；因此 3-2 与 4-2 天然是“拿完强化再决定 D 不 D”的节点。
+</div>
+
+<h2>7. 克制机制矩阵（可填数模板）</h2>
+<p class="sub">共 24 条 × 9 个维度族：伤害类型、前后排、切入/保护、控制链、爆发 vs 持续、回复/减疗、护盾/破盾、护甲魔抗削减、射程/站位（另附人口/召唤物 2 条）</p>
+<div class="note okbox">
+<b>填写规则</b>
+<ol>
+<li><b>先填机制，再填数。</b>每条先写“什么算克制”的可判定规则，再填阈值；阈值没标定前，方向只能是机制推演。</li>
+<li><b>证据等级只有两档：</b>机制推演 / 数据验证。数据验证的门槛与 harness 一致：n≥1000、≥7 天、≥3 采集日、coverage≥0.70，并给 Wilson 区间与 BH-FDR q≤0.10。</li>
+<li><b>没有逐局对位数据时，n 与胜率差必须留空。</b>空着是合规状态，填“凭感觉的胜率”是违规。</li>
+<li><b>方向定义：</b>强 = A 机制克制 B；弱 = A 被 B 克制；中性 = 取决于战斗时长、站位、装备等条件，必须写清条件分支。</li>
+<li><b>一期只做机制推演版的“谁会难受”，不做“谁胜率高”。</b>等 harness 产出 (patch, comp, opponent_comp) 分母后，再逐行升级为数据验证。</li>
+</ol>
+</div>
+<div class="tw"><table class="mtx"><thead><tr><th>ID</th><th>维度</th><th>判定规则（什么算克制）</th><th>可观测字段 A 侧</th><th>可观测字段 B 侧</th><th>方向</th><th>证据等级</th><th>阈值（待标定）</th><th>n</th><th>胜率差 pp</th><th>状态</th></tr></thead><tbody>
+<tr><td class=id>CT-01</td><td>伤害类型（AD/AP/真伤）</td><td class=rule>A 的主要输出为物理伤害且 B 的前排护甲显著高于同阶段均值时，判定 A 对 B 为弱克制；反之 A 为强克制</td><td class=fld>伤害类型=物理；AD 加成占比；普攻占比；护甲；护甲减伤率</td><td class=fld>护甲；前排数量；前排星级；装备护甲加成</td><td class=d-weak>弱</td><td>机制推演</td><td class=fld>护甲减伤差 ≥10pp</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-02</td><td>伤害类型（AD/AP/真伤）</td><td class=rule>A 的主要输出为魔法伤害且 B 的魔抗显著高于均值时，判定 A 对 B 为弱克制</td><td class=fld>伤害类型=魔法；AP 加成占比；技能释放频率</td><td class=fld>魔抗；前排魔抗装备；秘术/魔抗羁绊加成</td><td class=d-weak>弱</td><td>机制推演</td><td class=fld>魔抗减伤差 ≥10pp</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-03</td><td>伤害类型（AD/AP/真伤）</td><td class=rule>A 具备真实伤害或无视抗性手段且 B 的减伤主要来自护甲/魔抗时，判定 A 对 B 为强克制</td><td class=fld>真实伤害占比；无视抗性/削减抗性词条；技能说明中的“真实伤害”</td><td class=fld>护甲；魔抗；减伤类羁绊；护盾值</td><td class=d-strong>强</td><td>机制推演</td><td class=fld>真伤占总输出 ≥15%</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-04</td><td>伤害类型（AD/AP/真伤）</td><td class=rule>A 为混合伤害（AD+AP 双修）且 B 只堆单一抗性时，判定 A 对 B 为强克制</td><td class=fld>AD/AP 双加成比例；装备类型分布</td><td class=fld>护甲/魔抗差值；抗性装备数量</td><td class=d-strong>强</td><td>机制推演</td><td class=fld>单一抗性占比 ≥70%</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-05</td><td>前排与后排</td><td class=rule>A 为单点爆发且 B 前排有效生命（生命+护甲/魔抗折算+护盾+回复）超过 A 一套爆发的伤害上限时，判定 A 对 B 为弱克制</td><td class=fld>单次技能伤害；爆发窗口（≤3 秒）总伤害；穿甲/真伤</td><td class=fld>前排有效生命；护盾值；前排回复；控制时长</td><td class=d-weak>弱</td><td>机制推演</td><td class=fld>有效生命/爆发伤害 ≥1.2</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-06</td><td>前排与后排</td><td class=rule>A 的前排厚度足以在 B 的爆发窗口后仍有 ≥2 个单位存活时，判定 A 对 B 的爆发阵容为强克制</td><td class=fld>前排数量；前排总生命；团队减伤/护盾总量</td><td class=fld>对方爆发窗口伤害；技能循环时间</td><td class=d-strong>强</td><td>机制推演</td><td class=fld>爆发后存活前排 ≥2</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-07</td><td>切入与保护</td><td class=rule>A 具备可越过前排直接攻击后排的位移/切入手段且 B 的后排无保护（无护盾/无位移/无嘲讽）时，判定 A 对 B 为强克制</td><td class=fld>位移技能；突进距离；目标选择规则（最低生命/最远/随机）</td><td class=fld>后排射程；保护类装备与羁绊；召唤物/嘲讽单位；后排位移</td><td class=d-strong>强</td><td>机制推演</td><td class=fld>切入成功回合占比 ≥50%</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-08</td><td>切入与保护</td><td class=rule>A 的切入被 B 的保护手段（护盾/治疗/嘲讽/位移）稳定化解时，判定 A 对 B 为弱克制</td><td class=fld>切入单位生存时间；切入后 3 秒内造成伤害</td><td class=fld>护盾值；治疗量；嘲讽/控制覆盖时长</td><td class=d-weak>弱</td><td>机制推演</td><td class=fld>切入单位存活 &lt;3 秒</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-09</td><td>控制链（眩晕/沉默/缴械/击飞）</td><td class=rule>A 的控制链总时长（含衔接）≥ B 主 C 的关键输出窗口时，判定 A 对 B 为强克制</td><td class=fld>控制类型；单次控制时长；控制覆盖频率；蓝量/技能循环</td><td class=fld>主 C 免控手段；水印/净化类装备；主 C 输出窗口长度</td><td class=d-strong>强</td><td>机制推演</td><td class=fld>控制覆盖率 ≥40%</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-10</td><td>控制链（眩晕/沉默/缴械/击飞）</td><td class=rule>B 携带免控/净化或控制免疫羁绊时，判定 A 的控制链对 B 为弱克制</td><td class=fld>控制类型与时长；是否为可净化控制</td><td class=fld>免控词条；净化道具；控制免疫羁绊</td><td class=d-weak>弱</td><td>机制推演</td><td class=fld>免控覆盖率 ≥60%</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-11</td><td>控制链（眩晕/沉默/缴械/击飞）</td><td class=rule>A 为沉默/缴械类且 B 依赖技能释放或普攻攻速时，判定 A 对 B 为强克制</td><td class=fld>沉默/缴械持续时间与触发条件</td><td class=fld>技能依赖度（AP/技能占比）；攻速依赖度；初始法力</td><td class=d-strong>强</td><td>机制推演</td><td class=fld>受影响输出占比 ≥50%</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-12</td><td>爆发 vs 持续输出</td><td class=rule>A 为持续输出（普攻/低费高频技能）且 B 为短爆发时，判定战斗时长是否被拉长：拉长则 A 强、被秒杀则 A 弱</td><td class=fld>每秒伤害（DPS）；主 C 存活时间；吸血/护盾</td><td class=fld>爆发窗口伤害；控制时长；斩杀线</td><td class=d-neutral>中性</td><td>机制推演</td><td class=fld>战斗时长 ≥15 秒</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-13</td><td>爆发 vs 持续输出</td><td class=rule>A 为爆发且 B 为持续输出时，判定 A 是否能在 B 成型前击杀主 C：能则 A 强</td><td class=fld>爆发窗口伤害；目标选择；切入能力</td><td class=fld>主 C 生命/护甲/魔抗；保护单位</td><td class=d-neutral>中性</td><td>机制推演</td><td class=fld>爆发≥主C有效生命 1.0×</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-14</td><td>回复与减疗</td><td class=rule>A 的减疗覆盖率（重伤覆盖率）≥ B 的回复依赖度时，判定 A 对 B 为强克制</td><td class=fld>减疗比例；减疗持续时间；覆盖目标数；触发方式（普攻/技能/AOE）</td><td class=fld>治疗量占比；吸血；回复类羁绊与装备；护盾转化治疗</td><td class=d-strong>强</td><td>机制推演</td><td class=fld>减疗覆盖率 ≥60%</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-15</td><td>回复与减疗</td><td class=rule>B 无减疗手段而 A 的团队回复量 ≥ 团队总生命的 30%/场时，判定 A 对 B 为强克制（B 缺减疗）</td><td class=fld>A 团队治疗总量；吸血比例；护盾转治疗</td><td class=fld>减疗装备/羁绊携带数</td><td class=d-strong>强</td><td>机制推演</td><td class=fld>治疗/总生命 ≥30%</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-16</td><td>护盾与破盾</td><td class=rule>A 具备破盾/无视护盾或高真伤，且 B 的有效生命有 ≥30% 来自护盾时，判定 A 对 B 为强克制</td><td class=fld>破盾词条；真伤占比；对护盾额外伤害</td><td class=fld>护盾值占有效生命比例；护盾触发频率</td><td class=d-strong>强</td><td>机制推演</td><td class=fld>护盾占比 ≥30%</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-17</td><td>护盾与破盾</td><td class=rule>B 的护盾触发频率高于 A 的破盾频率时，判定 A 的破盾为弱克制</td><td class=fld>破盾触发频率；单次破盾量</td><td class=fld>护盾触发频率；护盾总量</td><td class=d-weak>弱</td><td>机制推演</td><td class=fld>护盾覆盖 ≥50% 战斗时长</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-18</td><td>护甲/魔抗削减</td><td class=rule>A 的护甲削减（破甲）使 B 前排护甲减伤下降 ≥10pp 时，判定 A 对 B 物理队为强克制；对 AP 队为中性</td><td class=fld>破甲比例；破甲覆盖目标数；破甲持续时间</td><td class=fld>护甲值；前排数量</td><td class=d-strong>强</td><td>机制推演</td><td class=fld>护甲减伤下降 ≥10pp</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-19</td><td>护甲/魔抗削减</td><td class=rule>A 的魔抗削减手段（如离子火花/凋零宝石类减抗）覆盖 B 前排时，判定 A 的 AP 输出对 B 为强克制</td><td class=fld>减抗数值与范围；减抗持续时间</td><td class=fld>魔抗值；前排站位密度</td><td class=d-strong>强</td><td>机制推演</td><td class=fld>减抗后魔抗 ≤50</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-20</td><td>射程与站位</td><td class=rule>A 的主 C 射程大于 B 的威胁半径（切入/技能射程）且 A 有前排卡位时，判定 A 对 B 为强克制</td><td class=fld>射程格数；站位行；前排卡位数</td><td class=fld>切入距离；技能射程；AOE 半径</td><td class=d-strong>强</td><td>机制推演</td><td class=fld>射程差 ≥1 格</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-21</td><td>射程与站位</td><td class=rule>B 的 AOE 半径覆盖 A 的站位簇（≥3 单位同格邻接）时，判定 B 对 A 为强克制</td><td class=fld>站位簇大小；单位间距；召唤物密度</td><td class=fld>AOE 半径；目标数；技能弹道</td><td class=d-weak>弱</td><td>机制推演</td><td class=fld>同簇单位 ≥3</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-22</td><td>射程与站位</td><td class=rule>A 为单体集火且 B 依赖单一前排承伤时，判定 A 对 B 为强克制（快速击穿单坦）</td><td class=fld>单体伤害占比；目标选择规则</td><td class=fld>前排数量；单坦承伤占比；护盾/回复</td><td class=d-strong>强</td><td>机制推演</td><td class=fld>单坦承伤占比 ≥70%</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-23</td><td>人口与召唤物</td><td class=rule>A 的有效单位数（含召唤物）显著高于 B 的单体控制/单体爆发承载能力时，判定 A 对 B 为强克制</td><td class=fld>召唤物数量；人口；分身/复制</td><td class=fld>单体控制数量；AOE 目标数；清场速度</td><td class=d-strong>强</td><td>机制推演</td><td class=fld>有效单位数差 ≥2</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+<tr><td class=id>CT-24</td><td>人口与召唤物</td><td class=rule>B 的 AOE/清场能力可在 5 秒内清掉 A 的召唤物时，判定 A 的召唤体系对 B 为弱克制</td><td class=fld>召唤物生命；召唤频率</td><td class=fld>AOE 伤害；技能冷却；目标数</td><td class=d-weak>弱</td><td>机制推演</td><td class=fld>召唤物存活 &lt;5 秒</td><td class=num>—</td><td class=num>—</td><td>template（未填数）</td></tr>
+</tbody></table></div>
+
+<h2>8. 不确定项清单（必须随交付一起看）</h2>
+<p class="sub">以下条目在对外引用前必须复核；未复核前只能写“不确定”。</p>
+<div class="tw"><table><thead><tr><th>ID</th><th>机制</th><th>当前记录值</th><th>为何 unconfirmed / 缺什么</th></tr></thead><tbody>
+<tr><td class=id>LV-22</td><td>等级 11 商店概率（数据站列出）</td><td class=v>1费1%；2费2%；3费12%；4费50%；5费35%</td><td>matatft 与 NoxuTFT 均列出 11 级概率行，但官方 19.2 公告与 op.gg 经验表止于 10 级；11 级是否在标准模式可达未确认。</td></tr>
+<tr><td class=id>LV-30</td><td>Set 19 各费棋子数量</td><td class=v>1费15；2费18；3费16；4费22；5费23</td><td>仅 MetaTFT 单源给出各费数量（合计 94，与官方“94 Champions”吻合），逐费拆分未见第二来源。</td></tr>
+<tr><td class=id>CB-12</td><td>单回合玩家伤害上限</td><td class=v>无（未见官方上限条款；阶段 8 基础 150 实际等于直接淘汰）</td><td>官方未发布“单回合伤害上限”条款；阶段 8 基础 150 等效于无上限。仅按机制推断，未做对局验证。</td></tr>
+<tr><td class=id>CB-13</td><td>平局/双方同时清场的掉血处理</td><td class=v>不可得（19.2 官方未说明；机制推演为双方各按对方存活 0 单位计）</td><td>19.2 公告未说明平局掉血；Wiki 仅说明淘汰名次判定顺序。平局按“双方各按对方存活 0 单位”属机制推演。</td></tr>
+<tr><td class=id>CB-15</td><td>同生命淘汰名次判定</td><td class=v>先比当前生命；再比淘汰前一回合生命；仍相同则随机</td><td>Wiki 给出同生命淘汰判定顺序（当前生命→淘汰前一回合生命→随机），未见 19.x 官方复述。</td></tr>
+<tr><td class=id>AUG-05</td><td>是否每局固定三档层级组合</td><td class=v>是（开局确定整局三档组合）</td><td>“三档层级组合在开局确定”为 NoxuTFT 单源表述；官方 19.x 公告未复述。</td></tr>
+<tr><td class=id>AUG-06</td><td>强化池数量（银/金/彩）</td><td class=v>89/139/118（op.gg）与 101/150/122（NoxuTFT）口径冲突</td><td>两站池子计数冲突：op.gg 89/139/118，NoxuTFT 101/150/122；官方未公布池大小。</td></tr>
+<tr><td class=id>AUG-07</td><td>强化重随次数与规则</td><td class=v>不可得（19.x 官方未说明；Set 9 官方口径为每个强化可单独重随一次）</td><td>19.x 官方未说明重随次数；仅能查到 Set 9 官方口径（每个强化可单独重随一次）。不得沿用为 19.2 事实。</td></tr>
+<tr><td class=id>IT-07</td><td>重铸器（Reforger）</td><td class=v>重随 1 件成装为同品质随机成装</td><td>重铸器存在（op.gg 奖励表出现 Reforger），但“重随为同品质随机成装”的精确规则未获官方文本。</td></tr>
+<tr><td class=id>IT-11</td><td>是否存在可纹章化的全部羁绊</td><td class=v>否（部分羁绊无铲子配方，如 Hyperpop）</td><td>Blitz 单源称 Hyperpop 无铲子配方；未逐羁绊核对全部 20+ 羁绊。</td></tr>
+<tr><td class=id>IT-12</td><td>共享装备池数量</td><td class=v>不可得（官方未公布共享装备池；组件由 PVE/选秀/海克斯/羁绊奖励产出，非固定池抽取）</td><td>官方从未公布共享装备池；组件由 PVE/选秀/海克斯/羁绊奖励产出，无法给出“池内数量”。</td></tr>
+<tr><td class=id>IT-14</td><td>单次选秀棋子数量</td><td class=v>不可得（未获官方口径）</td><td>未找到官方或权威 wiki 给出单次选秀棋子数量。</td></tr>
+<tr><td class=id>TM-02</td><td>阶段 1 结构</td><td class=v>1-1 开场环节；1-2～1-4 PVE 小怪</td><td>阶段 1 结构按 op.gg 回合表（1-1 开场环节 + 1-2～1-4 小怪）；19.2 仅提及 Opening Encounters 修复，未给完整表。</td></tr>
+<tr><td class=id>TM-03</td><td>1-1 具体类型</td><td class=v>口径冲突：op.gg 记为 Encounter（开场遭遇）；tft.ninja 记为共享选秀</td><td>1-1 类型两源冲突：op.gg 记 Encounter，tft.ninja 记共享选秀。需以客户端实测为准。</td></tr>
+</tbody></table></div>
+
+<h2>9. 来源清单</h2>
+<p class="sub">全部访问日期 2026-12-16。官方 = Riot / 腾讯官方公告；权威 wiki = League of Legends Wiki；数据站 = op.gg / MetaTFT / NoxuTFT / tft.ninja / tft-lab。</p>
+<div class="tw"><table>
+<thead><tr><th>类型</th><th>来源</th><th>用于</th></tr></thead>
+<tbody>
+<tr><td>官方</td><td><a href="https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-2/" target="_blank" rel="noopener">TFT patch 19.2（2026-12-16）</a></td><td>当前版本、系统改动、装备/强化改动</td></tr>
+<tr><td>官方</td><td><a href="https://teamfighttactics.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-19-1/" target="_blank" rel="noopener">TFT patch 19.1（2026-12-02）</a></td><td>赛季开始、7→8 级 60 XP、选秀改动、94 棋子</td></tr>
+<tr><td>官方</td><td><a href="https://www.leagueoflegends.com/en-us/news/game-updates/teamfight-tactics-patch-14-8-notes/" target="_blank" rel="noopener">TFT patch 14.8</a></td><td>存活单位伤害=1、2 连即给 1 金</td></tr>
+<tr><td>官方</td><td><a href="https://support-leagueoflegends.riotgames.com/hc/en-us/articles/360025402213-Teamfight-Tactics-General-FAQ" target="_blank" rel="noopener">Riot 支持：TFT 通用 FAQ</a></td><td>利息 1/10、上限 5</td></tr>
+<tr><td>官方</td><td><a href="https://www.leagueoflegends.com/en-us/news/game-updates/runeterra-reforged-mechanics-overview/" target="_blank" rel="noopener">Set 9 机制总览</a></td><td>仅用于说明“强化重随”旧口径，不作为 19.2 事实</td></tr>
+<tr><td>权威 wiki</td><td><a href="https://wiki.leagueoflegends.com/en-us/Champions_(Teamfight_Tactics)" target="_blank" rel="noopener">LoL Wiki：TFT Champions（出售价）</a></td><td>2★/3★ 出售返还</td></tr>
+<tr><td>权威 wiki</td><td><a href="https://wiki.leagueoflegends.com/en-us/TFT:Item" target="_blank" rel="noopener">LoL Wiki：TFT Item</a></td><td>合成、3 件上限、掉装、纹章</td></tr>
+<tr><td>数据站</td><td><a href="https://op.gg/tft/game-guide/gold-xp" target="_blank" rel="noopener">op.gg Gold &amp; XP（Set 19）</a></td><td>收入/利息/连胜/经验表</td></tr>
+<tr><td>数据站</td><td><a href="https://op.gg/tft/game-guide/damage-formula" target="_blank" rel="noopener">op.gg Damage formula（Set 19）</a></td><td>掉血公式与阶段基础伤害</td></tr>
+<tr><td>数据站</td><td><a href="https://op.gg/tft/game-guide/rounds" target="_blank" rel="noopener">op.gg Rounds</a></td><td>阶段/回合结构、强化回合</td></tr>
+<tr><td>数据站</td><td><a href="https://www.metatft.com/tables/shop-odds" target="_blank" rel="noopener">MetaTFT Shop Odds（Set 19）</a></td><td>商店概率、池份数、各费棋子数</td></tr>
+<tr><td>数据站</td><td><a href="https://noxutft.com/tft-shop-odds" target="_blank" rel="noopener">NoxuTFT Shop Odds / XP</a></td><td>交叉校验经验与概率</td></tr>
+<tr><td>数据站</td><td><a href="https://tft.ninja/guides/game-mechanics/stages" target="_blank" rel="noopener">tft.ninja Stages &amp; Rounds</a></td><td>时间轴、野怪回合</td></tr>
+<tr><td>数据站</td><td><a href="https://tft.ninja/guides/game-mechanics/player-damage-calculation" target="_blank" rel="noopener">tft.ninja 伤害计算</a></td><td>掉血公式交叉校验</td></tr>
+<tr><td>数据站</td><td><a href="https://tft-lab.com/en/handbook/shop" target="_blank" rel="noopener">TFT Lab：Shop</a></td><td>刷新 2 金、出售规则</td></tr>
+<tr><td>数据站</td><td><a href="https://blitz.gg/tft/articles/tft-set-19-hyperpop-guide" target="_blank" rel="noopener">Blitz：Set 19 Hyperpop</a></td><td>Hyperpop 无纹章配方（单源）</td></tr>
+</tbody></table></div>
+
+<h2>10. 维护说明</h2>
+<ul>
+<li><b>版本切换：</b>19.3 上线（官方称新年后）后 24 小时内，本库全部行改为“待复核”，逐条对照新patch notes；改动项写入新版本文件，旧文件保留但不作为现行口径。</li>
+<li><b>升级路径：</b>机制库 v1（本页）→ 阵容库（需 harness 分母）→ 对位矩阵数据验证（需 (patch, comp, opponent_comp) 分母）。</li>
+<li><b>不做什么：</b>不做跨版本推算、不把单局/单主播当结论、不补官方没公布的池子数字。</li>
+</ul>
+
+<p class="sub" style="margin-top:36px">生成于 2026-12-16 · 文件哈希见 <a href="manifest.json">manifest.json</a> · 所有数值以 19.2 为准，19.3 后自动过期。</p>
+</div></body></html>

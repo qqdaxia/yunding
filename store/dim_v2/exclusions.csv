@@ -1,0 +1,2 @@
+﻿batch_id,what,source_domains,expected_rows,row_keys_available,reason,status,not_in_any_ranking,decided_at,reentry_rule,row_level_keys
+excluded_opgg_tactics_units,op.gg / tactics 派生的 88 行棋子（旧库 190 棋子行 − 静态层 102 行）,op.gg;tactics.tools,88,0,"原文件不在本沙盒；数据任务侧 store（2,796 行）已核实该批次命中 0，仅存在于分库重建件的外围",excluded_unverified,1,2026-12-16T14:20:03+08:00,拿到原文件（截图/HTML/JSON）→ 按 R1–R6 重跑 → 通过后把 status 改 reinstated 并换新 batch_id；未通过不得回流,不可得（不生成假行）

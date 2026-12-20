@@ -1,0 +1,173 @@
+﻿game,equip_id,name,type,components,effect,patch,source_url,fetch_date
+jjc,1001,暴风之剑,基础装备,,+10物理加成,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,1002,反曲之弓,基础装备,,+10%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,1003,无用大棒,基础装备,,+10法术加成,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,1004,女神之泪,基础装备,,+1法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,1005,锁子甲,基础装备,,+20护甲,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,1006,负极斗篷,基础装备,,+20魔法抗性,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,1007,巨人腰带,基础装备,,+150生命上限,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,1008,金铲铲,基础装备,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,1009,拳套,基础装备,,+20%暴击率,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,1010,金锅锅,基础装备,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2001,无尽之刃,成型装备,暴风之剑+拳套,+35物理加成 +35%暴击率,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2003,海克斯科技枪刃,成型装备,暴风之剑+无用大棒,+20物理加成 +20法术加成 +15%全能吸血 +1法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2004,朔极之矛,成型装备,暴风之剑+女神之泪,+18物理加成 +18法术加成 +1法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2005,夜之锋刃,成型装备,暴风之剑+锁子甲,+10物理加成 +10法术加成 +20护甲 +15%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2006,汲取剑,成型装备,暴风之剑+负极斗篷,+15物理加成 +15法术加成 +20魔法抗性 +20%全能吸血,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2007,斯特拉克的挑战护手,成型装备,暴风之剑+巨人腰带,+300生命上限 +45物理加成,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2009,红霸符,成型装备,反曲之弓+反曲之弓,+45%攻击速度 +3%伤害增幅,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2010,鬼索的狂暴之刃,成型装备,反曲之弓+无用大棒,+10%攻击速度 +10法术加成,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2011,虚空之杖,成型装备,反曲之弓+女神之泪,+35法术加成 +15%攻击速度 +1法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2012,泰坦的坚决,成型装备,反曲之弓+锁子甲,+20护甲 +10%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2013,海妖之怒,成型装备,反曲之弓+负极斗篷,+10物理加成 +20魔法抗性 +10%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2014,纳什之牙,成型装备,反曲之弓+巨人腰带,+150生命上限 +15法术加成 +15%攻击速度 +20%暴击率,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2016,班克斯的魔法帽,成型装备,无用大棒+无用大棒,+60法术加成,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2017,大天使之杖,成型装备,无用大棒+女神之泪,+30法术加成 +1法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2018,冕卫,成型装备,无用大棒+锁子甲,+150生命上限 +10法术加成 +20护甲,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2019,离子火花,成型装备,无用大棒+负极斗篷,+350生命上限 +15法术加成 +35魔法抗性,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2020,莫雷洛秘典,成型装备,无用大棒+巨人腰带,+150生命上限 +20法术加成 +1法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2022,蓝霸符,成型装备,女神之泪+女神之泪,+15物理加成 +15法术加成 +6法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2023,圣盾使的誓约,成型装备,女神之泪+锁子甲,+25护甲 +25魔法抗性 +1法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2024,适应性头盔,成型装备,女神之泪+负极斗篷,+20魔法抗性 +3法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2025,振奋盔甲,成型装备,女神之泪+巨人腰带,+300生命上限 +10%伤害减免 +2法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2027,棘刺背心,成型装备,锁子甲+锁子甲,+50护甲,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2028,石像鬼石板甲,成型装备,锁子甲+负极斗篷,+100生命上限 +25护甲 +25魔法抗性,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2029,日炎斗篷,成型装备,锁子甲+巨人腰带,+150生命上限 +20护甲,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2031,巨龙之爪,成型装备,负极斗篷+负极斗篷,+60魔法抗性,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2032,薄暮法袍,成型装备,负极斗篷+巨人腰带,+250生命上限 +20魔法抗性,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2034,狂徒铠甲,成型装备,巨人腰带+巨人腰带,+550生命上限,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2036,金铲铲冠冕,成型装备,金铲铲+金铲铲,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2037,最后的轻语,成型装备,反曲之弓+拳套,+15物理加成 +20%攻击速度 +20%暴击率,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2038,珠光护手,成型装备,无用大棒+拳套,+35%暴击率 +35法术加成,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2039,正义之手,成型装备,女神之泪+拳套,+20%暴击率 +1法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2040,坚定之心,成型装备,锁子甲+拳套,+300生命上限 +20护甲 +20%暴击率,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2041,水银,成型装备,负极斗篷+拳套,+20魔法抗性 +15%攻击速度 +20%暴击率,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2042,强袭者的链枷,成型装备,巨人腰带+拳套,+150生命上限 +10%攻击速度 +20%暴击率 +10%伤害增幅,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2044,秘法手套,成型装备,拳套+拳套,+150生命上限 +20%暴击率,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2045,锐利之刃,成型装备,暴风之剑+暴风之剑,+60物理加成,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2046,巨人捕手,成型装备,暴风之剑+反曲之弓,+15物理加成 +15法术加成 +15%攻击速度 +15%伤害增幅,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2047,金锅锅冠冕,成型装备,金锅锅+金锅锅,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2048,金锅铲冠冕,成型装备,金锅锅+金铲铲,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2059,光明版无尽之刃,光明武器,,+75物理加成 +75%暴击率,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2060,光明版海克斯科技枪刃,光明武器,,+40物理加成 +40法术加成 +30%全能吸血 +2法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2061,光明版朔极之矛,光明武器,,+35物理加成 +35法术加成 +2法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2062,光明版夜之锋刃,光明武器,,+30物理加成 +30法术加成 +40护甲 +30%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2063,光明版汲取剑,光明武器,,+30物理加成 +30法术加成 +40魔法抗性 +40%全能吸血,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2064,光明版斯特拉克的挑战护手,光明武器,,+600生命上限 +90物理加成,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2065,光明版红霸符,光明武器,,+80%攻击速度 +6%伤害增幅,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2066,光明版鬼索的狂暴之刃,光明武器,,+20法术加成 +25%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2067,光明版虚空之杖,光明武器,,+75法术加成 +30%攻击速度 +2法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2068,光明版泰坦的坚决,光明武器,,+40护甲 +20%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2069,光明版海妖之怒,光明武器,,+20物理加成 +40魔法抗性 +20%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2070,光明版纳什之牙,光明武器,,+300生命上限 +30法术加成 +20%攻击速度 +40%暴击率,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2071,光明版班克斯的魔法帽,光明武器,,+115法术加成,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2072,光明版大天使之杖,光明武器,,+60法术加成 +2法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2073,光明版冕卫,光明武器,,+200生命上限 +10法术加成 +20护甲,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2074,光明版离子火花,光明武器,,+500生命上限 +30法术加成 +70魔法抗性,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2075,光明版莫雷洛秘典,光明武器,,+300生命上限 +35法术加成 +2法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2076,光明版蓝霸符,光明武器,,+40物理加成 +40法术加成 +12法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2077,光明版圣盾使的誓约,光明武器,,+50护甲 +50魔法抗性 +2法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2078,光明版适应性头盔,光明武器,,+40魔法抗性 +6法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2079,光明版振奋盔甲,光明武器,,+700生命上限 +18%伤害减免 +4法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2080,光明版棘刺背心,光明武器,,+100护甲,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2081,光明版石像鬼石板甲,光明武器,,+400生命上限 +50护甲 +50魔法抗性,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2082,光明版日炎斗篷,光明武器,,+300生命上限 +40护甲,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2083,光明版巨龙之爪,光明武器,,+120魔法抗性,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2084,光明版薄暮法袍,光明武器,,+500生命上限 +40魔法抗性,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2085,光明版狂徒铠甲,光明武器,,+1300生命上限,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2086,光明版最后的轻语,光明武器,,+45物理加成 +40%攻击速度 +40%暴击率,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2087,光明版珠光护手,光明武器,,+75法术加成 +75%暴击率,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2088,光明版正义之手,光明武器,,+40%暴击率 +2法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2089,光明版坚定之心,光明武器,,+500生命上限 +40护甲 +40%暴击率,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2090,光明版水银,光明武器,,+40魔法抗性 +40%攻击速度 +40%暴击率,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2091,光明版强袭者的链枷,光明武器,,+300生命上限 +20%攻击速度 +40%暴击率 +20%伤害增幅,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2092,光明版秘法手套,光明武器,,+150生命上限 +20%暴击率,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2093,光明版锐利之刃,光明武器,,+100物理加成,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,2094,光明版巨人捕手,光明武器,,+30物理加成 +30法术加成 +30%攻击速度 +30%伤害增幅,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,3001,英雄复制器,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,3002,装备重铸器,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,3003,装备拆卸器,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,3004,灌铅骰子,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,3005,纹章之书,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,3007,基础装备锻造器,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,3008,成装锻造器,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,3009,神器装备锻造器,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,3010,次级英雄复制器,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,3014,商店回溯器,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,3015,辅助装锻造器,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,3016,免费刷新道具,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,3017,五费刷新道具,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,3018,推荐装备选择器,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,3019,金制拆卸器,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,3020,杰作升级,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,3021,战利品,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,3028,打捞术,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,3029,幸运装备宝箱,特殊装备,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6019,基克的先驱,辅助装备,,+150生命上限,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6020,兰顿之兆,辅助装备,,+150生命上限,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6021,能量圣杯,辅助装备,,+150生命上限,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6022,兹若特传送门,辅助装备,,+150生命上限,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6052,大亨之铠,神器装备,,+300生命上限,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6054,死亡之蔑,神器装备,,+25物理加成 +15%攻击速度 +40护甲 +25%全能吸血,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6057,三相之力,神器装备,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6058,魔蕴,神器装备,,+15物理加成 +15法术加成 +1法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6059,金币收集者,神器装备,,+35物理加成 +20%暴击率,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6060,中娅悖论,神器装备,,+25法术加成 +25护甲 +25魔法抗性,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6061,碎舰者,神器装备,,+60护甲 +60魔法抗性,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6065,投机者之刃,神器装备,,+55%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6067,飞升护符,神器装备,,+450生命上限 +20物理加成 +20法术加成,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6069,鱼骨头,神器装备,,+35物理加成 +25%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6070,连指手套,神器装备,,+65%攻击速度 +15%伤害增幅,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6071,卢登的激荡,神器装备,,+55物理加成 +55法术加成,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6072,密银黎明,神器装备,,+150物理加成 +30护甲 +30魔法抗性 +30%全能吸血,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6075,智慧末刃,神器装备,,+300生命上限 +20护甲 +20魔法抗性 +25%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6076,禁忌雕像,神器装备,,+500生命上限 +2法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6079,视界专注,神器装备,,+250生命上限 +20护甲 +20魔法抗性 +2法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6080,疾射火炮,神器装备,,+55%攻击速度 +8%伤害增幅,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6083,枯萎珠宝,神器装备,,+20法术加成 +2法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6084,探索者的护臂,神器装备,,+25法术加成 +15护甲 +15魔法抗性 +25%全能吸血,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6085,光盾徽章,神器装备,,+55护甲 +55魔法抗性,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6086,巫妖之祸,神器装备,,+55法术加成 +10%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6087,纳沃利烁刃,神器装备,,+10法术加成 +20%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6088,斯塔缇克电刃,神器装备,,+25法术加成 +40%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6089,顽强不屈,神器装备,,+500生命上限 +20护甲 +20魔法抗性,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6090,巨型九头蛇,神器装备,,+300生命上限 +20物理加成 +20%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6091,黎明核心,特殊装备,,+20物理加成 +20法术加成 +1法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6092,黎明圣盾,神器装备,,+400生命上限 +50护甲,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6093,黄昏圣盾,神器装备,,+400生命上限 +70魔法抗性,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6094,虚空护手,神器装备,,+300生命上限 +10%伤害减免,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6095,帽子饮品,神器装备,,+25物理加成 +25法术加成 +25%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6096,恶火小斧,神器装备,,+400生命上限 +20%全能吸血,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,6098,永恒契约,神器装备,,+35法术加成 +1法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,9474,天祈绘卷,特殊装备,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,9475,异兽绘卷,特殊装备,,+20物理加成 +20法术加成 +3法力回复 +15%全能吸血,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,9476,本命选择器#1,特殊装备,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,9477,本命选择器#2,特殊装备,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,9478,蒙多医生的唱片合约,特殊装备,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,9479,已没收！,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,9481,巴德的旅者号角,特殊装备,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,9485,离子火花次级英雄复制器,特殊装备,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,9486,生命值补剂,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,9487,法术加成补剂,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,9488,攻击速度补剂,-1,,,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41901,海之歌纹章,转职纹章,金铲铲+女神之泪,+250生命上限 +2法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41902,古典乐纹章,转职纹章,金铲铲+反曲之弓,+20护甲 +20魔法抗性 +20%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41903,心之钢纹章,转职纹章,金铲铲+锁子甲,+20护甲 +20魔法抗性 +15物理加成 +15法术加成,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41905,大触打击乐纹章,转职纹章,金铲铲+巨人腰带,+300生命上限 +20%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41906,离子火花纹章,转职纹章,金铲铲+负极斗篷,+20护甲 +20魔法抗性 +20%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41907,爵士乐纹章,转职纹章,,+100生命上限 +10%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41908,K/DA纹章,转职纹章,金铲铲+无用大棒,+100生命上限 +10物理加成 +10法术加成,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41909,五杀乐队纹章,转职纹章,金铲铲+暴风之剑,+250生命上限 +15物理加成 +15法术加成,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41910,摇滚恶魔纹章,转职纹章,金铲铲+拳套,+250生命上限 +15%攻击速度 +20%暴击倍率,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41911,真实伤害纹章,转职纹章,,+150生命上限 +10物理加成 +10法术加成,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41912,法师纹章,转职纹章,金锅锅+无用大棒,+25法术加成,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41913,护卫纹章,转职纹章,金锅锅+锁子甲,+30护甲 +30魔法抗性,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41914,编舞师纹章,转职纹章,,+200生命上限 +1法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41916,主唱纹章,转职纹章,金锅锅+巨人腰带,+200生命上限,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41917,制作人纹章,转职纹章,金锅锅+暴风之剑,+25物理加成 +20护甲 +20魔法抗性,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41918,主宰纹章,转职纹章,,+250生命上限,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41919,经纪人纹章,转职纹章,,+250生命上限 +2法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41920,非主流纹章,转职纹章,金锅锅+拳套,+20%暴击率,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41921,舞者纹章,转职纹章,金锅锅+负极斗篷,+20护甲 +20魔法抗性 +15%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41922,迅击鼓手纹章,转职纹章,金锅锅+反曲之弓,+20%攻击速度,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17
+jjc,41923,天才纹章,转职纹章,金锅锅+女神之泪,+150生命上限 +1法力回复,19.19.3,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.3-S20/equip.js,2026-12-17

@@ -1,0 +1,53 @@
+{
+ "date": "2026-12-19",
+ "version": "19.2.6144448",
+ "fetched_at": "2026-12-20T00:04:56",
+ "files": {
+  "tft_hero_rank": {
+   "error": "empty",
+   "bytes": 92
+  },
+  "tft_trait_rank": {
+   "error": "empty",
+   "bytes": 92
+  },
+  "tft_equip_rank": {
+   "error": "empty",
+   "bytes": 92
+  },
+  "tft_two_equip_rank": {
+   "error": "empty",
+   "bytes": 92
+  },
+  "tft_three_equip_rank": {
+   "error": "empty",
+   "bytes": 92
+  },
+  "tft_lineup_rank": {
+   "error": "empty",
+   "bytes": 92
+  },
+  "tft_match_overview": {
+   "error": "zero_games",
+   "bytes": 199
+  },
+  "tft_recent_versions": {
+   "bytes": 501,
+   "rows": 5,
+   "sha256": "ec46d59bc896a554"
+  }
+ },
+ "tier_overview_rows": 3,
+ "tier_date": "2026-12-19",
+ "empty_alias": [
+  "tft_hero_rank",
+  "tft_trait_rank",
+  "tft_equip_rank",
+  "tft_two_equip_rank",
+  "tft_three_equip_rank",
+  "tft_lineup_rank",
+  "tft_match_overview"
+ ],
+ "carried_from": "2026-12-19",
+ "stale_reason": "hero_rank_empty"
+}

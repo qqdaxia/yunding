@@ -1,0 +1,56 @@
+{
+ "H1": {
+  "n_a": 2270,
+  "n_b": 7449,
+  "n_matches_a": 2192,
+  "n_matches_b": 5208,
+  "delta": -0.8477,
+  "ci": [
+   -0.9423,
+   -0.7512
+  ],
+  "avg_a": 3.2414,
+  "avg_b": 4.0891,
+  "gate_met": false,
+  "unit": "player-match",
+  "verdict": "exploratory_only"
+ },
+ "H2": {
+  "n_a": 59555,
+  "n_b": 29889,
+  "n_matches_a": 7489,
+  "n_matches_b": 7456,
+  "delta": -0.1009,
+  "ci": [
+   -0.1188,
+   -0.0823
+  ],
+  "avg_a": 4.4858,
+  "avg_b": 4.5866,
+  "gate_met": true,
+  "unit": "player-match",
+  "verdict": "unit_invalid"
+ },
+ "H3": {
+  "n_a": 34153,
+  "n_b": 14630,
+  "n_matches_a": 7480,
+  "n_matches_b": 6753,
+  "delta": -0.9243,
+  "ci": [
+   -0.9621,
+   -0.8864
+  ],
+  "avg_a": 4.3974,
+  "avg_b": 5.3217,
+  "gate_met": true,
+  "unit": "player-match",
+  "verdict": "unit_invalid"
+ },
+ "meta": {
+  "slice_sha256": "2121a64e335a27d34ee8fb4bf9b75426849f0363a9b0ae17d24218a1a7ffdbea",
+  "slice_matches": 7489,
+  "snapshot": "dt=2026-12-20",
+  "result_hash": "953c48c711c97974f4c47acd22199428d9979108c02bfab78030bb44ff0b43af"
+ }
+}

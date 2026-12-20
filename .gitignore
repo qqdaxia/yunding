@@ -1,0 +1,12 @@
+raw/matches/
+raw/matches.json
+raw/matches.json.tmp
+raw/matches.json.pre_dakgg
+raw/matches_riot/
+store/snapshots/
+logs/
+src/__pycache__/
+*.pyc
+state/riot.key
+state/riot_backfill.jsonl
+state/github.token

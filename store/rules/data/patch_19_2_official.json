@@ -1,0 +1,1870 @@
+{
+ "docid": "37104917",
+ "url": "https://lol.qq.com/gicp/news/662/37104917.html",
+ "charset": "gbk",
+ "accessed": "2026-12-16",
+ "title": "19.2云顶之弈版本更新公告",
+ "sections": [
+  "弈子·3星4费",
+  "弈子·3星5费",
+  "弈子：1费",
+  "弈子：2费",
+  "弈子：3费",
+  "弈子：4费",
+  "弈子：5费及以上",
+  "强化符文",
+  "神器",
+  "羁绊",
+  "装备"
+ ],
+ "count_items": 106,
+ "team_claim": 105,
+ "diff_vs_claim": 1,
+ "count_pairs": 114,
+ "count_with_number": 91,
+ "count_with_note": 5,
+ "items": [
+  {
+   "id": "OFF-19.2-001",
+   "section": "羁绊",
+   "target": "法师",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "(6)层级全队法术加成",
+     "old": "30%",
+     "new": "35%"
+    }
+   ],
+   "note": "",
+   "raw": "(6)层级全队法术加成：30% → 35%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-002",
+   "section": "羁绊",
+   "target": "法师",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "(6)层级【法师】法术加成",
+     "old": "75%",
+     "new": "80%"
+    }
+   ],
+   "note": "",
+   "raw": "(6)层级【法师】法术加成：75% → 80%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-003",
+   "section": "羁绊",
+   "target": "古典乐",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "【(4)古典乐】层级治疗量",
+     "old": "10%",
+     "new": "8%"
+    }
+   ],
+   "note": "",
+   "raw": "【(4)古典乐】层级治疗量：10% → 8%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-004",
+   "section": "羁绊",
+   "target": "古典乐",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "(6)层级伤害增幅",
+     "old": "35%",
+     "new": "38%"
+    }
+   ],
+   "note": "",
+   "raw": "(6)层级伤害增幅：35% → 38%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-005",
+   "section": "羁绊",
+   "target": "心之钢",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "(7)层级强化效果",
+     "old": "+120%",
+     "new": "+140%"
+    }
+   ],
+   "note": "文本改动已生效，实际效果未生效，将于后续版本修复",
+   "raw": "(7)层级强化效果：+120% → +140%（注：文本改动已生效，实际效果未生效，将于后续版本修复）",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-006",
+   "section": "羁绊",
+   "target": "音乐制作人",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "【(4)音乐制作人】层级【金曲制作人】物理加成",
+     "old": "40%",
+     "new": "45%"
+    }
+   ],
+   "note": "",
+   "raw": "【(4)音乐制作人】层级【金曲制作人】物理加成：40% → 45%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-007",
+   "section": "羁绊",
+   "target": "金币产出",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "金币几率",
+     "old": "0-18%",
+     "new": "0-24%"
+    }
+   ],
+   "note": "",
+   "raw": "金币几率：0-18% → 0-24%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-008",
+   "section": "羁绊",
+   "target": "击杀时获得金币",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "4阶段",
+     "old": "2",
+     "new": "1"
+    }
+   ],
+   "note": "",
+   "raw": "4阶段：2 → 1",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-009",
+   "section": "羁绊",
+   "target": "击杀时获得金币",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "第6阶段及以后",
+     "old": "3/4/6",
+     "new": "2"
+    }
+   ],
+   "note": "",
+   "raw": "第6阶段及以后：3/4/6 → 2",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-010",
+   "section": "羁绊",
+   "target": "B面",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "连败中断惩罚",
+     "old": "20%",
+     "new": "10%"
+    }
+   ],
+   "note": "",
+   "raw": "连败中断惩罚：20% → 10%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-011",
+   "section": "羁绊",
+   "target": "B面",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "每次失败获得【珠光贵气】",
+     "old": "20",
+     "new": "22"
+    }
+   ],
+   "note": "",
+   "raw": "每次失败获得【珠光贵气】：20 → 22",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-012",
+   "section": "弈子：1费",
+   "target": "莉莉娅",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "治疗量",
+     "old": "305/375/575/775法术加成",
+     "new": "330/400/600/800法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "【莉莉娅】                 治疗量：305/375/575/775法术加成 → 330/400/600/800法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-013",
+   "section": "弈子：1费",
+   "target": "妮蔻",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "技能伤害",
+     "old": "70/105/155/275法术加成",
+     "new": "74/110/165/285法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "【妮蔻】                 技能伤害：70/105/155/275法术加成 → 74/110/165/285法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-014",
+   "section": "弈子：1费",
+   "target": "韦鲁斯",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "基础法力值",
+     "old": "30/70",
+     "new": "30/65"
+    }
+   ],
+   "note": "",
+   "raw": "【韦鲁斯】                 基础法力值：30/70 → 30/65",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-015",
+   "section": "弈子：1费",
+   "target": "吉格斯",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "攻击附加伤害",
+     "old": "37/56/84法术加成",
+     "new": "33/50/75法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "【吉格斯】                 攻击附加伤害：37/56/84法术加成 → 33/50/75法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-016",
+   "section": "弈子：2费",
+   "target": "艾希",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "附加伤害效能",
+     "old": "60%",
+     "new": "45%"
+    }
+   ],
+   "note": "",
+   "raw": "【艾希】                 附加伤害效能：60% → 45%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-017",
+   "section": "弈子：2费",
+   "target": "卡蜜尔",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "技能伤害",
+     "old": "180/270/450/800法术加成",
+     "new": "195/290/475/825法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "【卡蜜尔】                 技能伤害：180/270/450/800法术加成 → 195/290/475/825法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-018",
+   "section": "弈子：2费",
+   "target": "古拉加斯",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "治疗量",
+     "old": "60/66/74/85法术加成",
+     "new": "55/60/65/75法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "【古拉加斯】                 治疗量：60/66/74/85法术加成 → 55/60/65/75法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-019",
+   "section": "弈子：2费",
+   "target": "贾克斯",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "【贾克斯】               【电子舞曲】激光伤害",
+     "old": "50/75/115法术加成",
+     "new": "42/63/100法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "【贾克斯】               【电子舞曲】激光伤害：50/75/115法术加成 → 42/63/100法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-020",
+   "section": "弈子：2费",
+   "target": "烈娜塔·戈拉斯克",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "技能伤害",
+     "old": "160/240/580/985法术加成",
+     "new": "175/260/600/1000法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "【烈娜塔·戈拉斯克】                 技能伤害：160/240/580/985法术加成 → 175/260/600/1000法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-021",
+   "section": "弈子：2费",
+   "target": "萨勒芬妮",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "技能伤害",
+     "old": "550/825/1160法术加成",
+     "new": "520/780/1150法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "【萨勒芬妮】                 技能伤害：550/825/1160法术加成 → 520/780/1150法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-022",
+   "section": "弈子：2费",
+   "target": "崔丝塔娜",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "技能伤害",
+     "old": "135/205/310/530物理加成",
+     "new": "140/210/315/535物理加成"
+    }
+   ],
+   "note": "",
+   "raw": "【崔丝塔娜】                 技能伤害：135/205/310/530物理加成 → 140/210/315/535物理加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-023",
+   "section": "弈子：3费",
+   "target": "贝蕾亚",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "强化普攻物理加成",
+     "old": "80/120/190物理加成",
+     "new": "83/125/210物理加成"
+    }
+   ],
+   "note": "",
+   "raw": "【贝蕾亚】                 强化普攻物理加成：80/120/190物理加成 → 83/125/210物理加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-024",
+   "section": "弈子：3费",
+   "target": "艾克",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "【艾克】               【时光倒流】被动",
+     "old": "30%",
+     "new": "35%"
+    }
+   ],
+   "note": "",
+   "raw": "【艾克】               【时光倒流】被动：30% → 35%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-025",
+   "section": "弈子：3费",
+   "target": "伊芙琳",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "无视抗性",
+     "old": "40%",
+     "new": "35%"
+    }
+   ],
+   "note": "",
+   "raw": "【伊芙琳】                 无视抗性：40% → 35%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-026",
+   "section": "弈子：3费",
+   "target": "奎桑提",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "护盾值",
+     "old": "550/650/800/950法术加成",
+     "new": "600/700/850/1000法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "【奎桑提】                 护盾值：550/650/800/950法术加成 → 600/700/850/1000法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-027",
+   "section": "弈子：4费",
+   "target": "阿利斯塔",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "护甲与魔抗",
+     "old": "60",
+     "new": "65"
+    }
+   ],
+   "note": "",
+   "raw": "【阿利斯塔】                 护甲与魔抗：60 → 65",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-028",
+   "section": "弈子：4费",
+   "target": "阿萝拉",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "技能闪烁最大距离",
+     "old": "10格",
+     "new": "4格"
+    },
+    {
+     "field": "技能对主目标伤害",
+     "old": "320/480法术加成",
+     "new": "340/510法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "【阿萝拉】                 技能闪烁最大距离：10格 → 4格                 技能对主目标伤害：320/480法术加成 → 340/510法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-029",
+   "section": "弈子：4费",
+   "target": "格雷福斯",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "附加伤害效能",
+     "old": "60%",
+     "new": "40%"
+    }
+   ],
+   "note": "",
+   "raw": "【格雷福斯】                 附加伤害效能：60% → 40%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-030",
+   "section": "弈子：4费",
+   "target": "金克丝",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "每枚飞弹伤害",
+     "old": "43/65物理加成",
+     "new": "45/68物理加成"
+    }
+   ],
+   "note": "",
+   "raw": "【金克丝】                 每枚飞弹伤害：43/65物理加成 → 45/68物理加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-031",
+   "section": "弈子：4费",
+   "target": "凯尔",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "技能持续时间",
+     "old": "4秒",
+     "new": "4.5秒                 修复了1个BUG，该BUG曾导致：【凯尔】的技能持续时间会基于她的攻击速度在4到4.4秒之间变化。"
+    }
+   ],
+   "note": "目前存在BUG，将于后续版本修复",
+   "raw": "【凯尔】                 技能持续时间：4秒 → 4.5秒（注：目前存在BUG，将于后续版本修复）                 修复了1个BUG，该BUG曾导致：【凯尔】的技能持续时间会基于她的攻击速度在4到4.4秒之间变化。",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-032",
+   "section": "弈子：4费",
+   "target": "锤石",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "初始治疗量",
+     "old": "320/440法术加成",
+     "new": "340/475法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "【锤石】                 初始治疗量：320/440法术加成 → 340/475法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-033",
+   "section": "弈子：4费",
+   "target": "悠米",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "光碟伤害",
+     "old": "195/295法术加成",
+     "new": "200/300法术加成"
+    },
+    {
+     "field": "光碟倒塌的主要目标伤害百分比",
+     "old": "伤害的40%",
+     "new": "伤害的45%"
+    },
+    {
+     "field": "光碟倒塌的范围伤害百分比",
+     "old": "伤害的40%",
+     "new": "伤害的45%"
+    }
+   ],
+   "note": "",
+   "raw": "【悠米】                 光碟伤害：195/295法术加成 → 200/300法术加成                 光碟倒塌的主要目标伤害百分比：伤害的40% → 伤害的45%                 光碟倒塌的范围伤害百分比：伤害的40% ⇒ 伤害的45%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-034",
+   "section": "弈子：5费及以上",
+   "target": "阿卡丽(K/DA)",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "技能易损效果",
+     "old": "10%",
+     "new": "8%"
+    }
+   ],
+   "note": "",
+   "raw": "【阿卡丽(K/DA)】                 技能易损效果：10% → 8%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-035",
+   "section": "弈子：5费及以上",
+   "target": "厄斐琉斯",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "攻击力",
+     "old": "60",
+     "new": "65"
+    }
+   ],
+   "note": "",
+   "raw": "【厄斐琉斯】                 攻击力：60 → 65",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-036",
+   "section": "弈子：5费及以上",
+   "target": "蒙多医生",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "双抗",
+     "old": "60",
+     "new": "65                 持续治疗技能"
+    },
+    {
+     "field": "首批治疗量占比",
+     "old": "30%",
+     "new": "40%"
+    },
+    {
+     "field": "治疗收益率(生命值)",
+     "old": "10%",
+     "new": "12%"
+    },
+    {
+     "field": "治疗收益率(法术加成)",
+     "old": "425/475",
+     "new": "450/550"
+    }
+   ],
+   "note": "",
+   "raw": "【蒙多医生】                 双抗：60 → 65                 持续治疗技能 首批治疗量占比：30% → 40%                 治疗收益率(生命值)：10% → 12%                 治疗收益率(法术加成)：425/475 → 450/550",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-037",
+   "section": "弈子：5费及以上",
+   "target": "努努和威朗普",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "【努努和威朗普】                 进入【迪斯科狂热】所需施放次数",
+     "old": "6",
+     "new": "5"
+    }
+   ],
+   "note": "",
+   "raw": "【努努和威朗普】                 进入【迪斯科狂热】所需施放次数：6 → 5",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-038",
+   "section": "弈子：5费及以上",
+   "target": "史密奇",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "基础打击伤害",
+     "old": "200/300物理加成",
+     "new": "215/330物理加成"
+    },
+    {
+     "field": "护盾值",
+     "old": "200/300法术加成",
+     "new": "250/325法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "【史密奇】                 基础打击伤害：200/300物理加成 → 215/330物理加成                 护盾值：200/300法术加成 → 250/325法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-039",
+   "section": "弈子：5费及以上",
+   "target": "崔斯特",
+   "kind": "p",
+   "pairs": [
+    {
+     "field": "主要目标伤害(法术加成)",
+     "old": "110/165",
+     "new": "125/190"
+    },
+    {
+     "field": "五条奖励",
+     "old": "2个【崔斯特】+1个【基础装备锻造器】+5金币",
+     "new": "1个【崔斯特】+1个【基础装备锻造器】+12金币"
+    }
+   ],
+   "note": "",
+   "raw": "【崔斯特】                 主要目标伤害(法术加成)：110/165 → 125/190                 五条奖励：                 2个【崔斯特】+1个【基础装备锻造器】+5金币 → 1个【崔斯特】+1个【基础装备锻造器】+12金币",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-040",
+   "section": "强化符文",
+   "target": "棱彩巡演",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "出现该强化符文所需的最低生命值",
+     "old": "50",
+     "new": "40"
+    }
+   ],
+   "note": "",
+   "raw": "出现该强化符文所需的最低生命值：50 → 40",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-041",
+   "section": "强化符文",
+   "target": "棱彩巡演",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "粉丝浪潮伤害",
+     "old": "595",
+     "new": "700"
+    }
+   ],
+   "note": "",
+   "raw": "粉丝浪潮伤害：595 → 700",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-042",
+   "section": "强化符文",
+   "target": "棱彩巡演",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "免费刷新次数",
+     "old": "6",
+     "new": "8"
+    }
+   ],
+   "note": "",
+   "raw": "免费刷新次数：6 → 8",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-043",
+   "section": "强化符文",
+   "target": "棱彩巡演",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "【恶鬼】伤害",
+     "old": "10%最大生命值",
+     "new": "12%最大生命值"
+    }
+   ],
+   "note": "",
+   "raw": "【恶鬼】伤害： 10%最大生命值 ⇒ 12%最大生命值",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-044",
+   "section": "强化符文",
+   "target": "齿痕",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "对抗坦克时的伤害提升倍率",
+     "old": "30%",
+     "new": "40%"
+    }
+   ],
+   "note": "",
+   "raw": "对抗坦克时的伤害提升倍率：30% → 40%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-045",
+   "section": "强化符文",
+   "target": "狂斧渐强音",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "技能伤害",
+     "old": "155/235/375/640",
+     "new": "165/250/400/680"
+    }
+   ],
+   "note": "",
+   "raw": "技能伤害：155/235/375/640 → 165/250/400/680",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-046",
+   "section": "强化符文",
+   "target": "千刀万剐",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "奖励金币",
+     "old": "12",
+     "new": "7"
+    }
+   ],
+   "note": "",
+   "raw": "奖励金币：12 → 7",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-047",
+   "section": "强化符文",
+   "target": "认知过载",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供金币",
+     "old": "7",
+     "new": "11"
+    }
+   ],
+   "note": "",
+   "raw": "提供金币：7 → 11",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-048",
+   "section": "强化符文",
+   "target": "洗耳恭听",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "属性加成",
+     "old": "150%",
+     "new": "220%"
+    }
+   ],
+   "note": "",
+   "raw": "属性加成：150% → 220%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-049",
+   "section": "强化符文",
+   "target": "假人化",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "从友军获得的生命值",
+     "old": "60%",
+     "new": "75%"
+    }
+   ],
+   "note": "",
+   "raw": "从友军获得的生命值：60% → 75%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-050",
+   "section": "强化符文",
+   "target": "新纪元",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供刷新次数",
+     "old": "2",
+     "new": "3"
+    }
+   ],
+   "note": "",
+   "raw": "提供刷新次数：2 → 3",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-051",
+   "section": "强化符文",
+   "target": "新纪元+",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供刷新次数",
+     "old": "2",
+     "new": "3"
+    }
+   ],
+   "note": "",
+   "raw": "提供刷新次数：2 → 3",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-052",
+   "section": "强化符文",
+   "target": "四之力",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供生命值",
+     "old": "100",
+     "new": "120"
+    }
+   ],
+   "note": "",
+   "raw": "提供生命值：100 → 120",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-053",
+   "section": "强化符文",
+   "target": "升级咯！",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供初始经验值",
+     "old": "10",
+     "new": "8"
+    }
+   ],
+   "note": "",
+   "raw": "提供初始经验值：10 → 8",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-054",
+   "section": "强化符文",
+   "target": "科学狂人",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "变大的友军物理加成/法术加成",
+     "old": "20%",
+     "new": "16%"
+    }
+   ],
+   "note": "",
+   "raw": "变大的友军物理加成/法术加成：20% → 16%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-055",
+   "section": "强化符文",
+   "target": "科学狂人",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "变小的友军攻击速度",
+     "old": "20%",
+     "new": "16%"
+    }
+   ],
+   "note": "",
+   "raw": "变小的友军攻击速度：20% → 16%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-056",
+   "section": "强化符文",
+   "target": "应急护甲",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供抗性",
+     "old": "50",
+     "new": "55"
+    }
+   ],
+   "note": "",
+   "raw": "提供抗性：50 → 55",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-057",
+   "section": "强化符文",
+   "target": "生涯规划+",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "获得奖励所需金币",
+     "old": "25",
+     "new": "20"
+    }
+   ],
+   "note": "",
+   "raw": "获得奖励所需金币：25 → 20",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-058",
+   "section": "强化符文",
+   "target": "承诺之护",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "获得额外法力值",
+     "old": "20%",
+     "new": "15%"
+    }
+   ],
+   "note": "",
+   "raw": "获得额外法力值：20% → 15%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-059",
+   "section": "强化符文",
+   "target": "金字塔骗局",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "战斗中偷取金币",
+     "old": "3",
+     "new": "1"
+    }
+   ],
+   "note": "",
+   "raw": "战斗中偷取金币：3 → 1",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-060",
+   "section": "强化符文",
+   "target": "兰顿之兆",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供抗性",
+     "old": "33",
+     "new": "40"
+    }
+   ],
+   "note": "",
+   "raw": "提供抗性：33 → 40",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-061",
+   "section": "强化符文",
+   "target": "小分队",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "属性提升",
+     "old": "125%",
+     "new": "140%"
+    }
+   ],
+   "note": "",
+   "raw": "属性提升：125% → 140%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-062",
+   "section": "强化符文",
+   "target": "冲进舞池",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "每秒物理加成/法术加成",
+     "old": "3%",
+     "new": "2.5%"
+    }
+   ],
+   "note": "文本改动已生效，实际效果未生效，将于后续版本修复",
+   "raw": "每秒物理加成/法术加成：3% → 2.5%（注：文本改动已生效，实际效果未生效，将于后续版本修复）",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-063",
+   "section": "装备",
+   "target": "适应性头盔",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "双抗加成",
+     "old": "30",
+     "new": "35"
+    }
+   ],
+   "note": "",
+   "raw": "双抗加成：30 → 35",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-064",
+   "section": "装备",
+   "target": "适应性头盔",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "光明版抗性加成",
+     "old": "80",
+     "new": "85"
+    }
+   ],
+   "note": "",
+   "raw": "光明版抗性加成：80 → 85",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-065",
+   "section": "装备",
+   "target": "巨龙之爪",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "最大生命值收益率",
+     "old": "6%",
+     "new": "9%"
+    }
+   ],
+   "note": "",
+   "raw": "最大生命值收益率：6% → 9%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-066",
+   "section": "装备",
+   "target": "纳什之牙",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "攻击速度",
+     "old": "10%",
+     "new": "15%"
+    }
+   ],
+   "note": "",
+   "raw": "攻击速度：10% → 15%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-067",
+   "section": "装备",
+   "target": "坚定之心",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "生命值",
+     "old": "250",
+     "new": "300"
+    }
+   ],
+   "note": "",
+   "raw": "生命值：250 → 300",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-068",
+   "section": "神器",
+   "target": "枯萎珠宝",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "魔法抗性削减",
+     "old": "3",
+     "new": "2"
+    }
+   ],
+   "note": "",
+   "raw": "魔法抗性削减：3 → 2",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-069",
+   "section": "神器",
+   "target": "禁忌雕像",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "护盾转化数值",
+     "old": "40%",
+     "new": "50%"
+    }
+   ],
+   "note": "",
+   "raw": "护盾转化数值：40% → 50%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-070",
+   "section": "神器",
+   "target": "巫妖之祸",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "",
+     "old": "200/200/300/400/500/600/600/600",
+     "new": "175/175/275/375/475/575/575/575"
+    }
+   ],
+   "note": "",
+   "raw": "200/200/300/400/500/600/600/600 → 175/175/275/375/475/575/575/575",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-071",
+   "section": "神器",
+   "target": "疾射火炮",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "伤害增幅",
+     "old": "5%",
+     "new": "8%"
+    }
+   ],
+   "note": "",
+   "raw": "伤害增幅：5% →8%",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-072",
+   "section": "神器",
+   "target": "探索者的护臂",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "护甲与魔法抗性",
+     "old": "10",
+     "new": "15"
+    }
+   ],
+   "note": "",
+   "raw": "护甲与魔法抗性：10 → 15",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-073",
+   "section": "神器",
+   "target": "探索者的护臂",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "全能吸血",
+     "old": "20",
+     "new": "25"
+    }
+   ],
+   "note": "",
+   "raw": "全能吸血：20 → 25",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-074",
+   "section": "神器",
+   "target": "法师之环",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供弈子",
+     "old": "【斯维因】",
+     "new": "【斯维因】和【卡尔萨斯】"
+    }
+   ],
+   "note": "",
+   "raw": "提供弈子：【斯维因】→【斯维因】和【卡尔萨斯】",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-075",
+   "section": "神器",
+   "target": "法师之冕",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供弈子",
+     "old": "【斯维因】",
+     "new": "【斯维因】和【吉格斯】"
+    }
+   ],
+   "note": "",
+   "raw": "提供弈子：【斯维因】→【斯维因】和【吉格斯】",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-076",
+   "section": "神器",
+   "target": "海之歌之环",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供弈子",
+     "old": "【辛德拉】",
+     "new": "【雷克顿】"
+    }
+   ],
+   "note": "",
+   "raw": "提供弈子：【辛德拉】→【雷克顿】",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-077",
+   "section": "神器",
+   "target": "海之歌之冕",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供装备",
+     "old": "【蓝霸符】",
+     "new": "【女神之泪】"
+    }
+   ],
+   "note": "",
+   "raw": "提供装备：【蓝霸符】→【女神之泪】",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-078",
+   "section": "神器",
+   "target": "心之钢之环",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供弈子",
+     "old": "【奎桑提】",
+     "new": "【奎桑提】和【伊泽瑞尔】"
+    }
+   ],
+   "note": "",
+   "raw": "提供弈子：【奎桑提】→【奎桑提】和【伊泽瑞尔】",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-079",
+   "section": "神器",
+   "target": "心之钢之冕",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供弈子",
+     "old": "【奎桑提】",
+     "new": "【奎桑提】和【凯隐】"
+    }
+   ],
+   "note": "",
+   "raw": "提供弈子：【奎桑提】→【奎桑提】和【凯隐】",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-080",
+   "section": "神器",
+   "target": "音乐制作人之环",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供弈子",
+     "old": "【赛娜】",
+     "new": "【赛娜】和【卢锡安】"
+    }
+   ],
+   "note": "",
+   "raw": "提供弈子：【赛娜】 →【赛娜】和【卢锡安】",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-081",
+   "section": "神器",
+   "target": "音乐制作人之冕",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供弈子",
+     "old": "【赛娜】",
+     "new": "【赛娜】和【卢锡安】"
+    }
+   ],
+   "note": "",
+   "raw": "提供弈子：【赛娜】 →【赛娜】和【卢锡安】",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-082",
+   "section": "神器",
+   "target": "大触打击乐之冕",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供装备",
+     "old": "【朔极之矛】",
+     "new": "【暴风大剑】"
+    }
+   ],
+   "note": "",
+   "raw": "提供装备：【朔极之矛】→【暴风大剑】",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-083",
+   "section": "神器",
+   "target": "离子火花之冕",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供弈子",
+     "old": "【伊莉丝】",
+     "new": "【伊莉丝】和【安妮】"
+    }
+   ],
+   "note": "",
+   "raw": "提供弈子：【伊莉丝】→【伊莉丝】和【安妮】",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-084",
+   "section": "神器",
+   "target": "爵士乐之环",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供弈子",
+     "old": "【巴德】",
+     "new": "【巴德】和2星【卢锡安】"
+    }
+   ],
+   "note": "",
+   "raw": "提供弈子：【巴德】→【巴德】和2星【卢锡安】",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-085",
+   "section": "神器",
+   "target": "爵士乐之冕",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供弈子",
+     "old": "【加里奥】",
+     "new": "【加里奥】和【卢锡安】"
+    }
+   ],
+   "note": "",
+   "raw": "提供弈子：【加里奥】→【加里奥】和【卢锡安】",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-086",
+   "section": "神器",
+   "target": "K/DA之冕",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供弈子",
+     "old": "【妮蔻】",
+     "new": "【妮蔻】和【古拉加斯】"
+    }
+   ],
+   "note": "",
+   "raw": "提供弈子：【妮蔻】→【妮蔻】和【古拉加斯】",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-087",
+   "section": "神器",
+   "target": "五杀乐队之环",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供弈子",
+     "old": "【佛耶戈】",
+     "new": "【卡尔萨斯】"
+    }
+   ],
+   "note": "",
+   "raw": "提供弈子：【佛耶戈】→【卡尔萨斯】",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-088",
+   "section": "神器",
+   "target": "非主流之冕",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供弈子",
+     "old": "【奇亚娜】",
+     "new": "2个【奇亚娜】"
+    }
+   ],
+   "note": "目前会错误地给2星【奇亚娜】，将于后续版本修复",
+   "raw": "提供弈子：【奇亚娜】→2个【奇亚娜】（注：目前会错误地给2星【奇亚娜】，将于后续版本修复）",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-089",
+   "section": "神器",
+   "target": "迅击鼓手之环",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供弈子",
+     "old": "【巴德】",
+     "new": "【巴德】和2星【芸阿娜】"
+    }
+   ],
+   "note": "",
+   "raw": "提供弈子：【巴德】 → 【巴德】和2星【芸阿娜】",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-090",
+   "section": "神器",
+   "target": "迅击鼓手之冕",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供弈子",
+     "old": "【巴德】",
+     "new": "【巴德】和【贾克斯】"
+    }
+   ],
+   "note": "",
+   "raw": "提供弈子：【巴德】 → 【巴德】和【贾克斯】",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-091",
+   "section": "神器",
+   "target": "真实伤害之环",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "提供弈子",
+     "old": "【艾克】",
+     "new": "【艾克】和【奇亚娜】"
+    }
+   ],
+   "note": "",
+   "raw": "提供弈子：【艾克】→【艾克】和【奇亚娜】",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-092",
+   "section": "弈子·3星4费",
+   "target": "盖伦",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "治疗量",
+     "old": "2400法术加成",
+     "new": "1500法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "治疗量：2400法术加成 → 1500法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-093",
+   "section": "弈子·3星4费",
+   "target": "盖伦",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "伤害",
+     "old": "2800法术加成",
+     "new": "1500法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "伤害：2800法术加成 → 1500法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-094",
+   "section": "弈子·3星4费",
+   "target": "蕾欧娜",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "护盾值",
+     "old": "2000法术加成",
+     "new": "1500法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "护盾值：2000法术加成 → 1500法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-095",
+   "section": "弈子·3星4费",
+   "target": "希瓦娜",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "魔龙生命值",
+     "old": "3000",
+     "new": "2000"
+    }
+   ],
+   "note": "",
+   "raw": "魔龙生命值：3000 → 2000",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-096",
+   "section": "弈子·3星4费",
+   "target": "锤石",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "治疗量的法术加成",
+     "old": "2000法术加成",
+     "new": "1500法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "治疗量的法术加成：2000法术加成 → 1500法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-097",
+   "section": "弈子·3星4费",
+   "target": "约里克",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "治疗量",
+     "old": "2000法术加成",
+     "new": "1500法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "治疗量：2000法术加成 → 1500法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-098",
+   "section": "弈子·3星4费",
+   "target": "3星4费",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "治疗量",
+     "old": "2000法术加成",
+     "new": "1500法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "扎克  ■  治疗量：2000法术加成 → 1500法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-099",
+   "section": "弈子·3星5费",
+   "target": "厄斐琉斯",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "技能伤害",
+     "old": "3000物理加成",
+     "new": "8000物理加成"
+    }
+   ],
+   "note": "",
+   "raw": "技能伤害：3000物理加成 → 8000物理加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-100",
+   "section": "弈子·3星5费",
+   "target": "奈德丽",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "长矛伤害",
+     "old": "3000法术加成",
+     "new": "8000法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "长矛伤害：3000法术加成 → 8000法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-101",
+   "section": "弈子·3星5费",
+   "target": "奈德丽",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "扑击伤害",
+     "old": "2000法术加成",
+     "new": "4000法术加成"
+    }
+   ],
+   "note": "文本改动已生效，实际效果未生效，将于后续版本修复",
+   "raw": "扑击伤害：2000法术加成 → 4000法术加成（注：文本改动已生效，实际效果未生效，将于后续版本修复）",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-102",
+   "section": "弈子·3星5费",
+   "target": "派克",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "X型伤害",
+     "old": "4000物理加成",
+     "new": "8000物理加成"
+    }
+   ],
+   "note": "",
+   "raw": "X型伤害：4000物理加成 → 8000物理加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-103",
+   "section": "弈子·3星5费",
+   "target": "派克",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "突进伤害",
+     "old": "800物理加成",
+     "new": "1000物理加成"
+    }
+   ],
+   "note": "",
+   "raw": "突进伤害：800物理加成 → 1000物理加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-104",
+   "section": "弈子·3星5费",
+   "target": "派克",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "溅射伤害",
+     "old": "1600物理加成",
+     "new": "2000物理加成"
+    }
+   ],
+   "note": "",
+   "raw": "溅射伤害：1600物理加成 → 2000物理加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-105",
+   "section": "弈子·3星5费",
+   "target": "蔚",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "技能伤害",
+     "old": "1500物理加成",
+     "new": "8000物理加成"
+    }
+   ],
+   "note": "",
+   "raw": "技能伤害：1500物理加成 → 8000物理加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  },
+  {
+   "id": "OFF-19.2-106",
+   "section": "弈子·3星5费",
+   "target": "弗拉基米尔",
+   "kind": "li",
+   "pairs": [
+    {
+     "field": "施放伤害",
+     "old": "999法术加成",
+     "new": "1500法术加成"
+    }
+   ],
+   "note": "",
+   "raw": "小型技能 施放伤害：999法术加成 → 1500法术加成",
+   "docid": "37104917",
+   "url": "https://lol.qq.com/gicp/news/662/37104917.html"
+  }
+ ]
+}

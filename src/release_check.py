@@ -1,0 +1,113 @@
+"""发布前检查：交付物齐全、版本与日期钉死、manifest 哈希闭合。"""
+import hashlib, json, os, sys
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
+R = os.path.join(ROOT, 'reports')
+
+
+def sha(p):
+    h = hashlib.sha256()
+    with open(p, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''):
+            h.update(b)
+    return h.hexdigest()
+
+
+def main():
+    fails, oks = [], []
+    for name in ['index.html', 'quick.html', 'guide.html', 'set19-stats.html', 'lineups.html', 'lineups_detail.html', 'item_scores.html', 'deviations.html', 'portal.html']:
+        p = os.path.join(R, name)
+        if not os.path.exists(p):
+            fails.append('missing ' + name); continue
+        t = open(p, encoding='utf-8', errors='ignore').read()
+        if '19.2' not in t:
+            fails.append('no_version ' + name); continue
+        oks.append(name)
+    for extra in ['jjc.html']:
+        if not os.path.exists(os.path.join(R, extra)):
+            fails.append('missing ' + extra)
+        else:
+            oks.append(extra)
+    # 入口页链接闭合：每个本地 href 必须指向真实文件，避免发布断链
+    import re
+    pp = os.path.join(R, 'portal.html')
+    if os.path.exists(pp):
+        broken = []
+        for href in re.findall(r'href="([^"#]+)"', open(pp, encoding='utf-8').read()):
+            if href.startswith(('http://', 'https://', 'mailto:')):
+                continue
+            if not os.path.exists(os.path.normpath(os.path.join(R, href))):
+                broken.append(href)
+        if broken:
+            fails.append('portal_broken_links %s' % ','.join(broken))
+        else:
+            oks.append('portal links closed')
+    mf = os.path.join(ROOT, 'manifest.json')
+    if not os.path.exists(mf):
+        fails.append('missing manifest')
+    else:
+        m = json.load(open(mf, encoding='utf-8'))
+        files = m.get('files') if isinstance(m, dict) else m
+        if isinstance(files, dict):
+            pairs = [(rel, meta.get('sha256') if isinstance(meta, dict) else meta) for rel, meta in files.items()]
+        else:
+            pairs = [(it['path'], it.get('sha256')) for it in files]
+        bad = 0
+        for rel, h in pairs:
+            p = os.path.join(ROOT, rel)
+            if not os.path.exists(p) or (h and sha(p) != h):
+                bad += 1
+        if bad:
+            fails.append('manifest_mismatch %d/%d' % (bad, len(pairs)))
+        else:
+            oks.append('manifest %d files closed' % len(pairs))
+    # fail-closed：切片哈希与假设哈希同源；d/q_current 可复算
+    hp = os.path.join(ROOT, 'eval', 'hypotheses.json')
+    sp = os.path.join(ROOT, 'eval', 'slice.json')
+    H = None
+    if not (os.path.exists(hp) and os.path.exists(sp)):
+        fails.append('hypotheses_or_slice_missing')
+    else:
+        H = json.load(open(hp, encoding='utf-8'))
+        hm = H.get('meta') or {}
+        sl_sha = sha(sp)
+        if not hm.get('slice_sha256'):
+            fails.append('hypotheses_missing_slice_hash')
+        elif hm['slice_sha256'] != sl_sha:
+            fails.append('hypotheses_slice_hash_mismatch')
+        else:
+            oks.append('hypotheses slice same source %s' % sl_sha[:16])
+        hyps = {k: v for k, v in H.items() if k != 'meta' and isinstance(v, dict)}
+        miss = [k for k, v in hyps.items() if 'unit' not in v or 'verdict' not in v]
+        if miss:
+            fails.append('hypotheses_missing_unit %s' % ','.join(miss))
+    qp = os.path.join(ROOT, 'state', 'qbudget.json')
+    if not os.path.exists(qp):
+        fails.append('missing state/qbudget.json')
+    elif H is not None:
+        try:
+            cfg = json.load(open(os.path.join(ROOT, 'config.json'), encoding='utf-8'))
+            st = cfg.get('stats') or {}
+            r = int(st.get('r', 9)); lv = int(st.get('loss_budget_lv', 20))
+            qt = float(st.get('q_target', 0.05))
+            q = json.load(open(qp, encoding='utf-8'))
+            hyps = {k: v for k, v in H.items() if k != 'meta' and isinstance(v, dict)}
+            d = sum(1 for v in hyps.values() if v.get('verdict') == 'pass')
+            qc = 0.0 if (lv <= 0 or d >= lv) else (1 - d / lv) / (r + 1 - d / lv)
+            qc = round(qc, 4); qg = round(min(qt, qc), 4)
+            if q.get('d') != d or q.get('q_current') != qc or q.get('q_gate') != qg:
+                fails.append('qbudget_mismatch')
+            elif (q.get('meta') or {}).get('slice_sha256') != (H.get('meta') or {}).get('slice_sha256'):
+                fails.append('qbudget_slice_hash_mismatch')
+            else:
+                oks.append('qbudget d=%d q_current=%.4f q_gate=%.4f' % (d, qc, qg))
+        except Exception as e:
+            fails.append('qbudget_bad %s' % e)
+
+    print('RELEASE_OK' if not fails else 'RELEASE_FAIL', '|', '; '.join(oks + fails))
+    if fails:
+        sys.exit(1)
+
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,5 @@
+﻿game,patch_id,season_label,official_version,start_date,end_date,date_basis,data_url,note
+tft,tft:19.1,Set 19,16.23,2026-12-02,2026-12-15,团队基线（19.1 于 12-02 生效）,https://game.gtimg.cn/images/lol/act/img/tft/js/chess.js,赛季首个大版本
+tft,tft:19.2,Set 19,16.24,2026-12-16,,DDragon 16.24.1 已发布；Riot patch 19.2 公告页存在,https://game.gtimg.cn/images/lol/act/img/tft/js/chess.js,当前生效；gtimg 静态层 version=16.24 / season=2026.S19 / time=2026-12-15 15:49
+jjc,jjc:19.19.1,S20 棱彩音乐盛典,19.19.1,2026-12-03,2026-12-09,S20 双端上线公告（12-03，官方微博/TapTap）；版本号取自 versiondataconfig.js,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.1-S20/chess.js,赛季开服版本
+jjc,jjc:19.19.2,S20 棱彩音乐盛典,19.19.2,2026-12-10,,数据构建时间 2026-12-10 09:40:44（官方数据文件 version 头）；官方公告未取得，标推定,https://game.gtimg.cn/images/lol/act/jkzlk/js/19/19.19.2-S20/chess.js,is_newest_version=1；客户端 1.5.14

@@ -1,0 +1,23 @@
+{
+ "reason": "source_anomaly: attack_speed>5 or dps>1000, page and lua agree",
+ "rows": [
+  {
+   "name": "Amumu",
+   "star": 1,
+   "attack_speed": 50.0,
+   "dps": 2500.0
+  },
+  {
+   "name": "Amumu",
+   "star": 2,
+   "attack_speed": 50.0,
+   "dps": 4500.0
+  },
+  {
+   "name": "Amumu",
+   "star": 3,
+   "attack_speed": 50.0,
+   "dps": 8100.0
+  }
+ ]
+}

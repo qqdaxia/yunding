@@ -1,0 +1,161 @@
+{
+ "source": "community_wiki",
+ "url": "https://wiki.leagueoflegends.com/en-us/TFT:List_of_champions/Base_statistics/Set_19",
+ "license": "CC BY-SA 3.0",
+ "fetched_at": "2026-12-20T00:05:00+08:00",
+ "raw_sha256": "bc18e805144a0ba6b1e8e2d6dfa61660a42e4b2a720df42e4085542e94627d16",
+ "raw_bytes": 418472,
+ "page_last_edited": "28 November 2026, at 23:48.",
+ "rows": 297,
+ "champions": 94,
+ "stars": [
+  1,
+  2,
+  3,
+  4
+ ],
+ "hp_ratio_min": 1.8,
+ "hp_ratio_median": 1.8,
+ "hp_ratio_max": 1.8,
+ "ad_ratio_min": 1.8,
+ "ad_ratio_median": 1.8,
+ "ad_ratio_max": 1.8,
+ "champs_not_3_rows": [
+  [
+   "Elise",
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  [
+   "Gnar",
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  [
+   "Katarina",
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  [
+   "Kayn",
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  [
+   "Kennen",
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  [
+   "Kobuko",
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  [
+   "Lillia",
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  [
+   "Neeko",
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  [
+   "Olaf",
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  [
+   "Sett",
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  [
+   "Taric",
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  [
+   "Varus",
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  [
+   "Yunara",
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  [
+   "Ziggs",
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ],
+  [
+   "Zoe",
+   [
+    1,
+    2,
+    3,
+    4
+   ]
+  ]
+ ],
+ "note": "页面只标 Set，不标 patch；社区维护，需抽样对官方口径。"
+}

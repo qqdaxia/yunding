@@ -1,0 +1,14 @@
+game,etype,name_norm,name,allowed_sids,count,reason,status,created_at
+tft,augment,盲盒,盲盒,173748|173751|173752,3,同名多 id：产品内不同强化共用显示名，按 augment_id 区分，禁止按名连接,active,2026-12-18
+tft,augment,盲盒ii,盲盒 II,173749|173750,2,同名多 id：产品内不同强化共用显示名，按 augment_id 区分，禁止按名连接,active,2026-12-18
+jjc,augment,剑之工匠,剑之工匠,10630|20630,2,同名多 id：产品内不同强化共用显示名，按 augment_id 区分，禁止按名连接,active,2026-12-18
+jjc,augment,在剧院中永生,在剧院中永生,20809|30809|40809,3,同名多 id：产品内不同强化共用显示名，按 augment_id 区分，禁止按名连接,active,2026-12-18
+jjc,augment,"声浪高涨,心跳合拍!",声浪高涨，心跳合拍！,20793|30793,2,同名多 id：产品内不同强化共用显示名，按 augment_id 区分，禁止按名连接,active,2026-12-18
+jjc,augment,小分队,小分队,20845|30845,2,同名多 id：产品内不同强化共用显示名，按 augment_id 区分，禁止按名连接,active,2026-12-18
+jjc,augment,彻夜摇滚,彻夜摇滚,20789|30789,2,同名多 id：产品内不同强化共用显示名，按 augment_id 区分，禁止按名连接,active,2026-12-18
+jjc,augment,成吨的属性!,成吨的属性！,2705|3705,2,同名多 id：产品内不同强化共用显示名，按 augment_id 区分，禁止按名连接,active,2026-12-18
+jjc,augment,杖之工匠,杖之工匠,10629|20629,2,同名多 id：产品内不同强化共用显示名，按 augment_id 区分，禁止按名连接,active,2026-12-18
+jjc,augment,水乳交融,水乳交融,20674|20866,2,同名多 id：产品内不同强化共用显示名，按 augment_id 区分，禁止按名连接,active,2026-12-18
+jjc,augment,盲盒,盲盒,10797|10798|10799,3,同名多 id：产品内不同强化共用显示名，按 augment_id 区分，禁止按名连接,active,2026-12-18
+jjc,augment,盲盒ii,盲盒 II,20797|20798,2,同名多 id：产品内不同强化共用显示名，按 augment_id 区分，禁止按名连接,active,2026-12-18
+jjc,augment,稀有珍藏,稀有珍藏,20787|30787,2,同名多 id：产品内不同强化共用显示名，按 augment_id 区分，禁止按名连接,active,2026-12-18

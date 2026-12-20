@@ -1,0 +1,171 @@
+Ability power,Armor,Attack damage,Attack speed,Consume,Crit. chance,Damage Amp,Durability,Health,Magic resist,Mana regeneration,Omnivamp,Passive,Passive 2,Recipe,Starting mana,http,item_id,name_cn
++15,,,,,,,,,+20,+2,,Combat start: Gain different bonuses based on starting position. Front Two Rows: 40 Armor and Magic Resist . Gain 1 Mana when struck by an attack. Back Two Rows: 20 Ability Power . Gain 10 Mana every 3 seconds.,,Negatron Cloak Tear of the Goddess,+15,200,DA_AdaptiveHelm,适应性头盔
+,,,,,,,,,,,,,,,,NO_PAGE,DA_AdaptiveHelm_Radiant,光明版适应性头盔
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Arcanist19_Emblem,法师纹章
+,,,,,,,,,,,,,,,,NO_PAGE,DA_ArchangelsStaff,大天使之杖
+,,,,,,,,,,,,,,,,NO_PAGE,DA_ArchangelsStaffRadiant,光明版大天使之杖
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_AegisOfDawn,黎明圣盾
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_AegisOfDusk,黄昏圣盾
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_BlightingJewel,枯萎珠宝
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_CappaJuice,帽子饮品
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_Dawncore,黎明核心
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_DeathsDefiance,死亡蔑视
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_EternalPact,永恒契约
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_Fishbones,鱼骨头
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_ForbiddenIdol,禁忌雕像
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_GamblersBlade,投机者之刃
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_GoldCollector,金币收集者
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_HellfireHatchet,恶火小斧
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_HorizonFocus,视界专注
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_Hullcrusher,碎舰者
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_InfinityForce,三相之力
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_LichBane,巫妖之祸
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_LightshieldCrest,光盾徽章
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_LudensTempest,卢登的激荡
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_Manazane,魔蕴
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_Mittens,连指手套
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_MogulsMail,大亨之铠
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_NavoriFlickerblade,纳沃利烁刃
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_RapidFireCannon,疾射火炮
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_SeekersArmguard,探索者的护臂
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_SilvermereDawn,密银黎明
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_StatikkShiv,斯塔缇克电刃
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_TheIndomitable,顽强不屈
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_TitanicHydra,巨型九头蛇
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_VoidGauntlet,虚空护手
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_WitsEnd,智慧末刃
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Artifact_ZhonyasParadox,中娅悖论
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Bard19_UniqueItem,巴德的旅者号角
++15,,+15,,,,,,,+20,,+20%,"Once per combat at 50% health , gain a 25% max Health Shield. After this effect triggers, gain 15% Omnivamp for the rest of combat.",,B. F. Sword Negatron Cloak,,200,DA_Bloodthirster,饮血剑
+,,,,,,,,,,,,,,,,NO_PAGE,DA_BloodthirsterRadiant,光明版饮血剑
++15,,+15,,,,,,,,+6,,Combat Start: Gain 10 Mana .,"When the holder gets a takedown, they deal 8% more damage for 8 seconds.",Tear of the Goddess Tear of the Goddess,+20,200,DA_BlueBuff,蓝霸符
+,,,,,,,,,,,,,,,,NO_PAGE,DA_BlueBuffRadiant,光明版蓝霸符
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Bodyguard19_Emblem,护卫纹章
+,+50,,,,,,,,,,,Gain 6% max health .,"Take 5% reduced damage from attacks. When struck by any attack, deal 100 magic damage to all adjacent enemies. (Cooldown: 2 seconds)",Chain Vest Chain Vest,,200,DA_BrambleVest,棘刺背心
+,,,,,,,,,,,,,,,,NO_PAGE,DA_BrambleVestRadiant,光明版棘刺背心
+,,,,,,,,+250,,,,Combat start: Grant 25 Ability Power and 10 Mana to the holder and allies within 2 hexes in the same row.,,,,200,DA_ChaliceOfPower,能量圣杯
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Choreographer19_Emblem,编舞师纹章
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Component_BFSword,暴风大剑
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Component_ChainVest,锁子甲
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Component_FryingPan,金锅锅
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Component_GiantsBelt,巨人腰带
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Component_NeedlesslyLargeRod,无用大棒
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Component_NegatronCloak,负极斗篷
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Component_RecurveBow,反曲之弓
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Component_SparringGloves,拳套
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Component_Spatula,金铲铲
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Component_TearOfTheGoddess,女神之泪
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Consumable_ChampionDuplicator,英雄复制器
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Consumable_GoldenItemRemover,金制装备拆卸器
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Consumable_ItemRemover,装备拆卸器
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Consumable_LesserChampionDuplicator,次级英雄复制器
++10,+20,,,,,,,+150,,,,Combat start: Gain a 25% max Health Shield for 8 seconds.,All healing and shielding applied to the holder is increased by 20%.,Needlessly Large Rod Chain Vest,,200,DA_Crownguard,冕卫
+,,,,,,,,,,,,,,,,NO_PAGE,DA_CrownguardRadiant,光明版冕卫
+,,+60,,,,,,,,,,Gain 15% additional Attack Damage from all sources.,,B. F. Sword B. F. Sword,,200,DA_Deathblade,死亡之刃
+,,,,,,,,,,,,,,,,NO_PAGE,DA_DeathbladeRadiant,光明版死亡之刃
+,,,,,,,,,,,,,,,,NO_PAGE,DA_DemonVision19_Emblem,摇滚恶魔纹章
+,,,,,,,,,,,,,,,,NO_PAGE,DA_DragonsClaw,巨龙之爪
+,,,,,,,,,,,,,,,,NO_PAGE,DA_DragonsClawRadiant,光明版巨龙之爪
++10,+20,+10,+15%,,,,,,,,,"At 40% Health , briefly become untargetable, shed negative effects, and heal 15% missing health .",,B. F. Sword Chain Vest,,200,DA_EdgeOfNight,夜之锋刃
+,,,,,,,,,,,,,,,,NO_PAGE,DA_EdgeOfNightRadiant,光明版夜之锋刃
+,,,,,,,,+250,+20,,,30% Sunder enemies with 2 hexes. Gain 15 Armor and Magic Resist for the first 15 seconds of combat. Sunder: Reduce Armor.,,Negatron Cloak Giant's Belt,,200,DA_Evenshroud,薄暮法袍
+,,,,,,,,,,,,,,,,NO_PAGE,DA_EvenshroudRadiant,光明版薄暮法袍
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Frontman19_Emblem,主唱纹章
+,+25,,,,,,,+100,+25,,,Gain 10 Armor and 10 Magic Resist for each enemy targeting the holder.,,Chain Vest Negatron Cloak,,200,DA_GargoyleStoneplate,石像鬼石板甲
+,,,,,,,,,,,,,,,,NO_PAGE,DA_GargoyleStoneplate_Radiant,光明版石像鬼石板甲
++15,,+15,+15%,,,+15%,,,,,,Gain 15% additional Damage Amp against Tanks.,,B. F. Sword Recurve Bow,,200,DA_GiantSlayer,巨人杀手
+,,,,,,,,,,,,,,,,NO_PAGE,DA_GiantSlayer_Radiant,光明版巨人杀手
+,,,,,,,,,,,,,,,,NO_PAGE,DA_GuinsoosRageblade,鬼索的狂暴之刃
+,,,,,,,,,,,,,,,,NO_PAGE,DA_GuinsoosRagebladeRadiant,光明版鬼索的狂暴之刃
+,,,,,+15%,,,,,+1,,"Gain 2 effects: · 15% Attack Damage and 15 Ability Power . · 15% Omnivamp . Each round, randomly double 1 of these effects.","While above 50% health , double the Attack Damage and Ability Power . While below 50% health , double the Omnivamp .",Sparring Gloves Tear of the Goddess,+15,200,DA_HandOfJustice,正义之手
+,,,,,,,,,,,,,,,,NO_PAGE,DA_HandOfJusticeRadiant,光明版正义之手
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Heartsteel19_Emblem,心之钢纹章
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Heartsteel19_PrismaticQuestItem,【心之钢】棱彩任务
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Heavenscale19_DangerousItem,异兽绘卷
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Heavenscale19_HeavenlyPrayer,天祈绘卷
++20,,+20,,,,,,,,+1,+15%,Heal the lowest percent Health ally for 20% of damage dealt.,,B. F. Sword Needlessly Large Rod,,200,DA_HextechGunblade,海克斯科技枪刃
+,,,,,,,,,,,,,,,,NO_PAGE,DA_HextechGunbladeRadiant,光明版海克斯科技枪刃
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Hitmaker19_Emblem,音乐制作人纹章
+,,,,,,,,,,,,,,,,NO_PAGE,DA_IllBeats19_Emblem,大触打击乐纹章
+,,+35,,,+35%,,,,,,,Gain Precision .,,B. F. Sword Sparring Gloves,,200,DA_InfinityEdge,无尽之刃
+,,,,,,,,,,,,,,,,NO_PAGE,DA_InfinityEdgeRadiant,光明版无尽之刃
++15,,,,,,,,+350,+35,,,"30% Shred enemies within 2 hexes. When enemies cast an Ability, deal magic damage equal to 150% of the Mana spent . Shred: Reduce Magic Resist.",,Needlessly Large Rod Negatron Cloak,,200,DA_IonicSpark,离子火花
+,,,,,,,,,,,,,,,,NO_PAGE,DA_IonicSpark19_Emblem,离子火花纹章
+,,,,,,,,,,,,,,,,NO_PAGE,DA_IonicSpark19_GreaterEncore,安可应援
+,,,,,,,,,,,,,,,,NO_PAGE,DA_IonicSpark19_LargeAPConsumable,大型海克斯组合
+,,,,,,,,,,,,,,,,NO_PAGE,DA_IonicSpark19_LargeASConsumable,大型鲨鱼薯片
+,,,,,,,,,,,,,,,,NO_PAGE,DA_IonicSpark19_LargeCritConsumable,大型猫咪卷包
+,,,,,,,,,,,,,,,,NO_PAGE,DA_IonicSpark19_LargeHPConsumable,大型芹菜碎粒
+,,,,,,,,,,,,,,,,NO_PAGE,DA_IonicSpark19_LesserEncore,小型安可应援
+,,,,,,,,,,,,,,,,NO_PAGE,DA_IonicSpark19_PrismaticQuestItem,【离子火花】棱彩任务
+,,,,,,,,,,,,,,,,NO_PAGE,DA_IonicSpark19_SmallADConsumable,无畏护符
+,,,,,,,,,,,,,,,,NO_PAGE,DA_IonicSpark19_SmallAPConsumable,热情护符
+,,,,,,,,,,,,,,,,NO_PAGE,DA_IonicSpark19_SmallASConsumable,元气护符
+,,,,,,,,,,,,,,,,NO_PAGE,DA_IonicSpark19_SmallCritConsumable,幸运护符
+,,,,,,,,,,,,,,,,NO_PAGE,DA_IonicSpark19_SmallHPConsumable,喜悦护符
+,,,,,,,,,,,,,,,,NO_PAGE,DA_IonicSparkRadiant,光明版离子火花
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Item_Artifact_TalismanOfAscension,飞升护符
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Jazz19_Emblem,爵士乐纹章
++35,,,,,+35%,,,,,,,Gain Precision .,,Sparring Gloves Needlessly Large Rod,,200,DA_JeweledGauntlet,珠光护手
+,,,,,,,,,,,,,,,,NO_PAGE,DA_JeweledGauntletRadiant,光明版珠光护手
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Juggernaut19_Emblem,主宰纹章
+,,,,,,,,,,,,,,,,NO_PAGE,DA_KDA19_Emblem,K/DA纹章
+,,,,,,,,,,,,,,,,NO_PAGE,DA_KDA19_PrismaticQuestItem,【KDA】棱彩任务
+,,,,,,,,,,,,,,,,NO_PAGE,DA_KrakensFury,海妖之怒
+,,,,,,,,,,,,,,,,NO_PAGE,DA_KrakensFury_Radiant,光明版海妖之怒
+,,+15,+20%,,+20%,,,,,,,Damage from attacks and Abilities damage 30% Sunders the target for 3 seconds. This effect does not stack.,,Recurve Bow Sparring Gloves,,200,DA_LastWhisper,最后的轻语
+,,,,,,,,,,,,,,,,NO_PAGE,DA_LastWhisperRadiant,光明版最后的轻语
+,,,,,,,,,,,,,,,,NO_PAGE,DA_LuckyItemChest,幸运装备宝箱
+,,,,"Use on a unit to open an armory containing Radiant versions of that unit's craftable completed items. Upgrade the item you choose to its Radiant equivalent, and unequip it.",,,,,,,,,,,,200,DA_MasterworkUpgrade,杰作升级
++20,,,,,,,,+150,,+1,,Attacks and Abilities deal 1% Burn and 33% Wound to enemies for 10 seconds. Burn: Deals a percent of the target's max Health as true damage every second. Wound: Reduces healing received.,,Needlessly Large Rod Giant's Belt,,200,DA_Morellonomicon,莫雷洛秘典
+,,,,,,,,,,,,,,,,NO_PAGE,DA_MorellonomiconRadiant,光明版莫雷洛秘典
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Mosher19_Emblem,舞者纹章
+,,,,,,,,,,,,,,,,NO_PAGE,DA_NashorsTooth,纳什之牙
+,,,,,,,,,,,,,,,,NO_PAGE,DA_NashorsToothRadiant,光明版纳什之牙
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Oceansong19_Emblem,海之歌纹章
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Pentakill19_Emblem,五杀乐队纹章
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Pentakill19_PrismaticQuestItem,【五杀乐队】棱彩任务
+,,,,,,,,,,,,,,,,NO_PAGE,DA_ProtectorsVow,圣盾使的誓约
+,,,,,,,,,,,,,,,,NO_PAGE,DA_ProtectorsVowRadiant,光明版圣盾使的誓约
+,,,+15%,,+20%,,,,+20,,,Become Unstoppable for the first 18 seconds of combat.,Gain 3% stacking Attack Speed every second.,Sparring Gloves Negatron Cloak,,200,DA_Quicksilver,水银
+,,,,,,,,,,,,,,,,NO_PAGE,DA_QuicksilverRadiant,光明版水银
+,,,,,,,,,,,,,,,,NO_PAGE,DA_RabadonsDeathcap,灭世者的死亡之帽
+,,,,,,,,,,,,,,,,NO_PAGE,DA_RabadonsDeathcap_Radiant,光明版灭世者的死亡之帽
+,,,,,,,,,,,,,,,,NO_PAGE,DA_RadiantLuckyItemChest,光明版幸运装备宝箱
+,,,,,,,,,,,,,,,,NO_PAGE,DA_RanduinsOmen,兰顿之兆
+,+20,,+40%,,,+3%,,+200,,,,Attacks deal 20% of the enemy's maximum Health as burn damage over 10 seconds and prevent healing.,Attacks and Abilities 1% Burn and 33% Wound enemies for 5 seconds. Burn: Deals a percent of the target's maximum Health as true damage every second. Wound: Reduces healing received.,Chain Vest Giant's Belt,,200,DA_RedBuff,红霸符
+,,,,,,,,,,,,,,,,NO_PAGE,DA_RedBuffRadiant,光明版红霸符
+,,,,Unequip all items and randomly transform them into new ones of a similar type and quality.,,,,,,,,,,,,200,DA_Reforger,装备重铸器
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Renegade19_Emblem,非主流纹章
+,,,,,,,,,,,,,,,,NO_PAGE,DA_ScissorSalvager,打捞术
++18,,+18,,,,,,,,+1,,Attacks grant 5 bonus Mana .,,B. F. Sword Tear of the Goddess,,200,DA_SpearOfShojin,朔极之矛
+,,,,,,,,,,,,,,,,NO_PAGE,DA_SpearOfShojinRadiant,光明版朔极之矛
+,,,,,,,+10%,+150,,+2,,Restore 2. 5 % of missing Health each second,,Tear of the Goddess Giant's Belt,+15,200,DA_SpiritVisage,振奋盔甲
+,,,,,,,,,,,,,,,,NO_PAGE,DA_SpiritVisage_Radiant,光明版振奋盔甲
+,+20,,,,+20%,,,+250,,,,"Gain 5% Durability . While above 50% Health , instead gain 15% Durability .",,Chain Vest Sparring Gloves,,200,DA_SteadfastHeart,坚定之心
+,,,,,,,,,,,,,,,,NO_PAGE,DA_SteadfastHeartRadiant,光明版坚定之心
+,,,,,,,,,,,,,,,,NO_PAGE,DA_SteraksGage,斯特拉克的挑战护手
+,,,,,,,,,,,,,,,,NO_PAGE,DA_SteraksGageRadiant,光明版斯特拉克的挑战护手
+,,,,,,,,,,,,,,,,NO_PAGE,DA_StrikersFlail,强袭者的链枷
+,,,,,,,,,,,,,,,,NO_PAGE,DA_StrikersFlailRadiant,光明版强袭者的链枷
+,+20,,,,,,,+150,,,,Gain 8% max health .,"Every 2 seconds, deal 1% Burn and 33% Wound to an enemy within 2 hexes for 10 seconds. Burn: Deals a percent of the target's max Health as true damage every second. Wound: Reduces healing received.",Chain Vest Giant's Belt,,200,DA_SunfireCape,日炎斗篷
+,,,,,,,,,,,,,,,,NO_PAGE,DA_SunfireCape_Radiant,光明版日炎斗篷
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Swiftstriker19_Emblem,迅击鼓手纹章
+,,,,,,,,,,,,,,,,NO_PAGE,DA_TacticiansCape,金锅铲冠冕
+,,,,,,,,,,,,,,,,NO_PAGE,DA_TacticiansCrown,金铲铲冠冕
+,,,,,,,,,,,,,,,,NO_PAGE,DA_TacticiansShield,金锅锅冠冕
+,,,,,,,,,,,,,,,,NO_PAGE,DA_ThiefsGloves,窃贼手套
+,,,,,,,,,,,,,,,,NO_PAGE,DA_ThiefsGlovesRadiant,光明版窃贼手套
+,,,,,,,,,,,,,,,,NO_PAGE,DA_TitansResolve,泰坦的坚决
+,,,,,,,,,,,,,,,,NO_PAGE,DA_TitansResolve_Radiant,光明版泰坦的坚决
+,,,,,,,,,,,,,,,,NO_PAGE,DA_TrueDamage19_Emblem,真实伤害纹章
+,,,,,,,,,,,,,,,,NO_PAGE,DA_TrueDamage19_PrismaticQuestItem,【真实伤害】棱彩任务
+,,,,,,,,,,,,,,,,NO_PAGE,DA_Virtuosos19_Emblem,古典乐纹章
++35,,,+15%,,,,,,,+1,,Damage from attacks and Abilities 30% Shred the target for 5 seconds. This effect does not stack.,,Recurve Bow Tear of the Goddess,,200,DA_VoidStaff,虚空之杖
+,,,,,,,,,,,,,,,,NO_PAGE,DA_VoidStaffRadiant,光明版虚空之杖
+,,,,,,,,,,,,,,,,NO_PAGE,DA_WarmogsArmor,狂徒铠甲
+,,,,,,,,,,,,,,,,NO_PAGE,DA_WarmogsArmorRadiant,光明版狂徒铠甲
+,,,,,,,,,,,,,,,,NO_PAGE,DA_ZekesHerald,基克的先驱
+,,,,,,,,,,,,,,,,NO_PAGE,DA_ZZRotPortal,兹若特传送门
+,,,,,,,,,,,,,,,,NO_PAGE,TFT_Consumable_ChampionDuplicator_I,微型英雄复制器
+,,,,,,,,,,,,,,,,NO_PAGE,TFT_Emblem_CHANGEME,天才纹章
