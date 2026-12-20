@@ -99,7 +99,7 @@ ops/                   调度、健康、告警、patch 切换、过期标记
 ### 2.2 目录树（可执行创建）
 
 ```bash
-mkdir -p /workspace/tft-harness/{config,docs} \
+mkdir -p tft-harness/{config,docs} \
   ingest/{crawlers,scheduler,extract,raw/{sources,quarantine},meta} \
   store/{schema,staging,snapshots,entities,facts} \
   eval/{runs,lib} \
@@ -664,7 +664,7 @@ quarantine 路径：`ingest/raw/quarantine/YYYY-MM-DD/{reason}/{原文件}`。�
 
 - 命名：`raw/{source_id}/YYYY/MM/DD/{crawl_ts}_{sha256[:8]}.{ext}`，文件名含哈希 → 内容可校验。
 - 幂等：同 `sha256` 不重复入库，`fetch_log` 记 `dedup=true`。
-- 重放：`python -m ingest.extract --source <id> --date 2026-12-16 --out /tmp/replay`。
+- 重放：`python -m ingest.extract --source <id> --date 2026-12-16 --out <replay_dir>`。
 - **重放必须等价**：重放产物的 `sha256` 必须等于当日 store 快照 `sha256`；不等则 G7 失败，直到定位到解析器或代码版本差异（`git_commit` 记录在 `run_manifest.json`）。
 
 ### 6.6 调度

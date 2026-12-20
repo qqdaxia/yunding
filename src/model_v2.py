@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import math
 import os
 import time
 
@@ -96,6 +97,7 @@ FEATURE_DOC = {
 }
 
 SEED = 20261220
+NEG_SEEDS = 5
 
 
 # ---------------------------------------------------------------- 数据构建
@@ -573,6 +575,8 @@ def fit_all(train, test, features, features_m2):
     imp = gb.gain / max(gb.gain.sum(), 1e-9)
     meta["M1_gbdt"] = {"n_trees": gb.n_trees, "depth": gb.depth, "lr": gb.lr,
                        "min_leaf": gb.min_leaf, "l2": gb.l2, "bins": gb.bins,
+                       "importance_all": {features[i]: float(imp[i])
+                                          for i in range(len(features))},
                        "importance_top10": sorted(
                            [(features[i], float(imp[i])) for i in range(len(features))],
                            key=lambda t: -t[1])[:10]}
@@ -584,9 +588,12 @@ def fit_all(train, test, features, features_m2):
     gb2l = HistGBDT(loss="logistic").fit(Xtr2, train["top4"].to_numpy(float))
     res["M2_gbdt_pct"] = (gb2.predict(Xte2), gb2l.predict(Xte2))
     imp2 = gb2.gain / max(gb2.gain.sum(), 1e-9)
-    meta["M2_gbdt_pct"] = {"importance_top10": sorted(
-        [(features_m2[i], float(imp2[i])) for i in range(len(features_m2))],
-        key=lambda t: -t[1])[:10]}
+    meta["M2_gbdt_pct"] = {
+        "importance_all": {features_m2[i]: float(imp2[i])
+                           for i in range(len(features_m2))},
+        "importance_top10": sorted(
+            [(features_m2[i], float(imp2[i])) for i in range(len(features_m2))],
+            key=lambda t: -t[1])[:10]}
 
     # D1 泄漏探针：加入 last_round（不进主模型，只量化误用代价）
     Xtr3 = np.column_stack([Xtr, train["last_round"].to_numpy(float)])
@@ -596,39 +603,60 @@ def fit_all(train, test, features, features_m2):
     res["D1_leak_lastround"] = (gb3.predict(Xte3), gb3l.predict(Xte3))
     meta["D1_leak_lastround"] = {"note": "仅诊断，含 last_round，禁止作为交付模型"}
 
-    # C1 负对照：训练标签整体打乱后重训 M1，指标应回落到常量水平
-    rng = np.random.default_rng(SEED + 1)
-    yp_shuf = rng.permutation(train["placement"].to_numpy(float))
-    yt_shuf = rng.permutation(train["top4"].to_numpy(float))
-    gbc = HistGBDT().fit(Xtr, yp_shuf)
-    gbcl = HistGBDT(loss="logistic").fit(Xtr, yt_shuf)
-    res["C1_perm_label"] = (gbc.predict(Xte), gbcl.predict(Xte))
-    meta["C1_perm_label"] = {"note": "负对照：训练标签打乱，期望 MAE≈2.0、AUC≈0.5"}
+    # C1 负对照：训练标签置换（多种子）。期望 MAE≈2.0、AUC≈0.5。
+    # 注意：特征高度共线（同指「棋盘强度」），噪声拟合出的预测仍近似落在主方向上，
+    # 符号随机，故单次置换的 AUC 可能明显偏离 0.5，必须看多种子均值。
+    neg = []
+    for s in range(NEG_SEEDS):
+        rng = np.random.default_rng(100 + s)
+        ys = rng.permutation(train["placement"].to_numpy(float))
+        yt = rng.permutation(train["top4"].to_numpy(float))
+        g = HistGBDT().fit(Xtr, ys)
+        gl = HistGBDT(loss="logistic").fit(Xtr, yt)
+        pp, pt = g.predict(Xte), gl.predict(Xte)
+        neg.append({
+            "seed": 100 + s,
+            "auc": auc(test["top4"].to_numpy(float), pt),
+            "mae": float(np.abs(pp - test["placement"].to_numpy(float)).mean()),
+        })
 
-    return res, meta
+    return res, meta, neg
 
 
 # ---------------------------------------------------------------- 报告
 
-def md_tables(results, calib, deciles, meta) -> str:
+def _json_safe(o):
+    """把 NaN/Inf 转成 null，保证输出是合法 JSON。"""
+    if isinstance(o, dict):
+        return {k: _json_safe(v) for k, v in o.items()}
+    if isinstance(o, (list, tuple)):
+        return [_json_safe(v) for v in o]
+    if isinstance(o, float) and not math.isfinite(o):
+        return None
+    return o
+
+
+def md_tables(results, calib, deciles, meta, neg=None) -> str:
     L = []
     L.append("## 表 A：测试集（19.2）指标点估计\n")
     L.append("| 模型 | MAE | RMSE | Spearman(全局) | Spearman(局内均值) | top4 AUC | Brier | LogLoss | ECE(10) |")
     L.append("|---|---|---|---|---|---|---|---|---|")
+    def g(v):
+        return "—" if v is None or (isinstance(v, float) and not math.isfinite(v)) else f"{v:.4f}"
     for name, r in results.items():
-        L.append(f"| {name} | {r['mae']:.4f} | {r['rmse']:.4f} | "
-                 f"{r['spearman_global']:.4f} | {r['spearman_within_match_mean']:.4f} | "
-                 f"{r['top4_auc']:.4f} | {r['top4_brier']:.4f} | "
-                 f"{r['top4_logloss']:.4f} | {r['top4_ece10']:.4f} |")
+        L.append(f"| {name} | {g(r['mae'])} | {g(r['rmse'])} | "
+                 f"{g(r['spearman_global'])} | {g(r['spearman_within_match_mean'])} | "
+                 f"{g(r['top4_auc'])} | {g(r['top4_brier'])} | "
+                 f"{g(r['top4_logloss'])} | {g(r['top4_ece10'])} |")
 
-    L.append("\n## 表 B：按局整群自助法 95% CI（200 次）\n")
+    L.append("\n## 表 B：按局整群自助法 95% CI\n")
     L.append("| 模型 | MAE [lo,hi] | Spearman(全局) | Spearman(局内) | top4 AUC | Brier |")
     L.append("|---|---|---|---|---|---|")
     for name, r in results.items():
         b = r.get("ci", {})
         def f(k):
-            if k not in b:
-                return "—"
+            if k not in b or b[k]["lo"] is None:
+                return g(r.get(k))
             return f"{r[k]:.4f} [{b[k]['lo']:.4f}, {b[k]['hi']:.4f}]"
         L.append(f"| {name} | {f('mae')} | {f('spearman_global')} | "
                  f"{f('spearman_within_match_mean')} | {f('top4_auc')} | {f('top4_brier')} |")
@@ -657,6 +685,14 @@ def md_tables(results, calib, deciles, meta) -> str:
     L.append("|---|---|")
     for f, v in meta["M2_gbdt_pct"]["importance_top10"]:
         L.append(f"| {f} | {v:.4f} |")
+    if neg:
+        L.append("\n## 表 G：负对照（训练标签置换后重训 M1，测试集 19.2）\n")
+        L.append("| 种子 | MAE | top4 AUC |")
+        L.append("|---|---|---|")
+        for n in neg:
+            L.append(f"| {n['seed']} | {n['mae']:.4f} | {n['auc']:.4f} |")
+        L.append(f"| 均值 | {np.mean([n['mae'] for n in neg]):.4f} | "
+                 f"{np.mean([n['auc'] for n in neg]):.4f} |")
     return "\n".join(L) + "\n"
 
 
@@ -677,7 +713,7 @@ def main():
     te = df[df["patch"] == "19.2"].reset_index(drop=True)
     features_m2 = FEATURES + [c + PCT_SUFFIX for c in PCT_FEATURES]
 
-    res_raw, meta = fit_all(tr, te, FEATURES, features_m2)
+    res_raw, meta, neg = fit_all(tr, te, FEATURES, features_m2)
 
     ev = ClusterEval(te)
     results = {}
@@ -691,7 +727,36 @@ def main():
             calib = calib_table(te["top4"].values, pt)
             deciles = placement_deciles(te["placement"].values, pp)
 
+    # C2 同 patch 对照：19.2 内按局 50/50 集团切分，用于区分「patch 漂移」与「模型容量」
+    rng = np.random.default_rng(SEED + 7)
+    mids = te["match_id"].unique()
+    half = set(mids[rng.random(len(mids)) < 0.5])
+    a = te[te["match_id"].isin(half)].reset_index(drop=True)
+    b = te[~te["match_id"].isin(half)].reset_index(drop=True)
+    ga = HistGBDT().fit(a[FEATURES].to_numpy(float), a["placement"].to_numpy(float))
+    gal = HistGBDT(loss="logistic").fit(a[FEATURES].to_numpy(float),
+                                        a["top4"].to_numpy(float))
+    pa, pal = ga.predict(b[FEATURES].to_numpy(float)), gal.predict(b[FEATURES].to_numpy(float))
+    in_patch = {
+        "design": "19.2 内按 match_id 随机对半（集团切分），M1 同超参",
+        "train_matches": int(a["match_id"].nunique()),
+        "test_matches": int(b["match_id"].nunique()),
+        "train_rows": int(len(a)), "test_rows": int(len(b)),
+        "mae": float(np.abs(pa - b["placement"].to_numpy(float)).mean()),
+        "spearman": spearman(pa, b["placement"].to_numpy(float)),
+        "top4_auc": auc(b["top4"].to_numpy(float), pal),
+    }
+
     elapsed = time.time() - t0
+    # 可复算单样本：测试集首行的特征与各模型预测
+    i = 0
+    smoke = {
+        "row": i, "match_id": str(te.loc[i, "match_id"]), "puuid": te.loc[i, "puuid"],
+        "placement": int(te.loc[i, "placement"]),
+        "features": {f: float(te.loc[i, f]) for f in FEATURES},
+        "pred_place": {k: float(v[0][i]) for k, v in res_raw.items()},
+        "pred_top4": {k: float(v[1][i]) for k, v in res_raw.items()},
+    }
     out = {
         "generated_at": pd.Timestamp.now(tz="Asia/Shanghai").isoformat(),
         "snapshot": SNAPSHOT,
@@ -715,6 +780,16 @@ def main():
         "results": results,
         "calibration_top4_M1": calib,
         "placement_deciles_M1": deciles,
+        "in_patch_control": in_patch,
+        "smoke_example": smoke,
+        "negative_control": {
+            "design": "训练标签整体置换后重训 M1（5 个种子），在 19.2 测试集上评估",
+            "per_seed": neg,
+            "mean_auc": float(np.mean([n["auc"] for n in neg])),
+            "mean_mae": float(np.mean([n["mae"] for n in neg])),
+            "auc_range": [float(np.min([n["auc"] for n in neg])),
+                          float(np.max([n["auc"] for n in neg]))],
+        },
         "bootstrap": {"cluster": "match_id", "reps": args.boot, "seed": SEED},
         "elapsed_sec": round(elapsed, 1),
         "unidentifiable": [
@@ -727,9 +802,9 @@ def main():
         ],
     }
     with open(os.path.join(outdir, "metrics.json"), "w") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
+        json.dump(_json_safe(out), f, ensure_ascii=False, indent=1)
 
-    tables = md_tables(results, calib, deciles, meta)
+    tables = md_tables(results, calib, deciles, meta, neg)
     with open(os.path.join(outdir, "tables.md"), "w") as f:
         f.write(tables)
 
@@ -737,4 +812,12 @@ def main():
     print(json.dumps({
         "split": out["split"],
         "results": {k: {kk: (round(vv, 4) if isinstance(vv, float) else vv)
-                        fo
+                        for kk, vv in v.items() if kk != "ci"}
+                    for k, v in results.items()},
+        "elapsed_sec": out["elapsed_sec"],
+        "out": outdir,
+    }, ensure_ascii=False, indent=1))
+
+
+if __name__ == "__main__":
+    main()

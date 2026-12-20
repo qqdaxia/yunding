@@ -99,6 +99,7 @@ th:first-child,td:first-child{text-align:left}th{background:#f6f6f6}.note{color:
 <li>强化（augments）在 match-v1 已无字段，本轮 0 条可用；强化榜需官方代理白名单。</li>
 <li>只有最终棋盘，D 牌过程、站位、经济曲线不在接口内。<code>unit_seq</code> 是 units 数组序号，只用于唯一化，<b>不是站位</b>；<code>item_slot</code> 是装备栏顺序，不是合成顺序。</li>
 <li>伤害（total_damage_to_players）与击杀（players_eliminated）在 raw 中恒 0，已隔离出快照与指标，不作有效字段展示。</li>
+<li>主口径内 54 名参赛者终局无单位行（units_n=0），已保留在参赛者表并计入参赛人数，但不进入棋子/装备统计——不是被 join 丢掉。</li>
 <li>主口径 7489 局（发布门槛 5600）；仅一个完整 patch，G5 不满足，判级 exploratory_only、上限 T3。强度分级 T0–T3 只描述阵容强弱，与证据等级无关。</li>
 </ul>
 <h2>门禁</h2><table><tr><th>门</th><th>状态</th><th>说明</th></tr>

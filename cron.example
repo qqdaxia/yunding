@@ -1,4 +1,23 @@
-# 每日 09:10（北京时间）跑快线：版本监听 + 官方榜快报
-10 9 * * * cd /workspace/tft_harness && ./quickline.sh >> logs/quickline.log 2>&1
-# 每日 03:30 跑全量管线（逐局样本够才出结论）
-30 3 * * * cd /workspace/tft_harness && ./run_all.sh >> logs/run_all.log 2>&1
+# 日更调度示例（CST）——仅示例，未安装、不要直接 crontab -e 上线
+# 上线前须确认：机器时区、磁盘余量、密钥有效期与是否允许自动抓取（Riot 免费额度内，无额外费用）。
+# 安装属于资源/费用相关变更，必须先经人工确认。
+#
+# 机器若为 UTC，需把下面时间换算成 UTC（00:10 CST = 16:10 UTC 前一天，02:00 CST = 18:00 UTC 前一天），
+# 或使用支持 CRON_TZ 的 cron 实现（Vixie cron 支持，systemd-cron 不支持）。
+CRON_TZ=Asia/Shanghai
+
+# 00:10 采集：窗口默认前一天 00:00 CST 起，落 raw/，不重建 store 快照。
+# 密钥由脚本从 state/riot.key 读取，不写在 crontab 里。
+10 0 * * * cd /path/to/tft_harness && ./scripts/daily_collect.sh --cap 600 --budget-sec 1800 >> logs/cron_daily_collect.log 2>&1
+
+# 02:00 汇总：store -> eval -> audit -> release（不采集；run_all.sh 会自建同一把 .run.lock，
+# 与采集互斥，采集未结束则 RUN_BUSY 退出，下一轮再跑）。
+# 该入口默认 AUTO_PUSH=1 会推公开仓库；不需要自动推送时显式写 AUTO_PUSH=0。
+0 2 * * * cd /path/to/tft_harness && ./run_all.sh >> logs/cron_run_all.log 2>&1
+
+# 09:10 快线（版本监听 + 国服官方榜快报，沿用 DAILY.md，可选保留）：
+# 10 9 * * * cd /path/to/tft_harness && ./quickline.sh >> logs/quickline.log 2>&1
+#
+# 失败排查：grep -E 'DAILY_COLLECT_|AUTH_FAIL|MERGE_GUARD_FAIL' logs/daily_collect_<date>.log
+# 汇总留痕：state/daily_collect/<date>.json、state/collect_runs.jsonl
+# 说明文档：docs/daily_collect.md

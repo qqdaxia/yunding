@@ -222,7 +222,7 @@ import os
 import sys
 
 root = sys.argv[1]
-patterns = ["RGAPI" + "-", "ghp" + "_", "github" + "_pat_", "AKIA", "BEGIN PRIVATE " + "KEY", "/trae" + "/shared"]
+patterns = ["RGAPI" + "-", "ghp" + "_", "github" + "_pat_", "AK" + "IA", "BEGIN PRIVATE " + "KEY", "/trae" + "/shared"]
 hits = []
 for dirpath, dirnames, filenames in os.walk(root, topdown=True):
     dirnames[:] = [d for d in dirnames if d != '.git' and d != '__pycache__']

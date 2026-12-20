@@ -10,3 +10,7 @@ src/__pycache__/
 state/riot.key
 state/riot_backfill.jsonl
 state/github.token
+store/official/raw/
+eval/slice.json
+eval/slice_mixed.json
+finish_recovery.sh

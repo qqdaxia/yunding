@@ -1,7 +1,7 @@
 import hashlib, json, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 items = []
-for base in ['store', 'eval', 'reports', 'src', 'experiments']:
+for base in ['store', 'eval', 'reports', 'src', 'experiments', 'docs']:
     for d, dirs, fs in os.walk(os.path.join(ROOT, base)):
         dirs[:] = [x for x in dirs if x not in ('item_cache', '__pycache__')]
         for f in sorted(fs):
