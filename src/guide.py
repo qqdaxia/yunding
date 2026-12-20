@@ -168,6 +168,14 @@ def t_tier(avg, n):
     return ('成型无敌', '很强', '能用', '勉强')[t]
 
 
+def sample_mark(n):
+    """样本不足时给强度词加逐行标记；阈值不动，只加限定。"""
+    try:
+        return float(n) < 5000
+    except (TypeError, ValueError):
+        return True
+
+
 def build_items(core, items):
     if not items:
         return '装备给%s。先合通用装。' % core
@@ -197,19 +205,21 @@ def render(blocks):
     return f"""<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>云顶白话攻略</title>
 <style>body{{font-family:-apple-system,"PingFang SC",sans-serif;max-width:760px;margin:24px auto;line-height:1.9;color:#1a1a1a;padding:0 16px}}
 h1{{font-size:22px}}h2{{font-size:17px;margin-top:26px;border-left:4px solid #2b6cb0;padding-left:9px}}
-section{{border-bottom:1px solid #eee;padding-bottom:10px}}h3{{font-size:15px;margin:14px 0 4px}}ul{{margin:4px 0;padding-left:20px}}li{{margin:3px 0}}.note{{background:#f7f7f7;padding:10px 14px;font-size:13px;color:#555}}</style></head><body>
+section{{border-bottom:1px solid #eee;padding-bottom:10px}}h3{{font-size:15px;margin:14px 0 4px}}ul{{margin:4px 0;padding-left:20px}}li{{margin:3px 0}}.note{{background:#f7f7f7;padding:10px 14px;font-size:13px;color:#555}}.thnote{{font-weight:400;font-size:11px;color:#666}}</style></head><body>
 <h1>云顶白话攻略 · 19.2</h1>
 <div class="note">这份只讲怎么做，不讲为什么。正文数字只用等级、金币、人口、星级四类；附录是数据表，可跳过。经验判断，不是实测胜率。</div>
 {''.join(body)}
 <h2>数据附录（可跳过）</h2>
 <div class="note">附录是羁绊口径：名次与样本都按羁绊统计，不是阵容胜率。</div>
-<table><tr><th>阵容</th><th>强度（T0–T3）</th><th>官方档位（非标准档，仅官方榜）</th><th>羁绊名次</th><th>羁绊样本</th></tr>
-{''.join('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (b['title'], b['tier_t'], b['stat'][0], b['stat'][1], b['stat'][2]) for b in blocks)}
+<div class="note"><b>※ 逐行标记：样本不足（n&lt;5000），强度词仅供参考。</b>本页 8 套样本均低于样本门，
+故每行强度词后都带 ※；阈值未改动，标记只作限定，不改变档位。</div>
+<table><tr><th>阵容</th><th>强度（T0–T3）<br><span class="thnote">※＝样本不足（n&lt;5000），仅供参考</span></th><th>官方档位（非标准档，仅官方榜）</th><th>羁绊名次</th><th>羁绊样本</th></tr>
+{''.join('<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (b['title'], b['tier_t'] + ('※' if sample_mark(b['stat'][2]) else ''), b['stat'][0], b['stat'][1], b['stat'][2]) for b in blocks)}
 </table>
 <div class="note"><b>强度列可复核规则（阈值未改动）</b><br>
 ① 取行：只取官方羁绊榜 <code>tier∈{{S,A}}</code> 的行；同一羁绊有多行时，取名次（avg_rank）最低的一行。例：K/DA 的 B 档有一行名次更低（2.348，样本 23），因只取 S/A 被过滤，本页展示 A 档 3.629（样本 151）。<br>
 ② 阈值：名次 ≤3.8 = 成型无敌（T0）；≤4.1 = 很强（T1）；≤4.4 = 能用（T2）；&gt;4.4 = 勉强（T3）。<br>
-③ 罚档：样本 n&lt;5000 时降一档（最低到 T3）。本页 8 套样本 51–192，<b>全部触发罚档</b>，等于每行整体降一档，是常数偏移，不区分样本 51 与 192；行间相对关系不受罚档影响。<br>
+③ 罚档：样本 n&lt;5000 时降一档（最低到 T3）。本页 8 套样本 51–192，<b>全部触发罚档</b>（表内强度词因此全部带 ※），等于每行整体降一档，是常数偏移，不区分样本 51 与 192；行间相对关系不受罚档影响。<br>
 ④ 强度词只描述阵容强弱，不是证据等级；官方档位 S/A 只是官方榜字母，非本队标准档，不参与 T0–T3 分档。</div>
 <p style="font-size:12px;color:#666">以上为国服官方榜单口径，不是本项目逐局实测，不能当胜率用。</p>
 <h2>数据与边界</h2><div class="note"><b>证据等级：exploratory_only</b>（本季只有一个完整 patch，样本不足以做统计结论）；它只表示证据强弱，与上面的强度列（T0–T3）无关。本页不承诺胜率。</div>

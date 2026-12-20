@@ -1,9 +1,11 @@
 """官方阵容库 -> reports/lineups.html。
 
 只使用经过校验的字段：
-- 官方档位 tier（S/A/B/C）-> 强度词；
+- 官方档位 tier（S/A/B/C）原样照抄，只作官方榜字母；
 - comp_rate（与 comp_s/total 自洽，三位小数四舍五入内）；
 - 打法标签 lineup_tag。
+官方档位不换算成本项目强度词，也不换算成 T0–T3：T0–T3 是另一套判定（羁绊名次阈值 +
+小样本罚档，见 guide 附录），两套互不换算、不并列。
 avg_rank 与 top1/top4 计数在阵容表里不自洽（avg 最大 9.942 超出 8 人局上限；38/100 行
 top4_cnt > comp_s），本页不展示、也不据此排序。
 """
@@ -13,7 +15,6 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 SRC = os.path.join(ROOT, 'store', 'official', 'tft_lineup_rank.csv')
 DIM = os.path.join(ROOT, 'store', 'dim', 'dim_tft_champion.csv')
 OUT = os.path.join(ROOT, 'reports', 'lineups.html')
-OFFICIAL = {'S': ('成型无敌', 'T0'), 'A': ('很强', 'T1'), 'B': ('能用', 'T2'), 'C': ('勉强', 'T3'), 'D': ('勉强', 'T3')}
 ORDER = {'S': 0, 'A': 1, 'B': 2, 'C': 3, 'D': 4}
 
 import sys
@@ -63,10 +64,9 @@ def main():
     rows.sort(key=lambda x: (ORDER.get(x['official'], 9), -x['rate'], x['score']))
     rows = rows[:30]
     body = ''.join(
-        '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%.1f%%</td></tr>'
-        % (html.escape(b['core']), html.escape(OFFICIAL.get(b['official'], ('未定',))[0]),
-           OFFICIAL.get(b['official'], ('未定', 'T3'))[1], b['official'], html.escape(b['tag']),
-           html.escape(b['equip']), b['rate'] * 100)
+        '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%.1f%%</td></tr>'
+        % (html.escape(b['core']), html.escape(b['official'] or '未定'),
+           html.escape(b['tag']), html.escape(b['equip']), b['rate'] * 100)
         for b in rows)
     doc = """<!doctype html><html lang="zh"><meta charset="utf-8"><title>国服官方阵容库 · 19.2</title>
 <style>body{font-family:-apple-system,sans-serif;max-width:900px;margin:24px auto;padding:0 16px;line-height:1.6}
@@ -76,9 +76,11 @@ table{border-collapse:collapse;width:100%;font-size:13px}td,th{border-bottom:1px
 <div class="note">共 __ROWS__ 套（官方原表 __RAW__ 行，已按阵容签名去重；__OOR__ 行因平均名次越界剔除）。
 按官方档位排序，同档按官方占比从高到低。<br>
 数据是<b>国服聚合榜</b>，不是本项目逐局实测，不能当胜率用。</div>
-<table><tr><th>主 C</th><th>强度</th><th>级</th><th>官方</th><th>打法标签</th><th>主 C 三件套</th><th>官方占比</th></tr>
+<table><tr><th>主 C</th><th>官方档位（非标准档，仅官方榜）</th><th>打法标签</th><th>主 C 三件套</th><th>官方占比</th></tr>
 __BODY__</table>
-<div class="note"><b>每一列的来历</b>：强度由官方档位 S/A/B/C 直接映射（S 成型无敌、A 很强、B 能用、C 勉强）。
+<div class="note"><b>每一列的来历</b>：官方档位一列照抄官方榜字母（S/A/B/C），<b>不换算成本项目强度词，也不换算成 T0–T3</b>。
+本项目的 T0–T3 是另一套判定（羁绊名次阈值 + 小样本罚档，见 guide 附录），两套判定<b>互不互换、不并列</b>，
+本页这一列只作官方榜字母使用。<br>
 占比是官方 comp_rate，与 comp_s/975,941 自洽。<br>
 <b>不展示平均名次</b>：该字段最大 __MAXAVG__，8 人局平均名次不可能超过 8，说明它不是名次；
 表内另有 __BADCNT__/__RAW__ 行 top4_cnt 超过样本 comp_s，计数同样不可用。因此本页不给名次、不给前四率。</div>

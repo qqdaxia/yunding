@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>云顶 19.2 决策层攻略</title><style>body{font-family:-apple-system,"PingFang SC",system-ui;max-width:980px;margin:30px auto;line-height:1.7;color:#1a1a1a;padding:0 18px}h1{font-size:24px}h2{font-size:19px;margin-top:28px}h3{font-size:16px}table{border-collapse:collapse;width:100%;margin:10px 0 22px;font-size:14px}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f6f6f6}code{background:#f4f4f4;padding:1px 4px;border-radius:3px}.note{background:#fff4e5;border-left:4px solid #e8912d;padding:10px 14px;font-size:13px}</style></head><body><div class="note"><b>证据口径</b>：19.2 决策层攻略；机制句均附客户端技能文本或官方补丁原句；正文数字只保留等级、金币、人口、星级四类；并按【机制】【机制·多源】【机制推演】【经验】【待核】分级标注；不承诺胜率。证据等级上限 exploratory_only，与阵容强度 T0–T3 是两套符号。</div><h1>云顶 19.2 决策层攻略</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>云顶 19.2 决策层攻略</title><style>body{font-family:-apple-system,"PingFang SC",system-ui;max-width:980px;margin:30px auto;line-height:1.7;color:#1a1a1a;padding:0 18px}h1{font-size:24px}h2{font-size:19px;margin-top:28px}h3{font-size:16px}table{border-collapse:collapse;width:100%;margin:10px 0 22px;font-size:14px}th,td{border:1px solid #ddd;padding:6px 8px;text-align:left;vertical-align:top}th{background:#f6f6f6}code{background:#f4f4f4;padding:1px 4px;border-radius:3px}.note{background:#fff4e5;border-left:4px solid #e8912d;padding:10px 14px;font-size:13px}</style></head><body><div class="note"><b>证据口径</b>：19.2 决策层攻略；机制句均附客户端技能文本或官方补丁原句；正文数字只保留等级、金币、人口、星级四类；并按【机制】【机制·多源】【机制·待核】【机制推演】【经验】【待核】分级标注（【机制·待核】＝机制方向来自转述、本轮未取得补丁原句，正文使用处见 0.1）；不承诺胜率。证据等级上限 exploratory_only，与阵容强度 T0–T3 是两套符号。</div><h1>云顶 19.2 决策层攻略</h1>
 <h1>云顶之弈 · 决策层攻略 v3：卖牌 / 对位 / 装备优先级 / 经济</h1>
 <p>&gt; <strong>版本钉死：赛季 Set 19（Prismatic Tour）／版本 19.2／数据日期 2026-12-17／本稿修订 2026-12-18</strong> &gt; 客户端文本快照：2026-12-16 05:59 UTC（云顶国服 chess.js / equip.js，见 S6）。 &gt; <strong>证据等级上限：<code>exploratory_only</code>（探索级）</strong>。阵容强度 T0–T3 是另一套符号（只描述阵容强弱），本稿不设阵容强度档，也不把两者写成等号。 &gt; 本稿不含任何实测胜率，也不把平均名次差当胜率用。 &gt; 适用对象：不打统计、只想&quot;照着做&quot;的普通玩家。 &gt; 过期声明：凡引用 19.1 及更早版本的说法，本稿一律标注「已过期」，不再静默沿用。</p>
 <p>---</p>
@@ -8,10 +8,12 @@
 <tr><th>标签</th><th>含义</th><th>能不能直接照做</th></tr>
 <tr><td><strong>【机制】</strong></td><td>客户端规则、官方补丁说明或客户端技能/装备文本写明的内容，全服一致</td><td>可以，直接执行</td></tr>
 <tr><td><strong>【机制·多源】</strong></td><td>只有攻略站整理，多个来源一致但没有官方原文</td><td>可以照做，但要知道没有原文</td></tr>
+<tr><td><strong>【机制·待核】</strong></td><td>机制方向来自上一版对官方补丁的转述或二手整理，本轮<strong>未取得补丁原句</strong>；方向可用，确定性低于【机制】</td><td>可作方向参考，不可当官方原文引用</td></tr>
 <tr><td><strong>【机制推演】</strong></td><td>机制成立，但&quot;这样打更好&quot;没有逐局/lobby 数据支撑</td><td>可以照做，但要知道它是推演</td></tr>
 <tr><td><strong>【经验】</strong></td><td>高分段共识、攻略站的通用打法，不是本队实测</td><td>参考，按自己分段微调</td></tr>
 <tr><td><strong>【待核】</strong></td><td>数值或结论有缺口；<strong>必须同时写明缺什么</strong>，否则不许使用</td><td>不可照做，只当标记</td></tr>
 </table>
+<p>&gt; <strong>【机制·待核】的实际使用处</strong>：第 2.4 节表格五行——Aurora 跳跃距离、Akali（K/DA）易伤、Ashe 与 Graves 的 on-hit、离子火花棱彩、True Damage 的 B 面；逐条缺口登记在第 5 节 U15。除此之外正文不再使用该标签。</p>
 <p>&gt; 本队<strong>没有逐局/lobby 数据</strong>（无对手棋盘坐标、无站位明细），所以：<strong>克制关系、站位对位一律只能标【机制推演】或【经验】</strong>，绝不写成&quot;打某阵容胜率多少&quot;。任何看起来像胜率的数字，本稿都不会出现。</p>
 <h3>0.2 数字约定（这条很重要）</h3>
 <p><strong>正文允许出现的&quot;数量&quot;数字只有四类</strong>：<strong>等级、金币、人口（场上棋子数）、星级</strong>。</p>
@@ -162,13 +164,13 @@
 <h3>2.4 19.2 改动让哪些对位结论过期</h3>
 <table>
 <tr><th>19.2 改动</th><th>过期/更新</th></tr>
-<tr><td>Aurora 的技能跳跃距离被大幅削短，官方明确说&quot;除非你把她放前排，否则打不到后排&quot;</td><td><strong>已过期</strong>：19.1 时代&quot;必须专门防 Aurora 跳后排秒 C&quot;的应对，19.2 可以降级为次要事项。引号内为官方措辞（&quot;前排&quot;是官方用法，非 0.4 口径）</td></tr>
+<tr><td>Aurora 的技能跳跃距离被大幅削短（上一版转述为&quot;除非你把她放前排，否则打不到后排&quot;）</td><td><strong>已过期 +【机制·待核】</strong>：19.1 时代&quot;必须专门防 Aurora 跳后排秒 C&quot;的应对，19.2 可以降级为次要事项。<strong>本轮未取得 S1 补丁原句</strong>，引号内是二手转述、不是官方措辞；&quot;前排&quot;也不按 0.4 口径使用（U15）</td></tr>
 <tr><td>Akali（K/DA）的易伤比例下调</td><td>【机制·待核】后排被&quot;磨死&quot;的速度略慢；本轮未取得 S1 补丁原句，数值属百分比本稿不列（见 U15）</td></tr>
 <tr><td>Ashe 与 Graves 的 on-hit 效率被下调，同时修掉了 Lulu 的 on-hit 结算 bug</td><td><strong>已过期</strong>：19.1 的&quot;Lulu + 高 on-hit 主 C 三次攻击联动&quot;结论在 19.2 不成立。本轮未取得 S1 原句，降【机制·待核】（U15）</td></tr>
 <tr><td>离子火花的棱彩羁绊效果改为<strong>随战斗推进逐步增强</strong></td><td>【机制·待核】需 S1 原句（U15）；机制推演部分：这条线更怕&quot;长战斗&quot;</td></tr>
 <tr><td>True Damage 的 B 面连败惩罚下调、连败收益上调</td><td>【机制·待核】需 S1 原句（U15）；对位含义：连败不再&quot;一断就崩&quot;，可以更放心地用它换经济</td></tr>
 </table>
-<p>&gt; 2.4 的降级依据：本轮只核到了 S6 客户端文本（技能/装备），<strong>没有重新取得 S1 补丁原句</strong>。按 0.3 的&quot;缺出处即降级&quot;规则，四行统一降为【机制·待核】，已登记 U15。</p>
+<p>&gt; 2.4 的降级依据：本轮只核到了 S6 客户端文本（技能/装备），<strong>没有重新取得 S1 补丁原句</strong>。按 0.3 的&quot;缺出处即降级&quot;规则，<strong>五行</strong>统一降为【机制·待核】（Aurora 一行本轮一并降级，不再写&quot;官方明确说&quot;），全部登记 U15。</p>
 <p>---</p>
 <h2>3. 装备优先级</h2>
 <p>&gt; 本节标签：<strong>3.1 / 3.2 / 3.3 的机制行来自 19.2 客户端装备文本（S6）→【机制】</strong>；打法结论为【机制推演】或【经验】；数值缺口一律【待核】。 &gt; <strong>本节不回答&quot;哪个棋子强&quot;</strong>，只回答&quot;什么条件下先出哪件、什么时候停手&quot;。</p>
@@ -375,7 +377,7 @@
 <tr><td>U12</td><td>血量阈值</td><td>本稿按写作约束不写血量数字；且血条刻度未校准，危险区判断改用名次/对手强度/阵容完成度三个可观察量</td></tr>
 <tr><td>U13</td><td>Set 19 羁绊专属站位（经纪人聚光格、Beach Pop、编舞师、Tango、Emo、Vladimir 解锁）</td><td>本轮无可逐字核对来源，已从正文删除；需官方文本或客户端描述补证</td></tr>
 <tr><td>U14</td><td>六条后排威胁的&quot;这样站更优&quot;</td><td>机制已逐条核对 S6 原句；但无逐局/lobby 数据，站位收益无法量化</td></tr>
-<tr><td>U15</td><td>2.4 中 Akali 易伤、Ashe/Graves、离子火花、True Damage 四行，以及 4.5 各行的 S1 原句</td><td>本轮未取得 19.2 补丁说明原句；2.4 已降【机制·待核】，需回查 S1</td></tr>
+<tr><td>U15</td><td>2.4 中 Aurora 跳跃距离、Akali 易伤、Ashe/Graves、离子火花、True Damage 五行，以及 4.5 各行的 S1 原句</td><td>本轮未取得 19.2 补丁说明原句；2.4 五行已降【机制·待核】（Aurora 不再写&quot;官方明确说&quot;），需回查 S1</td></tr>
 <tr><td>U16</td><td>上 4 / 上 5 的升级金币价目</td><td>内部两次记录不一致（8 金/12 金 与 6 金/10 金），S4 支持前者；需客户端经验条核对</td></tr>
 <tr><td>U17</td><td>装备三节的分母与合成表</td><td>三件套分母未解 → BiS 只能【经验】；合成关系可从 S6 公式字段取得但未全量校验；辅助装/光明版/神器/纹章未纳入</td></tr>
 <tr><td>U18</td><td>0.4 的前排人数区间</td><td>无棋盘坐标数据，无法统计每局第 1 行的 P+F 数量；区间取自【经验】，需 lobby 级站位采集</td></tr>

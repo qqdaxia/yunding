@@ -12,6 +12,9 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 E = os.path.join(ROOT, 'eval')
 S = os.path.join(ROOT, 'store', 'snapshots')
 
+# 估计量口径不可识别的假设：样本门即使过，也不得输出 gate_met=true
+UNIT_INVALID = {'H2': 'D41', 'H3': 'D42'}
+
 
 def norm(k):
     return re.sub(r'[^a-z]', '', str(k).lower().replace('da_', ''))
@@ -97,11 +100,17 @@ def compute(ids, U, T, cost):
         thr = float(reg[k]['threshold']); mn = int(reg[k]['min_n'])
         gate = min(v['n_matches_a'], v['n_matches_b']) >= mn
         v['gate_met'] = gate
+        if k in UNIT_INVALID and gate:
+            # H2/H3 估计量口径不可识别（见 state/h2_audit.md、state/h3_audit.md），不得输出 pass；
+            # gate_met 与 verdict=unit_invalid 保持一致置 false，样本门结果只留在 published_record
+            v['gate_met_published_record'] = gate
+            v['gate_met'] = False
+            v['gate_met_note'] = ('发布时按棋子行聚合记为 true；按 %s 撤为 unit_invalid，gate_met 置 false；'
+                                  '点估计与 CI 未改' % UNIT_INVALID[k])
         v['unit'] = reg[k].get('unit') or ('unit-row' if k == 'H3' else 'player-match')
         if not gate:
             v['verdict'] = 'exploratory_only'
-        elif k in ('H2', 'H3'):
-            # H2/H3 估计量口径不可识别（见 state/h2_audit.md、state/h3_audit.md），不得输出 pass
+        elif k in UNIT_INVALID:
             v['verdict'] = 'unit_invalid'
         else:
             v['verdict'] = 'pass' if (v['delta'] <= thr and v['ci'][1] < 0) else 'fail'

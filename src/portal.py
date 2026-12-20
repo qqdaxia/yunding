@@ -30,7 +30,7 @@ li{{margin:6px 0}}.note{{background:#f7f7f7;padding:10px 14px;font-size:13px;col
 <li><span class="tag t3">机制推演</span><span class="src">模型</span><a href="item_scores.html">单件装备结构分</a>：135 件装备有 19.2 数值，只留 core/component；<b>不是胜率也不是推荐</b>，只用于排查明显不合理。</li>
 <li><span class="tag t3">社区静态</span><a href="set19-stats.html">棋子属性</a>：94 个棋子，页面最后编辑早于 19.2，数值待抽检。</li>
 <li><span class="tag t3">经验规则</span><a href="guide.html">白话攻略</a>：八套阵容，不承诺胜率。</li>
-<li><span class="tag t3">决策层攻略</span><a href="decision_guide.html">19.2 决策层攻略</a>：机制句附技能文本或补丁原句；正文数字只保留等级、金币、人口、星级、装备件数。</li>
+<li><span class="tag t3">决策层攻略</span><a href="decision_guide.html">19.2 决策层攻略</a>：机制句附技能文本或补丁原句；正文数字只保留四类：等级、金币、人口、星级（「三件套」是装备体系固定术语，不按件数计入）。</li>
 <li><span class="tag t3">机制推演</span><a href="mechanics.html">机制库</a>：99 条（85 条 confirmed），每条带来源链接与访问日期。</li>
 <li><span class="tag t3">经验规则</span><a href="rules.html">规则库</a>：98 条（confirmed 83 / conditional 12 / unconfirmed 3）。</li>
 </ul>
