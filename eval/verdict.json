@@ -1,17 +1,17 @@
 {
- "result_hash": "953c48c711c97974f4c47acd22199428d9979108c02bfab78030bb44ff0b43af",
+ "result_hash": "206e443b7e798e5e3da760b5c2cd4b9f8dcb0e75cdb6ede6aae76bafb103b82f",
  "verdict": "exploratory_only",
  "gates": {
   "G0_single_patch": {
    "patch": "19.2",
-   "n_in_slice": 7489,
+   "n_in_slice": 7970,
    "excluded_other_patch": 3975,
    "excluded_external": 0,
    "attribution": "inferred_by_game_datetime",
    "status": "pass"
   },
   "G2_sample": {
-   "n_matches": 7489,
+   "n_matches": 7970,
    "need": 5600,
    "status": "pass"
   },
@@ -21,10 +21,18 @@
    "status": "exploratory_only"
   },
   "G7_reproducible": {
-   "status": "pass",
-   "baseline_result_hash": "953c48c711c97974f4c47acd22199428d9979108c02bfab78030bb44ff0b43af",
-   "baseline_reset_reason": "P0-3 \u5feb\u7167 schema \u53d8\u66f4\uff1a\u8865 time_eliminated\uff0c\u52a0 unit_seq/item_slot \u552f\u4e00\u5316\uff0citems \u6539\u4e3a n_slots+n_units\uff0c\u6052 0 \u5b57\u6bb5\u9694\u79bb\uff1bresult_hash \u91cd\u7b97\uff0c\u65e7\u57fa\u7ebf 3f80f60f2a857e42 \u4f5c\u5e9f\uff1bH2/H3 \u4ecd unit_invalid",
-   "baseline_reset_at": "2026-12-20"
+   "mode": "slice_aware_baseline",
+   "baseline_path": "state/g7_baseline.json",
+   "baseline_slice_sha256": "0c0a939cda119b93771a987f752310f1260ce364eb08dcb7631725c5394f14e9",
+   "current_slice_sha256": "0c0a939cda119b93771a987f752310f1260ce364eb08dcb7631725c5394f14e9",
+   "baseline_result_hash": "206e443b7e798e5e3da760b5c2cd4b9f8dcb0e75cdb6ede6aae76bafb103b82f",
+   "current_result_hash": "206e443b7e798e5e3da760b5c2cd4b9f8dcb0e75cdb6ede6aae76bafb103b82f",
+   "baseline_recorded_at": "2026-12-20T20:26:16+08:00",
+   "baseline_reason": "raw 11,945 / 19.2 \u4e3b\u53e3\u5f84 7,970\uff0cD50 \u5207\u7247\u611f\u77e5\u57fa\u7ebf",
+   "baseline_deviations": [
+    "D50"
+   ],
+   "status": "pass"
   }
  }
 }

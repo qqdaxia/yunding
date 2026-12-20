@@ -4,6 +4,7 @@ export PYTHONDONTWRITEBYTECODE=1
 exec 9>.run.lock; flock -n 9 || { echo RUN_BUSY; exit 3; }
 cd "$(dirname "$0")"
 python3 src/preflight.py
+python3 src/merge_incremental.py
 python3 src/fetch.py
 if [ -f raw/matches.json ]; then python3 src/filter_raw.py; fi
 python3 src/store.py

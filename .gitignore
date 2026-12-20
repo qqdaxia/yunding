@@ -3,6 +3,14 @@ raw/matches.json
 raw/matches.json.tmp
 raw/matches.json.pre_dakgg
 raw/matches_riot/
+raw/incremental/
+raw/by_puuid/
+raw/matches.json.tmp.*
+raw/matches.json.pre_incr_*
+state/locks/
+state/daily_collect/
+state/merge_state.json
+state/merge_runs.jsonl
 store/snapshots/
 logs/
 src/__pycache__/

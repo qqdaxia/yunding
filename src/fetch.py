@@ -1,6 +1,9 @@
 """抓取层：只写 raw，不做解析。可重复执行，已存在的 raw 文件跳过。"""
 import json, os, sys, time, urllib.request, urllib.error
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import raw_partition as rp  # noqa: E402
+
 CFG = json.load(open(os.path.join(os.path.dirname(__file__), '..', 'config.json')))
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 RAW = os.path.join(ROOT, 'raw')
@@ -60,7 +63,13 @@ def main():
         ms.append(get(f"https://{CFG['regional']}.api.riotgames.com/tft/match/v1/matches/{mid}", os.path.join(RAW, '_tmp', mid + '.json')))
         if i % 25 == 0:
             print('fetched', i)
-    json.dump(ms, open(out, 'w'))
+    lock = rp.FileLock(rp.merge_lock_path(os.path.join(ROOT, 'state')), wait_sec=0, role='fetch')
+    try:
+        with lock:
+            rp.atomic_write_bytes(out, json.dumps(ms).encode('utf-8'))
+    except rp.LockBusyError as e:
+        print('MERGE_LOCK_BUSY %s' % e, flush=True)
+        return 3
     print('DONE', len(ms))
     return 0
 

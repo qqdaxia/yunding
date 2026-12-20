@@ -5,7 +5,12 @@
    合并带「只增不减」守卫：既有语料一局不丢、回填对局全部在场，否则中止不落盘。
 2. by-puuid 缓存按运行标签隔离到 raw/by_puuid/<YYYYMMDD>/，旧缓存只读不覆盖。
    因此同一标签目录第二次运行新增为 0 属预期；换日期（或换 BY_PUUID_DIR）才会取到新 id。
+
+分区模式（--from-partitions / FROM_PARTITIONS=1，2026-12-20 第二阶段）：
+  消费已封口分区 + 主 raw 判重，新对局不可变写入当前小时分区并封口，跳过旧 merge；
+  旧 legacy 路径默认不变。
 """
+import argparse
 import datetime
 import json
 import os
@@ -13,6 +18,9 @@ import sys
 import time
 import urllib.error
 import urllib.request
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import raw_partition as rp  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 CFG = json.load(open(os.path.join(ROOT, 'config.json')))
@@ -25,10 +33,14 @@ PLACE, REG = CFG['platform'], CFG['regional']
 TAKE = json.loads(os.environ.get('TAKE_JSON', '{"challenger":60,"grandmaster":120,"master":400}'))
 START = os.environ.get('START_TIME', '')
 TARGET = int(os.environ.get('TARGET_MATCHES', '4000'))
+MAX_NEW = int(os.environ.get('MAX_NEW_MATCHES', '0') or 0)
 SLEEP = CFG['request_interval_sec']
 REFRESH = os.environ.get('REFRESH_BY_PUUID', '0') == '1'
 ONLY_CACHED = os.environ.get('ONLY_CACHED', '0') == '1'
 ALLOW_SHRINK = os.environ.get('MERGE_ALLOW_SHRINK', '0') == '1'
+FROM_PARTITIONS = os.environ.get('FROM_PARTITIONS', '0') == '1'
+PARTITION_DT = os.environ.get('PARTITION_DT', '')
+PARTITION_HOUR = os.environ.get('PARTITION_HOUR', '')
 CST = datetime.timezone(datetime.timedelta(hours=8))
 REQ = {'n': 0}
 
@@ -132,8 +144,18 @@ def merge(matches_dir=None, riot_dir=None, out_path=None, allow_shrink=None):
     return len(chosen), dropped, len(missing)
 
 
-def get(url, path, force=False):
-    if os.path.exists(path) and not force:
+def _merge_with_lock():
+    """旧 legacy merge 写主 raw 前统一取合并租约；抢不到直接拒绝（退出码 3）。"""
+    try:
+        with rp.FileLock(rp.merge_lock_path(os.path.join(ROOT, 'state')), wait_sec=0, role='expand-legacy'):
+            return merge()
+    except rp.LockBusyError as e:
+        print('MERGE_LOCK_BUSY %s' % e, flush=True)
+        raise SystemExit(3)
+
+
+def get(url, path, force=False, save=True):
+    if path and os.path.exists(path) and not force:
         return json.load(open(path))
     REQ['n'] += 1
     req = urllib.request.Request(url, headers={'X-Riot-Token': KEY, 'User-Agent': UA})
@@ -154,8 +176,14 @@ def get(url, path, force=False):
             time.sleep(3); continue
     else:
         raise SystemExit('retry exhausted ' + url)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    json.dump(d, open(path, 'w'))
+    if save and path:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        tmp = path + '.tmp.%d' % os.getpid()
+        with open(tmp, 'w', encoding='utf-8') as f:
+            json.dump(d, f)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
     time.sleep(SLEEP)
     return d
 
@@ -204,14 +232,59 @@ def collect_ids(puuids, cache_dir, start='', have=None, fetch=None, only_cached=
     return [m for m in dict.fromkeys(ids) if canon(m) not in have]
 
 
-def main():
+def known_ids_partitions():
+    """分区模式判重集合：主 raw 既有 id + 所有已封口分区 manifest id。"""
+    ids = corpus_ids(os.path.join(RAW, 'matches.json'))
+    for part in rp.discover_partitions(RAW):
+        if part.get('status') == 'sealed':
+            for ent in (part.get('manifest') or {}).get('files') or []:
+                cid = canon(ent.get('canonical_match_id'))
+                if cid:
+                    ids.add(cid)
+        elif part.get('status') in ('failed', 'corrupt'):
+            print('PARTITION_WARN', part.get('rel'), part.get('status'), part.get('reason', ''), flush=True)
+    return ids
+
+
+def parse_args(argv=None):
+    ap = argparse.ArgumentParser(description='增量采集（legacy 默认 / 分区模式）')
+    ap.add_argument('--from-partitions', action='store_true',
+                    help='分区模式：消费已封口分区判重，写入当前小时分区并封口，跳过旧 merge')
+    ap.add_argument('--partition-dt', default=None, help='分区日期 YYYY-MM-DD（默认当前 CST）')
+    ap.add_argument('--partition-hour', default=None, help='分区小时 HH（默认当前 CST）')
+    return ap.parse_args(argv)
+
+
+def main(argv=None):
+    args = parse_args(sys.argv[1:] if argv is None else argv)
+    partition_mode = bool(args.from_partitions or FROM_PARTITIONS)
+    part_dt = args.partition_dt or PARTITION_DT
+    part_hour = args.partition_hour or PARTITION_HOUR
+    started_at = None
+    if partition_mode:
+        if not part_dt or not part_hour:
+            now_dt, now_hour = rp.partition_now()
+            part_dt = part_dt or now_dt
+            part_hour = part_hour or now_hour
+        try:
+            part_dt, part_hour = rp.validate_partition_key(part_dt, part_hour)
+        except rp.PartitionValidationError as e:
+            print('PARTITION_KEY_INVALID', e, flush=True)
+            return 1
+        if not os.environ.get('RUN_TAG'):
+            os.environ['RUN_TAG'] = part_dt.replace('-', '') + '-' + part_hour
+        started_at = datetime.datetime.now(CST).isoformat(timespec='seconds')
+        print('PARTITION_TARGET raw/incremental/dt=%s/hour=%s' % (part_dt, part_hour), flush=True)
+
     if not KEY:
         print('RGAPI_KEY 未设置，退化为只读缓存模式', flush=True)
-    os.makedirs(DONE, exist_ok=True)
+    if not partition_mode:
+        os.makedirs(DONE, exist_ok=True)
     puuids = []
     for tier, take in TAKE.items():
         p = os.path.join(RAW, f'league_{tier}.json')
-        d = get(f'https://{PLACE}.api.riotgames.com/tft/league/v1/{tier}?queue=RANKED_TFT', p)
+        url = f'https://{PLACE}.api.riotgames.com/tft/league/v1/{tier}?queue=RANKED_TFT'
+        d = get(url, p, save=not partition_mode)
         ent = sorted((d or {}).get('entries', []), key=lambda e: -e.get('leaguePoints', 0))
         puuids += [e['puuid'] for e in ent[:take]]
     SNOW = int(os.environ.get('SNOWBALL_PLAYERS', '0') or 0)
@@ -232,41 +305,111 @@ def main():
             print('snowball', len(extra), flush=True)
     print('players', len(dict.fromkeys(puuids)), flush=True)
 
-    have = {canon(f[:-5]) for f in os.listdir(DONE) if f.endswith('.json')}
+    if partition_mode:
+        have = known_ids_partitions()
+    else:
+        have = {canon(f[:-5]) for f in os.listdir(DONE) if f.endswith('.json')}
     cdir = cache_root()
     os.makedirs(cdir, exist_ok=True)
     print('cache_dir', os.path.relpath(cdir, ROOT), flush=True)
     uniq = collect_ids(puuids, cdir, START, have, only_cached=ONLY_CACHED)
-    print('have', len(have), 'new', len(uniq), 'cap', TARGET, flush=True)
+    print('have', len(have), 'new', len(uniq), 'cap', (MAX_NEW if partition_mode and MAX_NEW else TARGET), flush=True)
 
     n = 0
+    written = skipped = 0
+    rejected = {}
+    conflict = False
+    error_note = ''
+    merged = dropped = missing = None
+    rc = 0
+    limit_new = MAX_NEW if MAX_NEW > 0 else TARGET
     try:
         for mid in uniq:
-            if len(have) + n >= TARGET:
+            if partition_mode:
+                if limit_new and n >= limit_new:
+                    break
+            elif len(have) + n >= TARGET:
                 break
-            if get(f'https://{REG}.api.riotgames.com/tft/match/v1/matches/{mid}',
-                   os.path.join(DONE, mid + '.json')):
-                n += 1
-            if n % 100 == 0:
+            if partition_mode:
+                d = get(f'https://{REG}.api.riotgames.com/tft/match/v1/matches/{mid}', None, save=False)
+                if not d:
+                    continue
+                try:
+                    res = rp.write_match(RAW, part_dt, part_hour, d)
+                except rp.PartitionValidationError as e:
+                    why = str(e)
+                    rejected[why] = rejected.get(why, 0) + 1
+                    print('PARTITION_REJECT', mid, why, flush=True)
+                    continue
+                except rp.PartitionConflictError as e:
+                    conflict = True
+                    error_note = str(e)
+                    print('PARTITION_CONFLICT', e, flush=True)
+                    break
+                if res['status'] == 'written':
+                    n += 1
+                    written += 1
+                else:
+                    skipped += 1
+            else:
+                if get(f'https://{REG}.api.riotgames.com/tft/match/v1/matches/{mid}',
+                       os.path.join(DONE, mid + '.json')):
+                    n += 1
+            if n and n % 100 == 0:
                 print('fetched', n, 'total', len(have) + n, flush=True)
-            if n and n % 400 == 0:
-                merge()
+            if (not partition_mode) and n and n % 400 == 0:
+                _merge_with_lock()
     except Exception as e:
         print('FETCH_ABORT', type(e).__name__, str(e)[:80], flush=True)
+        if partition_mode:
+            error_note = '%s: %s' % (type(e).__name__, str(e)[:80])
     finally:
-        merged, dropped, missing = merge()
+        if partition_mode:
+            if conflict or error_note:
+                rc = 4 if conflict else 1
+                try:
+                    rp.mark_failed(RAW, part_dt, part_hour, error_note or 'partition_conflict')
+                except Exception as e:
+                    print('MARK_FAILED_ERR', type(e).__name__, str(e)[:60], flush=True)
+            else:
+                try:
+                    man = rp.seal_partition(RAW, part_dt, part_hour, status='sealed',
+                                            rejected=rejected, skipped_existing=skipped,
+                                            started_at=started_at)
+                    c = man.get('counts') or {}
+                    print('PARTITION_SEALED files=%s written=%s skipped=%s rejected=%s'
+                          % (c.get('files', 0), c.get('written', 0), c.get('skipped_existing', 0),
+                             sum((rejected or {}).values())), flush=True)
+                    rc = 0
+                except Exception as e:
+                    rc = 1
+                    error_note = '%s: %s' % (type(e).__name__, str(e)[:80])
+                    print('PARTITION_SEAL_FAIL', error_note, flush=True)
+                    try:
+                        rp.mark_failed(RAW, part_dt, part_hour, error_note)
+                    except Exception:
+                        pass
+        else:
+            merged, dropped, missing = _merge_with_lock()
         try:
             rec = {'run_start': START, 'players': len(set(puuids)), 'candidates': len(uniq),
-                   'fetched': n, 'requests': REQ['n'], 'merged': merged, 'dropped': dropped,
-                   'missing': missing, 'target': TARGET, 'snowball': SNOW, 'refresh': REFRESH,
-                   'cache_dir': os.path.relpath(cdir, ROOT), 'run_tag': run_tag(),
+                   'fetched': n, 'requests': REQ['n'], 'target': TARGET, 'snowball': SNOW,
+                   'refresh': REFRESH, 'cache_dir': os.path.relpath(cdir, ROOT),
+                   'run_tag': run_tag(),
                    'finished_at': datetime.datetime.now().astimezone().isoformat(timespec='seconds')}
+            if partition_mode:
+                rec.update({'mode': 'partition', 'partition_dt': part_dt, 'partition_hour': part_hour,
+                            'written': written, 'skipped_existing': skipped,
+                            'rejected': rejected, 'conflict': conflict,
+                            'sealed': rc == 0, 'error': error_note})
+            else:
+                rec.update({'merged': merged, 'dropped': dropped, 'missing': missing})
             with open(os.path.join(ROOT, 'state', 'collect_runs.jsonl'), 'a', encoding='utf-8') as f:
                 f.write(json.dumps(rec, ensure_ascii=False) + '\n')
             print('RUN_LOG', json.dumps(rec, ensure_ascii=False), flush=True)
         except Exception as e:
             print('RUN_LOG_ERR', type(e).__name__, str(e)[:60], flush=True)
-    return 0
+    return rc if partition_mode else 0
 
 
 if __name__ == '__main__':

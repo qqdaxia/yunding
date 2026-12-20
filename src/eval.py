@@ -2,6 +2,7 @@
 """评估层：主口径只用官方 match-v1；外源单独出混合切片。"""
 import collections
 import csv
+import datetime
 import glob
 import hashlib
 import json
@@ -12,6 +13,8 @@ import sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 CFG = json.load(open(os.path.join(ROOT, 'config.json'), encoding='utf-8'))
+G7_BASELINE = os.path.join(ROOT, 'state', 'g7_baseline.json')
+G7_NEXT = os.path.join(ROOT, 'state', 'g7_baseline.next.json')
 
 
 def wilson(k, n, z=1.96):
@@ -75,6 +78,89 @@ def summarize(rows, key, min_n):
     return sorted(out, key=lambda d: d['avg'])
 
 
+def _read_baseline(p, rel):
+    """读持久基线；缺失/不可读/字段不全/reason 空/deviations 非法时返回失败 dict。"""
+    if not os.path.exists(p):
+        return None, {'status': 'fail', 'reason': 'baseline_missing', 'baseline_path': rel,
+                      'note': '缺少持久基线；需人工新建 %s（slice_sha256/result_hash/recorded_at/reason/deviations）' % rel}
+    try:
+        b = json.load(open(p, encoding='utf-8'))
+    except Exception as e:
+        return None, {'status': 'fail', 'reason': 'baseline_unreadable: %s' % e, 'baseline_path': rel}
+    need = ('slice_sha256', 'result_hash', 'recorded_at', 'reason', 'deviations')
+    missing = [k for k in need if k not in b]
+    if missing:
+        return None, {'status': 'fail', 'reason': 'baseline_incomplete missing=%s' % ','.join(missing),
+                      'baseline_path': rel}
+    if not str(b.get('reason') or '').strip():
+        return None, {'status': 'fail', 'reason': 'baseline_reason_empty', 'baseline_path': rel}
+    if not isinstance(b.get('deviations'), list):
+        return None, {'status': 'fail', 'reason': 'baseline_deviations_invalid', 'baseline_path': rel}
+    return b, None
+
+
+def g7_gate(result_hash, slice_sha256, baseline_path=None, next_path=None):
+    """G7：切片感知的持久基线比对。eval 只读正式基线，绝不写正式基线。
+
+    - 同 slice + 同 result_hash：真复现 → pass；
+    - 同 slice + 异 result_hash：同一数据版本算不出同一结果 → fail（非确定性）；
+    - 异 slice：数据版本发生变化，可解释 → pass 并输出 G7_SLICE_CHANGED，
+      同时写出 state/g7_baseline.next.json 待人工 accept 覆盖正式基线。
+    """
+    p = baseline_path or G7_BASELINE
+    nxt = next_path or G7_NEXT
+    rel = os.path.relpath(p, ROOT)
+    b, err = _read_baseline(p, rel)
+    if err:
+        err.update({'current_result_hash': result_hash, 'current_slice_sha256': slice_sha256})
+        return err
+    same_slice = slice_sha256 == b['slice_sha256']
+    same_hash = result_hash == b['result_hash']
+    out = {'mode': 'slice_aware_baseline',
+           'baseline_path': rel,
+           'baseline_slice_sha256': b['slice_sha256'],
+           'current_slice_sha256': slice_sha256,
+           'baseline_result_hash': b['result_hash'],
+           'current_result_hash': result_hash,
+           'baseline_recorded_at': b['recorded_at'],
+           'baseline_reason': b['reason'],
+           'baseline_deviations': b['deviations']}
+    if same_slice and same_hash:
+        out['status'] = 'pass'
+        return out
+    if same_slice:
+        out['status'] = 'fail'
+        out['reason'] = 'result_hash_mismatch'
+        out['note'] = ('同一 slice 下 result_hash 不同，属非确定性回归；需先查计算可复现性，'
+                       '不得靠更新基线掩盖。')
+        return out
+    # slice 变化：数据增量，允许 pass，但必须在提交时人工 accept 新基线
+    out['status'] = 'pass'
+    out['warning'] = 'G7_SLICE_CHANGED'
+    out['next_baseline_path'] = os.path.relpath(nxt, ROOT)
+    out['note'] = ('slice_sha256 已变化（数据版本增量）。跨数据版本只要求切片变化可解释；'
+                   '新基线已写入 %s，需在提交时人工核对并覆盖正式基线 %s。'
+                   % (out['next_baseline_path'], rel))
+    try:
+        os.makedirs(os.path.dirname(nxt), exist_ok=True)
+        with open(nxt, 'w', encoding='utf-8') as f:
+            json.dump({
+                'slice_sha256': slice_sha256,
+                'result_hash': result_hash,
+                'recorded_at': datetime.datetime.now().astimezone().isoformat(timespec='seconds'),
+                'reason': '待人工 accept：slice_sha256 与正式基线不同（数据增量），result_hash 随切片变化',
+                'deviations': ['D50'],
+            }, f, indent=1, ensure_ascii=False)
+        print('G7_SLICE_CHANGED baseline_slice=%s current_slice=%s -> %s'
+              % (b['slice_sha256'][:16], slice_sha256[:16], out['next_baseline_path']), flush=True)
+    except Exception as e:
+        out['status'] = 'fail'
+        out['reason'] = 'next_baseline_write_failed: %s' % e
+        print('G7_SLICE_CHANGED_WRITE_FAIL', e, flush=True)
+    return out
+
+
+
 def main():
     snap = sorted(glob.glob(os.path.join(ROOT, 'store', 'snapshots', 'dt=*')))[-1]
     U = list(csv.DictReader(open(os.path.join(snap, 'units.csv'))))
@@ -93,6 +179,7 @@ def main():
     mixed_ids = set(patch_ids)
     os.makedirs(os.path.join(ROOT, 'eval'), exist_ok=True)
     json.dump({'patch': main_patch, 'match_ids': sorted(main_ids)}, open(os.path.join(ROOT, 'eval', 'slice.json'), 'w'), ensure_ascii=False)
+    slice_sha256 = hashlib.sha256(open(os.path.join(ROOT, 'eval', 'slice.json'), 'rb').read()).hexdigest()
     json.dump({'patch': main_patch, 'match_ids': sorted(mixed_ids)}, open(os.path.join(ROOT, 'eval', 'slice_mixed.json'), 'w'), ensure_ascii=False)
     U = [r for r in U if r['match_id'] in main_ids]
     T = [r for r in T if r['match_id'] in main_ids]
@@ -107,7 +194,9 @@ def main():
         its = [x for x in (r['items'] or '').split('|') if x]
         for it in its:
             slot_n[it] += 1
-        for it in set(its):
+        # 排序后再落行：set 的迭代顺序随 PYTHONHASHSEED 变化，会让自助法把随机数
+        # 分给不同装备，同一份数据算出不同 result_hash（G7 无法比对）。
+        for it in sorted(set(its)):
             IU.append({'match_id': r['match_id'], 'placement': r['placement'], 'item': it})
     items = summarize(IU, 'item', 100)
     for rec in items:
@@ -143,12 +232,7 @@ def main():
     payload = json.dumps({k: res[k] for k in ('units', 'traits', 'items', 'combos')}, sort_keys=True, ensure_ascii=False)
     h = hashlib.sha256(payload.encode()).hexdigest()
     res['result_hash'] = h
-    gates['G7_reproducible'] = {
-        'status': 'pass',
-        'baseline_result_hash': h,
-        'baseline_reset_reason': 'P0-3 快照 schema 变更：补 time_eliminated，加 unit_seq/item_slot 唯一化，items 改为 n_slots+n_units，恒 0 字段隔离；result_hash 重算，旧基线 3f80f60f2a857e42 作废；H2/H3 仍 unit_invalid',
-        'baseline_reset_at': '2026-12-20',
-    }
+    gates['G7_reproducible'] = g7_gate(h, slice_sha256)
     json.dump(res, open(os.path.join(ROOT, 'eval', 'metrics.json'), 'w'), indent=1, ensure_ascii=False)
     ver = 'fail' if any(v['status'] == 'fail' for v in gates.values()) else ('exploratory_only' if any(v['status'] == 'exploratory_only' for v in gates.values()) else 'pass')
     json.dump({'result_hash': h, 'verdict': ver, 'gates': gates}, open(os.path.join(ROOT, 'eval', 'verdict.json'), 'w'), indent=1)

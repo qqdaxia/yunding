@@ -4,6 +4,9 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import raw_partition as rp  # noqa: E402
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 RAW = os.path.join(ROOT, 'raw')
 
@@ -37,6 +40,16 @@ def verify(dak, off):
 
 
 def main():
+    lock = rp.FileLock(rp.merge_lock_path(os.path.join(ROOT, 'state')), wait_sec=0, role='merge_riot_backfill')
+    try:
+        return _main_locked(lock)
+    except rp.LockBusyError as e:
+        print('MERGE_LOCK_BUSY %s' % e, flush=True)
+        return 3
+
+
+def _main_locked(lock):
+  with lock:
     mp = os.path.join(RAW, 'matches.json')
     ms = json.load(open(mp))
     chosen = {}
@@ -85,7 +98,8 @@ def main():
     print('MERGE', json.dumps(out, ensure_ascii=False), flush=True)
     if conflicts:
         print('conflict first', conflicts[:3], flush=True)
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

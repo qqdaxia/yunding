@@ -5,6 +5,9 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import raw_partition as rp  # noqa: E402
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 RAW = os.path.join(ROOT, 'raw')
 
@@ -31,6 +34,16 @@ def ok(d):
 
 
 def main():
+    lock = rp.FileLock(rp.merge_lock_path(os.path.join(ROOT, 'state')), wait_sec=0, role='import_dakgg')
+    try:
+        return _main_locked(lock)
+    except rp.LockBusyError as e:
+        print('MERGE_LOCK_BUSY %s' % e, flush=True)
+        return 3
+
+
+def _main_locked(lock):
+  with lock:
     src = sys.argv[1]
     path = os.path.join(RAW, 'matches.json')
     chosen = {}
@@ -79,7 +92,8 @@ def main():
     out = dict(stats, old=old_n, corpus=len(ms), dakgg_remaining=len(dakgg_ids))
     json.dump(out, open(os.path.join(ROOT, 'state', 'import_dakgg.json'), 'w'), ensure_ascii=False, indent=1)
     print('IMPORT', json.dumps(out, ensure_ascii=False), flush=True)
+    return 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())
