@@ -6,3 +6,4 @@
 - 2026-12-20 | CST 单一口径 / T0–T3 冻结 / D46 三态 / D47 D48 / v2 字段对照 | manifest 245 文件 2f278cefd63d | commit a717e3d
 - 2026-12-20 | D47 费用溯源落地、L1P 装备配对 K=545 / CR0 301 / 自助 189、D49 预注册口径更正 | manifest 247 文件 08ca9d10a535 | commit c228f88
 - 2026-12-20 | gate_met 生成器复现性修复、lineups 与强度解耦、guide 小样本 ※ 标注、Aurora 标签降级、portal 白名单四类 | manifest 247 文件 336eebbfd72c | commit 1373861
+- 2026-12-20 | T1/T2/T3 命名残留清零、comp_strength 的 tier 改 sample_group、decision_guide 六种标签、数字白名单扫描扩到三页 | manifest 247 文件 711f82edfb06 | commit 3897530
