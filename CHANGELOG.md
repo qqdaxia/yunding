@@ -8,3 +8,4 @@
 - 2026-12-20 | gate_met 生成器复现性修复、lineups 与强度解耦、guide 小样本 ※ 标注、Aurora 标签降级、portal 白名单四类 | manifest 247 文件 336eebbfd72c | commit 1373861
 - 2026-12-20 | T1/T2/T3 命名残留清零、comp_strength 的 tier 改 sample_group、decision_guide 六种标签、数字白名单扫描扩到三页 | manifest 247 文件 711f82edfb06 | commit 3897530
 - 2026-12-20 | 真实日更采集 +481 局，语料 11,945 / 19.2 主口径 7,970；分区并行采集与合并租约落地；G7 切片感知基线与 D50；补丁日切换手册 | manifest 251 文件 2847698b17a2 | commit 49cc5bb
+- 2026-12-21 | 手动恢复日更：合并 hour=20 分区 +89 局，语料 12,034 / 19.2 主口径 8,059；H1 -0.8329 [-0.9284,-0.7366]，处理臂 5,603；AUDIT_PASS/RELEASE_OK，manifest 251 | manifest 251 文件 98f08ee60c85 | commit cc462c4
