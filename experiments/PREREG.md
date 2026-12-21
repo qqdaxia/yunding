@@ -52,6 +52,8 @@
 - 生效范围：只在下一完整 patch（19.3 及以后）判定；禁止在 19.2 数据上事后宣称 H3b 通过。
 - 试验数：`registry.csv` 行数即 N（现 N=5）。
 
+> 实现：`src/hypotheses_b.py`（H3b 暴露定义写死；默认 `H_B_NOT_ACTIVE`，仅 `--allow-patch --patch 19.3+` 才计算；6 个单元测试 `tests/test_hypotheses_b.py`）。
+
 ## L1P 预注册（2026-12-20，装备配对检验 / 第三件互换）
 
 > 本族回答 `state/item_priority_vs_data.md` §6 留的"下一轮 L1"：同棋子、同星级、共享两件固定、第三件不同，比较平均名次。

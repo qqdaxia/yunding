@@ -13,3 +13,4 @@
 - 2026-12-21 | 模型 v2 换 12-20 快照复跑：8,059 局，M1 MAE 0.9834、AUC 0.9304，指标漂移小于 0.0021 | manifest 251 文件 32f254cdfb8e | commit efac35f
 - 2026-12-21 | run_all 增加 --offline：无网络/无 key 时跳过 8 个外网步骤，实测 RUN_OK、RELEASE_OK、8,059 局 | manifest 251 文件 6ab6ee4551c6 | commit 72fa69a
 - 2026-12-21 | 新增 PAGE_CHECK：index/collect/quality/portal 的主口径必须等于 verdict 切片（8,059），已接入 run_all，4 个用例通过 | manifest 252 文件 9823753a994d | commit 629fd81
+- 2026-12-21 | H2b/H3b runner 落地：暴露定义写死、默认 NOT_ACTIVE，仅 19.3+ 可算；6 个用例通过，manifest 253 | manifest 253 文件 7432576b199b | commit 9159e96
