@@ -15,6 +15,12 @@
 - **JJC 19.19.3**（S20）：棋子 94 可购名 / 115 cid，羁绊 49，装备 172，官方阵容 44，强化 364；推荐层 F0–F3 为可行性分组（44 = 34 在编 + 10 移出；F0 1 / F1 12 / F2 14 / F3 7），不是强度排序，判定上限 provisional / MECHANISM_ONLY。
 - 偏差登记 33 条，见 `DEVIATIONS.md`。
 
+## 无网络 / 无 key 时
+
+    ./run_all.sh --offline     # 或 OFFLINE=1 ./run_all.sh
+
+跳过 `fetch`、`quick_official`、`ingest_wiki`、`dim_tft`、`jjc_source_check`、`jjc_lineup_check`、`dataj_check`、`build_tft_lineup_model --refresh` 这些需要外网的步骤，只打印 `SKIP_OFFLINE <step>`；其余步骤用现有 raw、官方缓存和维表照常重建、出页、跑 `audit` 与 `release_check`。quick 页会按缓存日期显示过期横幅，不会把旧数据当新数据。
+
 ## 目录结构
 
 ```text

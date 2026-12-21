@@ -11,3 +11,4 @@
 - 2026-12-21 | 手动恢复日更：合并 hour=20 分区 +89 局，语料 12,034 / 19.2 主口径 8,059；H1 -0.8329 [-0.9284,-0.7366]，处理臂 5,603；AUDIT_PASS/RELEASE_OK，manifest 251 | manifest 251 文件 98f08ee60c85 | commit cc462c4
 - 2026-12-21 | 登记 D51：H1 样本门实测按两臂较小值，19.2 不追溯；预登记 H1b（总样本 5600 + 每臂 1680） | manifest 251 文件 177256ef1b5a | commit d54e2ad
 - 2026-12-21 | 模型 v2 换 12-20 快照复跑：8,059 局，M1 MAE 0.9834、AUC 0.9304，指标漂移小于 0.0021 | manifest 251 文件 32f254cdfb8e | commit efac35f
+- 2026-12-21 | run_all 增加 --offline：无网络/无 key 时跳过 8 个外网步骤，实测 RUN_OK、RELEASE_OK、8,059 局 | manifest 251 文件 6ab6ee4551c6 | commit 72fa69a
