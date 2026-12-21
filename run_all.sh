@@ -53,6 +53,7 @@ python3 src/collect_report.py
 python3 src/link_jjc.py
 python3 src/jjc_v0_page.py
 python3 src/portal.py
+python3 src/page_check.py
 python3 src/ledger.py
 python3 src/manifest.py
 python3 src/audit.py
