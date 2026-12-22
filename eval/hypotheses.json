@@ -1,32 +1,32 @@
 {
  "H1": {
-  "n_a": 2456,
-  "n_b": 8027,
-  "n_matches_a": 2370,
-  "n_matches_b": 5603,
-  "delta": -0.8329,
+  "n_a": 2515,
+  "n_b": 8166,
+  "n_matches_a": 2427,
+  "n_matches_b": 5700,
+  "delta": -0.8284,
   "ci": [
-   -0.9284,
-   -0.7366
+   -0.9239,
+   -0.7317
   ],
-  "avg_a": 3.2614,
-  "avg_b": 4.0943,
+  "avg_a": 3.2664,
+  "avg_b": 4.0948,
   "gate_met": false,
   "unit": "player-match",
   "verdict": "exploratory_only"
  },
  "H2": {
-  "n_a": 64096,
-  "n_b": 32121,
-  "n_matches_a": 8059,
-  "n_matches_b": 8024,
-  "delta": -0.1024,
+  "n_a": 65263,
+  "n_b": 32732,
+  "n_matches_a": 8206,
+  "n_matches_b": 8169,
+  "delta": -0.103,
   "ci": [
-   -0.1187,
-   -0.085
+   -0.12,
+   -0.0859
   ],
-  "avg_a": 4.486,
-  "avg_b": 4.5884,
+  "avg_a": 4.4859,
+  "avg_b": 4.5889,
   "gate_met": false,
   "gate_met_published_record": true,
   "gate_met_note": "发布时按棋子行聚合记为 true；按 D41 撤为 unit_invalid，gate_met 置 false；点估计与 CI 未改",
@@ -34,17 +34,17 @@
   "verdict": "unit_invalid"
  },
  "H3": {
-  "n_a": 36593,
-  "n_b": 15734,
-  "n_matches_a": 8049,
-  "n_matches_b": 7266,
-  "delta": -0.9296,
+  "n_a": 37223,
+  "n_b": 16035,
+  "n_matches_a": 8196,
+  "n_matches_b": 7401,
+  "delta": -0.9368,
   "ci": [
-   -0.9672,
-   -0.8932
+   -0.9746,
+   -0.8982
   ],
-  "avg_a": 4.4022,
-  "avg_b": 5.3318,
+  "avg_a": 4.4002,
+  "avg_b": 5.337,
   "gate_met": false,
   "gate_met_published_record": true,
   "gate_met_note": "发布时按棋子行聚合记为 true；按 D42 撤为 unit_invalid，gate_met 置 false；点估计与 CI 未改",
@@ -52,9 +52,9 @@
   "verdict": "unit_invalid"
  },
  "meta": {
-  "slice_sha256": "4e06bafa7f46a494b6f2d0a08e5964f8dc5c90a042ac07c0e19933847d1b8d93",
-  "slice_matches": 8059,
-  "snapshot": "dt=2026-12-20",
-  "result_hash": "f88411bbac315aef81a25a7ade8779842da9a6155939546029ba741ebb1de99a"
+  "slice_sha256": "85483566f6d71520df06cf330d9182e6f4151713205fbfe146cc5eab28ac853e",
+  "slice_matches": 8206,
+  "snapshot": "dt=2026-12-23",
+  "result_hash": "54497ae19a3f913e15c7b860fa19ca4fb1a503b9bf6cc122d4e49098cb4f847a"
  }
 }

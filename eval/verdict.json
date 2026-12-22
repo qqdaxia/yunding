@@ -1,17 +1,17 @@
 {
- "result_hash": "f88411bbac315aef81a25a7ade8779842da9a6155939546029ba741ebb1de99a",
+ "result_hash": "54497ae19a3f913e15c7b860fa19ca4fb1a503b9bf6cc122d4e49098cb4f847a",
  "verdict": "exploratory_only",
  "gates": {
   "G0_single_patch": {
    "patch": "19.2",
-   "n_in_slice": 8059,
+   "n_in_slice": 8206,
    "excluded_other_patch": 3975,
    "excluded_external": 0,
    "attribution": "inferred_by_game_datetime",
    "status": "pass"
   },
   "G2_sample": {
-   "n_matches": 8059,
+   "n_matches": 8206,
    "need": 5600,
    "status": "pass"
   },
@@ -23,12 +23,12 @@
   "G7_reproducible": {
    "mode": "slice_aware_baseline",
    "baseline_path": "state/g7_baseline.json",
-   "baseline_slice_sha256": "4e06bafa7f46a494b6f2d0a08e5964f8dc5c90a042ac07c0e19933847d1b8d93",
-   "current_slice_sha256": "4e06bafa7f46a494b6f2d0a08e5964f8dc5c90a042ac07c0e19933847d1b8d93",
-   "baseline_result_hash": "f88411bbac315aef81a25a7ade8779842da9a6155939546029ba741ebb1de99a",
-   "current_result_hash": "f88411bbac315aef81a25a7ade8779842da9a6155939546029ba741ebb1de99a",
-   "baseline_recorded_at": "2026-12-21T00:14:38+08:00",
-   "baseline_reason": "raw 12,034 / 19.2 \u4e3b\u53e3\u5f84 8,059\uff08\u5408\u5e76 hour=20 \u5206\u533a 89 \u5c40\uff0cD50 \u5207\u7247\u611f\u77e5\u57fa\u7ebf\uff09",
+   "baseline_slice_sha256": "85483566f6d71520df06cf330d9182e6f4151713205fbfe146cc5eab28ac853e",
+   "current_slice_sha256": "85483566f6d71520df06cf330d9182e6f4151713205fbfe146cc5eab28ac853e",
+   "baseline_result_hash": "54497ae19a3f913e15c7b860fa19ca4fb1a503b9bf6cc122d4e49098cb4f847a",
+   "current_result_hash": "54497ae19a3f913e15c7b860fa19ca4fb1a503b9bf6cc122d4e49098cb4f847a",
+   "baseline_recorded_at": "2026-12-23T02:00:00+08:00",
+   "baseline_reason": "raw 12,181 / 19.2 \u4e3b\u53e3\u5f84 8,206\uff0812-23 hour=01 \u5206\u533a\u5e76\u5165 147 \u5c40\uff0c\u6570\u636e\u589e\u91cf\u5bfc\u81f4 slice \u53d8\u5316\uff0cD50 \u5207\u7247\u611f\u77e5\u57fa\u7ebf\u663e\u5f0f accept\uff09",
    "baseline_deviations": [
     "D50"
    ],

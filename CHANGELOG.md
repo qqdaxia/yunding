@@ -15,3 +15,4 @@
 - 2026-12-21 | 新增 PAGE_CHECK：index/collect/quality/portal 的主口径必须等于 verdict 切片（8,059），已接入 run_all，4 个用例通过 | manifest 252 文件 9823753a994d | commit 629fd81
 - 2026-12-21 | H2b/H3b runner 落地：暴露定义写死、默认 NOT_ACTIVE，仅 19.3+ 可算；6 个用例通过，manifest 253 | manifest 253 文件 7432576b199b | commit 9159e96
 - 2026-12-22 | 登记 D52（LK-01：M1 终局态回溯泄漏）并将 M1 判级改为 MECHANISM_ONLY；model_v2 报告主口径同步 8,059（模型样本 6,468 与数值未改） | manifest 253 文件 a2cdd06b38b3 | commit 286c554
+- 2026-12-23 | 12-23 日更：hour=01 分区 147 局并入，raw 12,181 / 19.2 8,206 | manifest 260 文件 34262aa88cbc | commit 00dc925
