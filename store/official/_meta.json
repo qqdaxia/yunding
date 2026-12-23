@@ -1,7 +1,7 @@
 {
  "date": "2026-12-19",
  "version": "19.2.6144448",
- "fetched_at": "2026-12-21T00:17:49",
+ "fetched_at": "2026-12-24T00:45:37",
  "files": {
   "tft_hero_rank": {
    "error": "empty",
@@ -34,11 +34,11 @@
   "tft_recent_versions": {
    "bytes": 501,
    "rows": 5,
-   "sha256": "5c4bd784ecd1df0f"
+   "sha256": "9fede7bff60c0bc1"
   }
  },
- "tier_overview_rows": 3,
- "tier_date": "2026-12-20",
+ "tier_overview_rows": 1,
+ "tier_date": "2026-12-23",
  "empty_alias": [
   "tft_hero_rank",
   "tft_trait_rank",

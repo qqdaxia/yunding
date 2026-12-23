@@ -97,8 +97,32 @@ def dir_ids(path):
     return out
 
 
+def partition_records(raw_root=None):
+    """第三只读源：raw/incremental 下已封口分区（与 merge_incremental 同口径）。
+
+    open 分区跳过（未封口，不在基线里）；failed/corrupt 或校验失败直接 fail-closed。
+    """
+    root = raw_root or RAW
+    records, sealed = [], 0
+    for part in rp.discover_partitions(root):
+        if part['status'] == 'open':
+            continue
+        if part['status'] == 'failed':
+            raise SystemExit('MERGE_PARTITION_FAILED %s %s' % (part['rel'], part.get('reason', '')))
+        if part['status'] == 'corrupt':
+            raise SystemExit('MERGE_PARTITION_CORRUPT %s %s' % (part['rel'], part.get('reason', '')))
+        try:
+            recs = rp.verify_partition(part)
+        except rp.PartitionError as e:
+            raise SystemExit('MERGE_PARTITION_VERIFY_FAIL %s: %s' % (part['rel'], e))
+        records.extend(recs)
+        sealed += 1
+    return records, sealed
+
+
 def merge(matches_dir=None, riot_dir=None, out_path=None, allow_shrink=None):
-    """两份 raw 目录的显式并集，规范化 id 去重，官方优先；落盘前做只增不减守卫。"""
+    """三源显式并集（raw/matches、raw/matches_riot、已封口 incremental 分区），
+    规范化 id 去重，官方优先；落盘前做只增不减守卫。"""
     matches_dir = matches_dir or DONE
     riot_dir = riot_dir or RIOT
     out_path = out_path or os.path.join(RAW, 'matches.json')
@@ -126,20 +150,32 @@ def merge(matches_dir=None, riot_dir=None, out_path=None, allow_shrink=None):
             if prev is None or (is_official(d) and not is_official(prev)):
                 chosen[rid] = d
 
+    # 第三只读源：已封口增量分区（主 raw 里相当一部分对局只在这里，不能当丢失）
+    incr_root = os.path.dirname(os.path.abspath(out_path))
+    part_recs, sealed = partition_records(incr_root)
+    for d in part_recs:
+        rid = rec_id(d)
+        if not rid:
+            continue
+        prev = chosen.get(rid)
+        if prev is None or (is_official(d) and not is_official(prev)):
+            chosen[rid] = d
+
     baseline = corpus_ids(out_path)
     backfill = dir_ids(riot_dir)
     missing = sorted(baseline - set(chosen))
     backfill_missing = sorted(backfill - set(chosen))
     if (missing or backfill_missing) and not allow_shrink:
         raise SystemExit('MERGE_GUARD_FAIL baseline_missing=%d backfill_missing=%d first=%s'
+                         '（检查 raw/matches、raw/matches_riot 与 raw/incremental 已封口分区是否都被纳入）'
                          % (len(missing), len(backfill_missing), (missing or backfill_missing)[:3]))
 
     tmp = out_path + '.tmp'
     with open(tmp, 'w') as f:
         json.dump(list(chosen.values()), f)
     os.replace(tmp, out_path)  # 原子替换，管线不会读到半截文件
-    print('MERGED total=%d dropped=%d baseline=%d missing=%d backfill=%d/%d'
-          % (len(chosen), dropped, len(baseline), len(missing), len(backfill) - len(backfill_missing), len(backfill)),
+    print('MERGED total=%d dropped=%d baseline=%d missing=%d backfill=%d/%d partitions=%d'
+          % (len(chosen), dropped, len(baseline), len(missing), len(backfill) - len(backfill_missing), len(backfill), sealed),
           flush=True)
     return len(chosen), dropped, len(missing)
 

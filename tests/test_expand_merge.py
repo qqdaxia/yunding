@@ -21,6 +21,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'src'))
 
 import expand  # noqa: E402
+import raw_partition as rp  # noqa: E402
 
 
 def rec(rid, queue=1100, setn=19, players=8):
@@ -113,6 +114,83 @@ class TestMergeUnion(unittest.TestCase):
         self.assertEqual(missing, 0)
         self.assertEqual(len(json.load(open(self.out))), 1)
         self.assertEqual(json.load(open(self.out))[0]['metadata']['match_id'], 'KR_7')
+
+
+class TestMergePartitionSource(unittest.TestCase):
+    """第三只读源回归（2026-12-24）：主 raw 里只存在于已封口分区的对局不得被判丢失。"""
+
+    def setUp(self):
+        self.td = tempfile.TemporaryDirectory()
+        self.root = self.td.name
+        self.m = os.path.join(self.root, 'matches')
+        self.r = os.path.join(self.root, 'matches_riot')
+        self.out = os.path.join(self.root, 'matches.json')
+        os.makedirs(self.m)
+        os.makedirs(self.r)
+
+    def tearDown(self):
+        self.td.cleanup()
+
+    def _partition(self, dt, hour):
+        return os.path.join(self.root, 'incremental', 'dt=' + dt, 'hour=' + hour)
+
+    def test_sealed_partition_only_id_kept_without_guard(self):
+        dump(os.path.join(self.m, 'KR_1.json'), rec(1))
+        pdir = self._partition('2026-12-23', '02')
+        dump(os.path.join(pdir, '42.json'), rec(42))
+        rp.seal_partition(self.root, '2026-12-23', '02')
+        dump(self.out, [rec(1), rec(42)])                    # 42 只存在于已封口分区
+
+        total, dropped, missing = expand.merge(self.m, self.r, self.out, allow_shrink=False)
+
+        self.assertEqual(total, 2)
+        self.assertEqual(dropped, 0)
+        self.assertEqual(missing, 0)
+        self.assertEqual(ids_of(self.out), {'1', '42'})
+
+    def test_open_partition_skipped(self):
+        pdir = self._partition('2026-12-23', '05')           # 无 _SUCCESS = open，不并入也不报错
+        dump(os.path.join(pdir, '8.json'), rec(8))
+        dump(self.out, [])
+
+        total, _, missing = expand.merge(self.m, self.r, self.out, allow_shrink=False)
+
+        self.assertEqual(total, 0)
+        self.assertEqual(missing, 0)
+        self.assertEqual(ids_of(self.out), set())
+
+    def test_failed_partition_fails_closed(self):
+        pdir = self._partition('2026-12-23', '03')
+        os.makedirs(pdir)
+        with open(os.path.join(pdir, '_FAILED'), 'w') as f:
+            f.write('boom')
+        dump(self.out, [])
+        before = read_bytes(self.out)
+
+        with self.assertRaises(SystemExit) as cm:
+            expand.merge(self.m, self.r, self.out, allow_shrink=False)
+        self.assertIn('MERGE_PARTITION_FAILED', str(cm.exception))
+        self.assertEqual(read_bytes(self.out), before)
+
+    def test_corrupt_partition_fails_closed(self):
+        pdir = self._partition('2026-12-23', '04')
+        os.makedirs(pdir)
+        dump(os.path.join(pdir, '_SUCCESS'), {'schema_version': 1})  # 缺 _manifest.json
+        dump(self.out, [])
+        before = read_bytes(self.out)
+
+        with self.assertRaises(SystemExit) as cm:
+            expand.merge(self.m, self.r, self.out, allow_shrink=False)
+        self.assertIn('MERGE_PARTITION_CORRUPT', str(cm.exception))
+        self.assertEqual(read_bytes(self.out), before)
+
+    def test_guard_message_mentions_three_sources(self):
+        dump(self.out, [rec(99)])
+        with self.assertRaises(SystemExit) as cm:
+            expand.merge(self.m, self.r, self.out, allow_shrink=False)
+        msg = str(cm.exception)
+        self.assertIn('MERGE_GUARD_FAIL', msg)
+        self.assertIn('raw/incremental', msg)
 
 
 class TestCacheIsolation(unittest.TestCase):
