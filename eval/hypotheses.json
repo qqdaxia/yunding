@@ -1,32 +1,32 @@
 {
  "H1": {
-  "n_a": 2892,
-  "n_b": 9245,
-  "n_matches_a": 2788,
-  "n_matches_b": 6452,
-  "delta": -0.8512,
+  "n_a": 2914,
+  "n_b": 9295,
+  "n_matches_a": 2810,
+  "n_matches_b": 6485,
+  "delta": -0.8528,
   "ci": [
-   -0.9351,
-   -0.7639
+   -0.9393,
+   -0.7648
   ],
-  "avg_a": 3.2611,
-  "avg_b": 4.1123,
+  "avg_a": 3.2612,
+  "avg_b": 4.1139,
   "gate_met": false,
   "unit": "player-match",
   "verdict": "exploratory_only"
  },
  "H2": {
-  "n_a": 73424,
-  "n_b": 36740,
-  "n_matches_a": 9230,
-  "n_matches_b": 9190,
-  "delta": -0.0991,
+  "n_a": 73870,
+  "n_b": 36962,
+  "n_matches_a": 9286,
+  "n_matches_b": 9246,
+  "delta": -0.0993,
   "ci": [
-   -0.1167,
-   -0.0824
+   -0.1169,
+   -0.083
   ],
   "avg_a": 4.4864,
-  "avg_b": 4.5855,
+  "avg_b": 4.5857,
   "gate_met": false,
   "gate_met_published_record": true,
   "gate_met_note": "发布时按棋子行聚合记为 true；按 D41 撤为 unit_invalid，gate_met 置 false；点估计与 CI 未改",
@@ -34,17 +34,17 @@
   "verdict": "unit_invalid"
  },
  "H3": {
-  "n_a": 41713,
-  "n_b": 17918,
-  "n_matches_a": 9219,
-  "n_matches_b": 8308,
-  "delta": -0.9478,
+  "n_a": 41967,
+  "n_b": 18017,
+  "n_matches_a": 9275,
+  "n_matches_b": 8355,
+  "delta": -0.9488,
   "ci": [
-   -0.983,
-   -0.9131
+   -0.9852,
+   -0.9138
   ],
-  "avg_a": 4.4075,
-  "avg_b": 5.3553,
+  "avg_a": 4.4074,
+  "avg_b": 5.3563,
   "gate_met": false,
   "gate_met_published_record": true,
   "gate_met_note": "发布时按棋子行聚合记为 true；按 D42 撤为 unit_invalid，gate_met 置 false；点估计与 CI 未改",
@@ -52,9 +52,9 @@
   "verdict": "unit_invalid"
  },
  "meta": {
-  "slice_sha256": "ddef3fe3e789232832a47adf686cd49a5a292c7773e3bdd2d3bb8eb1ec73046b",
-  "slice_matches": 9230,
+  "slice_sha256": "528c5ab61f07899cc163ec6827e12894de6e0447ed3b1c035d3f17ffc9ba0e5a",
+  "slice_matches": 9286,
   "snapshot": "dt=2026-12-24",
-  "result_hash": "9696716e3c43be48a98fa165a93d75099f761dd7ed50fc38d35f6f9ed4b5ac86"
+  "result_hash": "d53b55369a14b9fefa40e6afb3b72f05435854015dabd3c0e0a5472ed3e9ae9c"
  }
 }

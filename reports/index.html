@@ -4,77 +4,77 @@ table{border-collapse:collapse;width:100%;margin:8px 0 22px;font-size:14px}th,td
 th:first-child,td:first-child{text-align:left}th{background:#f6f6f6}.note{color:#666;font-size:13px}
 .banner{background:#fff4e5;border-left:4px solid #e8912d;padding:12px 14px;margin:14px 0}code{background:#f4f4f4;padding:1px 4px}</style>
 <h1>云顶之弈 Set 19 首轮数据报告</h1>
-<div class="banner"><b>判定：exploratory_only（样本门已过；单 patch 不满足 G5）｜证据等级上限 exploratory_only；发布级上限观察</b>｜样本 9230 局，发布门槛 5600 局；主口径只含 Riot match-v1 官方记录，已排除外站 0 局（敏感度另列）。</div>
-<p><b>口径</b>：游戏 tft｜平台 kr｜补丁 19.2（按 game_datetime 换 CST 推断，接口不给版本号）｜全量 patch 分布 19.1 3975 局｜19.2 9230 局｜数据日期 2026-12-24｜主口径来源 Riot TFT match-v1（排位 queue 1100），9230 局｜结果哈希 <code>9696716e3c43be48</code>。</p>
+<div class="banner"><b>判定：exploratory_only（样本门已过；单 patch 不满足 G5）｜证据等级上限 exploratory_only；发布级上限观察</b>｜样本 9286 局，发布门槛 5600 局；主口径只含 Riot match-v1 官方记录，已排除外站 0 局（敏感度另列）。</div>
+<p><b>口径</b>：游戏 tft｜平台 kr｜补丁 19.2（按 game_datetime 换 CST 推断，接口不给版本号）｜全量 patch 分布 19.1 3975 局｜19.2 9286 局｜数据日期 2026-12-24｜主口径来源 Riot TFT match-v1（排位 queue 1100），9286 局｜结果哈希 <code>d53b55369a14b9fe</code>。</p>
 <p class="note">平均名次越低越好。区间为按对局聚类的自助法（B=2000，seed=20261216）；前四率区间为 Wilson。两者都只回答「这个数有多稳」，不回答「用了它会变强」。</p>
 <h2>棋子 · 表现最好（样本≥60）</h2>
 <table><tr><th>名称</th><th>n</th><th>平均名次</th><th>均值 95% 区间</th><th>前四率</th><th>前四 95% 区间</th></tr>
-<tr><td>洛</td><td>3383</td><td>2.12</td><td>2.08 – 2.16</td><td>93%</td><td>93% – 94%</td></tr>
-<tr><td>娑娜</td><td>1961</td><td>2.66</td><td>2.57 – 2.77</td><td>80%</td><td>78% – 81%</td></tr>
-<tr><td>纳什男爵</td><td>749</td><td>2.94</td><td>2.78 – 3.11</td><td>76%</td><td>73% – 79%</td></tr>
-<tr><td>史密奇</td><td>6939</td><td>3.09</td><td>3.05 – 3.13</td><td>78%</td><td>77% – 79%</td></tr>
-<tr><td>阿卡丽（真实伤害）</td><td>1597</td><td>3.19</td><td>3.09 – 3.30</td><td>75%</td><td>73% – 77%</td></tr>
-<tr><td>蔚</td><td>6520</td><td>3.50</td><td>3.44 – 3.55</td><td>68%</td><td>67% – 69%</td></tr>
-<tr><td>李青</td><td>1670</td><td>3.58</td><td>3.48 – 3.68</td><td>67%</td><td>65% – 69%</td></tr>
-<tr><td>芮尔</td><td>7912</td><td>3.64</td><td>3.59 – 3.69</td><td>66%</td><td>65% – 67%</td></tr>
+<tr><td>洛</td><td>3404</td><td>2.12</td><td>2.08 – 2.17</td><td>93%</td><td>93% – 94%</td></tr>
+<tr><td>娑娜</td><td>1970</td><td>2.66</td><td>2.56 – 2.76</td><td>80%</td><td>78% – 81%</td></tr>
+<tr><td>纳什男爵</td><td>754</td><td>2.95</td><td>2.78 – 3.11</td><td>76%</td><td>73% – 79%</td></tr>
+<tr><td>史密奇</td><td>6994</td><td>3.09</td><td>3.05 – 3.13</td><td>78%</td><td>77% – 79%</td></tr>
+<tr><td>阿卡丽（真实伤害）</td><td>1610</td><td>3.19</td><td>3.09 – 3.29</td><td>75%</td><td>73% – 77%</td></tr>
+<tr><td>蔚</td><td>6565</td><td>3.50</td><td>3.44 – 3.55</td><td>68%</td><td>67% – 69%</td></tr>
+<tr><td>李青</td><td>1681</td><td>3.58</td><td>3.48 – 3.68</td><td>67%</td><td>65% – 69%</td></tr>
+<tr><td>芮尔</td><td>7967</td><td>3.64</td><td>3.59 – 3.68</td><td>66%</td><td>65% – 67%</td></tr>
 </table>
 <h2>棋子 · 表现最差（样本≥60）</h2>
 <table><tr><th>名称</th><th>n</th><th>平均名次</th><th>均值 95% 区间</th><th>前四率</th><th>前四 95% 区间</th></tr>
-<tr><td>卡特琳娜</td><td>359</td><td>5.36</td><td>5.13 – 5.60</td><td>31%</td><td>27% – 36%</td></tr>
-<tr><td>佐伊</td><td>705</td><td>5.35</td><td>5.19 – 5.50</td><td>36%</td><td>33% – 40%</td></tr>
-<tr><td>韦鲁斯</td><td>259</td><td>5.18</td><td>4.91 – 5.47</td><td>39%</td><td>33% – 45%</td></tr>
-<tr><td>芸阿娜</td><td>910</td><td>5.17</td><td>5.02 – 5.31</td><td>39%</td><td>35% – 42%</td></tr>
-<tr><td>瑟提</td><td>3741</td><td>5.11</td><td>5.04 – 5.18</td><td>38%</td><td>37% – 40%</td></tr>
-<tr><td>伊泽瑞尔</td><td>2544</td><td>5.05</td><td>4.97 – 5.13</td><td>40%</td><td>38% – 41%</td></tr>
-<tr><td>雷克顿</td><td>2332</td><td>4.99</td><td>4.89 – 5.09</td><td>42%</td><td>40% – 44%</td></tr>
-<tr><td>伊莉丝</td><td>3466</td><td>4.91</td><td>4.83 – 4.99</td><td>41%</td><td>39% – 43%</td></tr>
+<tr><td>卡特琳娜</td><td>364</td><td>5.37</td><td>5.15 – 5.60</td><td>31%</td><td>27% – 36%</td></tr>
+<tr><td>佐伊</td><td>707</td><td>5.34</td><td>5.19 – 5.50</td><td>36%</td><td>33% – 40%</td></tr>
+<tr><td>韦鲁斯</td><td>261</td><td>5.20</td><td>4.93 – 5.48</td><td>38%</td><td>33% – 44%</td></tr>
+<tr><td>芸阿娜</td><td>916</td><td>5.17</td><td>5.03 – 5.32</td><td>38%</td><td>35% – 42%</td></tr>
+<tr><td>瑟提</td><td>3768</td><td>5.11</td><td>5.03 – 5.18</td><td>38%</td><td>37% – 40%</td></tr>
+<tr><td>伊泽瑞尔</td><td>2558</td><td>5.05</td><td>4.96 – 5.13</td><td>40%</td><td>38% – 42%</td></tr>
+<tr><td>雷克顿</td><td>2343</td><td>4.98</td><td>4.89 – 5.08</td><td>42%</td><td>40% – 44%</td></tr>
+<tr><td>伊莉丝</td><td>3487</td><td>4.91</td><td>4.84 – 4.99</td><td>41%</td><td>39% – 43%</td></tr>
 </table>
 <h2>单件装备 · 表现最好（单位样本≥100）</h2>
 <p class='note'>槽位＝该装备在终局装备栏出现的次数（同名装备各计一次）；单位＝携带该装备的终局棋子数（同一棋子带两件同名只计 1）。名次与区间都按单位统计，不按槽位。</p>
 <table><tr><th>名称</th><th>槽位</th><th>单位</th><th>平均名次</th><th>均值 95% 区间</th><th>前四率</th><th>前四 95% 区间</th></tr>
-<tr><td>天祈绘卷</td><td>1012</td><td>1012</td><td>3.42</td><td>3.31 – 3.54</td><td>70%</td><td>67% – 72%</td></tr>
-<tr><td>Manager Emblem</td><td>1895</td><td>1895</td><td>3.50</td><td>3.40 – 3.61</td><td>68%</td><td>66% – 70%</td></tr>
-<tr><td>舞者纹章</td><td>3246</td><td>3246</td><td>3.62</td><td>3.54 – 3.70</td><td>65%</td><td>64% – 67%</td></tr>
-<tr><td>巨型九头蛇</td><td>687</td><td>685</td><td>3.70</td><td>3.53 – 3.87</td><td>65%</td><td>61% – 68%</td></tr>
-<tr><td>光明版正义之手</td><td>740</td><td>735</td><td>3.71</td><td>3.54 – 3.88</td><td>63%</td><td>60% – 67%</td></tr>
-<tr><td>金锅锅冠冕</td><td>220</td><td>219</td><td>3.72</td><td>3.44 – 4.01</td><td>64%</td><td>57% – 70%</td></tr>
+<tr><td>天祈绘卷</td><td>1015</td><td>1015</td><td>3.43</td><td>3.31 – 3.55</td><td>70%</td><td>67% – 72%</td></tr>
+<tr><td>Manager Emblem</td><td>1907</td><td>1907</td><td>3.49</td><td>3.38 – 3.59</td><td>68%</td><td>66% – 70%</td></tr>
+<tr><td>舞者纹章</td><td>3272</td><td>3272</td><td>3.62</td><td>3.54 – 3.70</td><td>65%</td><td>64% – 67%</td></tr>
+<tr><td>巨型九头蛇</td><td>690</td><td>688</td><td>3.70</td><td>3.52 – 3.88</td><td>64%</td><td>61% – 68%</td></tr>
+<tr><td>光明版正义之手</td><td>746</td><td>741</td><td>3.71</td><td>3.54 – 3.88</td><td>63%</td><td>60% – 67%</td></tr>
+<tr><td>金锅锅冠冕</td><td>224</td><td>223</td><td>3.76</td><td>3.49 – 4.04</td><td>62%</td><td>56% – 68%</td></tr>
 </table><h2>单件装备 · 表现最差（单位样本≥100）</h2>
 <table><tr><th>名称</th><th>槽位</th><th>单位</th><th>平均名次</th><th>均值 95% 区间</th><th>前四率</th><th>前四 95% 区间</th></tr>
-<tr><td>巴德的旅者号角</td><td>120</td><td>120</td><td>5.47</td><td>5.07 – 5.84</td><td>28%</td><td>21% – 37%</td></tr>
-<tr><td>金铲铲</td><td>131</td><td>131</td><td>5.24</td><td>4.81 – 5.66</td><td>37%</td><td>29% – 45%</td></tr>
-<tr><td>光明版冕卫</td><td>116</td><td>116</td><td>4.98</td><td>4.61 – 5.39</td><td>40%</td><td>31% – 49%</td></tr>
-<tr><td>禁忌雕像</td><td>276</td><td>275</td><td>4.89</td><td>4.62 – 5.13</td><td>44%</td><td>39% – 50%</td></tr>
-<tr><td>拳套</td><td>2430</td><td>2430</td><td>4.87</td><td>4.79 – 4.96</td><td>44%</td><td>42% – 46%</td></tr>
-<tr><td>暴风大剑</td><td>2706</td><td>2706</td><td>4.79</td><td>4.71 – 4.87</td><td>46%</td><td>44% – 47%</td></tr>
-</table><h2>三件套组合（单位样本≥40）</h2><p class="note">n 是「穿齐这三件的棋子数」（单位，不是槽位）；同名装备不会把同一张棋盘重复计权。只看「同三件出现在同一张棋盘的次数」，不是推荐排序；组合样本天然稀疏，n 小的一律别看。</p><table><tr><th>组合</th><th>单位数</th><th>平均名次</th><th>前四率</th></tr><tr><td>巨人杀手 + 正义之手 + 纳什之牙</td><td>40</td><td>2.77</td><td>88%</td></tr><tr><td>莫雷洛秘典 + 舞者纹章 + 虚空之杖</td><td>100</td><td>2.84</td><td>83%</td></tr><tr><td>冕卫 + 薄暮法袍 + 离子火花</td><td>65</td><td>2.89</td><td>83%</td></tr><tr><td>薄暮法袍 + 离子火花 + 狂徒铠甲</td><td>41</td><td>2.90</td><td>76%</td></tr><tr><td>饮血剑 + 夜之锋刃 + 强袭者的链枷</td><td>46</td><td>2.96</td><td>78%</td></tr><tr><td>正义之手 + 纳什之牙 + 强袭者的链枷</td><td>71</td><td>3.01</td><td>83%</td></tr><tr><td>棘刺背心 + 薄暮法袍 + 日炎斗篷</td><td>59</td><td>3.02</td><td>76%</td></tr><tr><td>大天使之杖 + 巨人杀手 + 鬼索的狂暴之刃</td><td>45</td><td>3.04</td><td>71%</td></tr><tr><td>夜之锋刃 + 巨人杀手 + 斯特拉克的挑战护手</td><td>64</td><td>3.06</td><td>81%</td></tr><tr><td>正义之手 + 灭世者的死亡之帽 + 朔极之矛</td><td>61</td><td>3.07</td><td>82%</td></tr></table><h2>羁绊 · 档位梯度（同羁绊两档以上，n≥40）</h2>
+<tr><td>巴德的旅者号角</td><td>120</td><td>120</td><td>5.47</td><td>5.07 – 5.87</td><td>28%</td><td>21% – 37%</td></tr>
+<tr><td>金铲铲</td><td>131</td><td>131</td><td>5.24</td><td>4.83 – 5.68</td><td>37%</td><td>29% – 45%</td></tr>
+<tr><td>光明版冕卫</td><td>116</td><td>116</td><td>4.98</td><td>4.58 – 5.38</td><td>40%</td><td>31% – 49%</td></tr>
+<tr><td>禁忌雕像</td><td>277</td><td>276</td><td>4.90</td><td>4.63 – 5.15</td><td>44%</td><td>38% – 50%</td></tr>
+<tr><td>拳套</td><td>2448</td><td>2448</td><td>4.87</td><td>4.78 – 4.96</td><td>44%</td><td>42% – 46%</td></tr>
+<tr><td>暴风大剑</td><td>2718</td><td>2718</td><td>4.79</td><td>4.71 – 4.87</td><td>46%</td><td>44% – 47%</td></tr>
+</table><h2>三件套组合（单位样本≥40）</h2><p class="note">n 是「穿齐这三件的棋子数」（单位，不是槽位）；同名装备不会把同一张棋盘重复计权。只看「同三件出现在同一张棋盘的次数」，不是推荐排序；组合样本天然稀疏，n 小的一律别看。</p><table><tr><th>组合</th><th>单位数</th><th>平均名次</th><th>前四率</th></tr><tr><td>巨人杀手 + 正义之手 + 纳什之牙</td><td>41</td><td>2.78</td><td>88%</td></tr><tr><td>莫雷洛秘典 + 舞者纹章 + 虚空之杖</td><td>102</td><td>2.81</td><td>83%</td></tr><tr><td>冕卫 + 薄暮法袍 + 离子火花</td><td>65</td><td>2.89</td><td>83%</td></tr><tr><td>薄暮法袍 + 离子火花 + 狂徒铠甲</td><td>41</td><td>2.90</td><td>76%</td></tr><tr><td>饮血剑 + 夜之锋刃 + 强袭者的链枷</td><td>47</td><td>2.92</td><td>79%</td></tr><tr><td>正义之手 + 纳什之牙 + 强袭者的链枷</td><td>71</td><td>3.01</td><td>83%</td></tr><tr><td>棘刺背心 + 薄暮法袍 + 日炎斗篷</td><td>59</td><td>3.02</td><td>76%</td></tr><tr><td>适应性头盔 + 蓝霸符 + 灭世者的死亡之帽</td><td>91</td><td>3.04</td><td>74%</td></tr><tr><td>大天使之杖 + 巨人杀手 + 鬼索的狂暴之刃</td><td>45</td><td>3.04</td><td>71%</td></tr><tr><td>夜之锋刃 + 巨人杀手 + 斯特拉克的挑战护手</td><td>64</td><td>3.06</td><td>81%</td></tr></table><h2>羁绊 · 档位梯度（同羁绊两档以上，n≥40）</h2>
 <p class='note'>读法：这是「已经做成这套牌的人」的成绩。档位越深的人本来经济越好，梯度不等于因果。观察样本 40–300，区间很宽。</p>
 <table><tr><th>羁绊</th><th>档位</th><th>n</th><th>平均名次</th><th>前四率</th></tr>
-<tr><td>RnB</td><td>2</td><td>2617</td><td>3.81</td><td>64%</td></tr>
-<tr><td>RnB</td><td>1</td><td>19250</td><td>4.27</td><td>54%</td></tr>
-<tr><td>Mosher</td><td>1</td><td>10916</td><td>4.16</td><td>57%</td></tr>
-<tr><td>Mosher</td><td>4</td><td>226</td><td>4.23</td><td>54%</td></tr>
-<tr><td>Mosher</td><td>2</td><td>8245</td><td>4.23</td><td>54%</td></tr>
-<tr><td>Mosher</td><td>6</td><td>963</td><td>4.44</td><td>49%</td></tr>
-<tr><td>Mosher</td><td>3</td><td>179</td><td>4.76</td><td>47%</td></tr>
+<tr><td>RnB</td><td>2</td><td>2633</td><td>3.81</td><td>65%</td></tr>
+<tr><td>RnB</td><td>1</td><td>19377</td><td>4.27</td><td>54%</td></tr>
+<tr><td>Mosher</td><td>1</td><td>10980</td><td>4.16</td><td>57%</td></tr>
+<tr><td>Mosher</td><td>2</td><td>8296</td><td>4.23</td><td>54%</td></tr>
+<tr><td>Mosher</td><td>4</td><td>228</td><td>4.24</td><td>54%</td></tr>
+<tr><td>Mosher</td><td>6</td><td>967</td><td>4.44</td><td>49%</td></tr>
+<tr><td>Mosher</td><td>3</td><td>181</td><td>4.75</td><td>48%</td></tr>
 <tr><td>安可</td><td>4</td><td>93</td><td>4.12</td><td>59%</td></tr>
-<tr><td>安可</td><td>2</td><td>13013</td><td>4.56</td><td>48%</td></tr>
+<tr><td>安可</td><td>2</td><td>13109</td><td>4.56</td><td>48%</td></tr>
 <tr><td>安可</td><td>3</td><td>63</td><td>4.76</td><td>51%</td></tr>
-<tr><td>安可</td><td>1</td><td>6355</td><td>4.83</td><td>44%</td></tr>
+<tr><td>安可</td><td>1</td><td>6385</td><td>4.83</td><td>44%</td></tr>
+<tr><td>Virtuosos</td><td>2</td><td>1758</td><td>4.12</td><td>56%</td></tr>
+<tr><td>Virtuosos</td><td>1</td><td>7602</td><td>4.45</td><td>51%</td></tr>
+<tr><td>Virtuosos</td><td>4</td><td>3191</td><td>4.58</td><td>49%</td></tr>
+<tr><td>Virtuosos</td><td>6</td><td>480</td><td>4.58</td><td>45%</td></tr>
+<tr><td>Virtuosos</td><td>3</td><td>68</td><td>4.85</td><td>44%</td></tr>
+<tr><td>Virtuosos</td><td>5</td><td>128</td><td>4.87</td><td>42%</td></tr>
+<tr><td>音乐制作人</td><td>2</td><td>10582</td><td>4.27</td><td>54%</td></tr>
+<tr><td>音乐制作人</td><td>4</td><td>419</td><td>4.38</td><td>51%</td></tr>
+<tr><td>音乐制作人</td><td>1</td><td>10218</td><td>4.88</td><td>43%</td></tr>
+<tr><td>音乐制作人</td><td>3</td><td>120</td><td>5.03</td><td>38%</td></tr>
 <tr><td>合奏</td><td>4</td><td>165</td><td>3.73</td><td>62%</td></tr>
-<tr><td>合奏</td><td>5</td><td>69</td><td>3.84</td><td>61%</td></tr>
-<tr><td>合奏</td><td>3</td><td>1907</td><td>4.16</td><td>55%</td></tr>
-<tr><td>合奏</td><td>2</td><td>4266</td><td>4.29</td><td>54%</td></tr>
-<tr><td>合奏</td><td>1</td><td>25786</td><td>4.50</td><td>50%</td></tr>
-<tr><td>Virtuosos</td><td>2</td><td>1741</td><td>4.12</td><td>56%</td></tr>
-<tr><td>Virtuosos</td><td>1</td><td>7566</td><td>4.45</td><td>51%</td></tr>
-<tr><td>Virtuosos</td><td>4</td><td>3172</td><td>4.58</td><td>49%</td></tr>
-<tr><td>Virtuosos</td><td>6</td><td>473</td><td>4.59</td><td>45%</td></tr>
-<tr><td>Virtuosos</td><td>5</td><td>127</td><td>4.85</td><td>42%</td></tr>
-<tr><td>Virtuosos</td><td>3</td><td>66</td><td>4.89</td><td>44%</td></tr>
-<tr><td>音乐制作人</td><td>2</td><td>10510</td><td>4.27</td><td>54%</td></tr>
-<tr><td>音乐制作人</td><td>4</td><td>415</td><td>4.39</td><td>51%</td></tr>
-<tr><td>音乐制作人</td><td>1</td><td>10149</td><td>4.88</td><td>43%</td></tr>
-<tr><td>音乐制作人</td><td>3</td><td>119</td><td>5.04</td><td>37%</td></tr>
+<tr><td>合奏</td><td>5</td><td>70</td><td>3.83</td><td>61%</td></tr>
+<tr><td>合奏</td><td>3</td><td>1918</td><td>4.16</td><td>55%</td></tr>
+<tr><td>合奏</td><td>2</td><td>4284</td><td>4.29</td><td>54%</td></tr>
+<tr><td>合奏</td><td>1</td><td>25946</td><td>4.50</td><td>50%</td></tr>
 </table><h2>棋子属性（外部静态表）</h2><p class="note">来源 League of Legends Wiki，许可 CC BY-SA 3.0，抓取 2026-12-24T00:45:40+08:00；社区维护，页面最后编辑 28 November 2026, at 23:48.，只标 Set 不标 patch，未与官方抽检。完整 94 个 1 星棋子见 <a href="set19-stats.html">set19-stats.html</a>。升星倍率实测：血量与攻击力均为 1.8。<br>已隔离 3 行源数据异常：Amumu（攻速 50，页面与 Lua 模块同值，属源表异常，非解析错误）。</p><h3>血量最高（1 星）</h3><table><tr><th>棋子</th><th>费用</th><th>血量</th><th>攻击</th><th>射程</th></tr>
 <tr><td>Baron Nashor</td><td>6</td><td>2500</td><td>140</td><td>2</td></tr>
 <tr><td>Rakan</td><td>6</td><td>1450</td><td>65</td><td>2</td></tr>
@@ -99,10 +99,10 @@ th:first-child,td:first-child{text-align:left}th{background:#f6f6f6}.note{color:
 <li>只有最终棋盘，D 牌过程、站位、经济曲线不在接口内。<code>unit_seq</code> 是 units 数组序号，只用于唯一化，<b>不是站位</b>；<code>item_slot</code> 是装备栏顺序，不是合成顺序。</li>
 <li>伤害（total_damage_to_players）与击杀（players_eliminated）在 raw 中恒 0，已隔离出快照与指标，不作有效字段展示。</li>
 <li>主口径内 74 名参赛者终局无单位行（units_n=0），已保留在参赛者表并计入参赛人数，但不进入棋子/装备统计——不是被 join 丢掉。</li>
-<li>主口径 9230 局（发布门槛 5600）；仅一个完整 patch，G5 不满足；证据等级上限 exploratory_only；发布级上限观察。强度分级 T0–T3 只描述阵容强弱，与证据等级无关。</li>
+<li>主口径 9286 局（发布门槛 5600）；仅一个完整 patch，G5 不满足；证据等级上限 exploratory_only；发布级上限观察。强度分级 T0–T3 只描述阵容强弱，与证据等级无关。</li>
 </ul>
 <h2>门禁</h2><table><tr><th>门</th><th>状态</th><th>说明</th></tr>
-<tr><td>G2 样本量</td><td>pass</td><td>9230 / 5600</td></tr>
+<tr><td>G2 样本量</td><td>pass</td><td>9286 / 5600</td></tr>
 <tr><td>G5 跨 patch</td><td>exploratory_only</td><td>需 ≥2 个完整 patch</td></tr>
 <tr><td>G7 复现</td><td>pass</td><td>同 run 重跑 result_hash 一致</td></tr>
 </table>
