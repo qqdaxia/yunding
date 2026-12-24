@@ -18145,19 +18145,16 @@
   "G7_reproducible": {
    "mode": "slice_aware_baseline",
    "baseline_path": "state/g7_baseline.json",
-   "baseline_slice_sha256": "ddef3fe3e789232832a47adf686cd49a5a292c7773e3bdd2d3bb8eb1ec73046b",
+   "baseline_slice_sha256": "528c5ab61f07899cc163ec6827e12894de6e0447ed3b1c035d3f17ffc9ba0e5a",
    "current_slice_sha256": "528c5ab61f07899cc163ec6827e12894de6e0447ed3b1c035d3f17ffc9ba0e5a",
-   "baseline_result_hash": "9696716e3c43be48a98fa165a93d75099f761dd7ed50fc38d35f6f9ed4b5ac86",
+   "baseline_result_hash": "d53b55369a14b9fefa40e6afb3b72f05435854015dabd3c0e0a5472ed3e9ae9c",
    "current_result_hash": "d53b55369a14b9fefa40e6afb3b72f05435854015dabd3c0e0a5472ed3e9ae9c",
-   "baseline_recorded_at": "2026-12-24T00:48:21+08:00",
-   "baseline_reason": "raw 13,205 / 19.2 主口径 9,230（12-23 hour=02..23 并入 983 局 + 12-24 采集 41 局，数据增量导致 slice 变化，D50 切片感知基线显式 accept）",
+   "baseline_recorded_at": "2026-12-25T00:18:30+08:00",
+   "baseline_reason": "raw 13,261 / 19.2 主口径 9,286（12-24 hour=01 分区并入 56 局；当日 key 401/403 未采集，slice 仅因该增量变化），D50 切片感知基线显式 accept，随后同 slice 复跑校验 result_hash 一致",
    "baseline_deviations": [
     "D50"
    ],
-   "status": "pass",
-   "warning": "G7_SLICE_CHANGED",
-   "next_baseline_path": "state/g7_baseline.next.json",
-   "note": "slice_sha256 已变化（数据版本增量）。跨数据版本只要求切片变化可解释；新基线已写入 state/g7_baseline.next.json，需在提交时人工核对并覆盖正式基线 state/g7_baseline.json。"
+   "status": "pass"
   }
  },
  "result_hash": "d53b55369a14b9fefa40e6afb3b72f05435854015dabd3c0e0a5472ed3e9ae9c"
