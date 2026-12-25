@@ -19,4 +19,4 @@
 - 2026-12-24 | 12-24 日更：hour=02..23 分区并入 983 局、采集 41 局，raw 13,205 / 19.2 9,230 | manifest 267 文件 982b53fee353 | commit 9a169d9
 - 2026-12-25 | daily pipeline | manifest 267 文件 e05e4bc40033 | commit 3d13d49
 - 2026-12-25 | 12-25 日更：12-24 hour=01 并入 56 局，raw 13,261 / 19.2 9,286；当日 key 401/403 未采集；G7 基线 accept 528c5ab6 | manifest 267 文件 d09344a7320e | commit 9958d06
-- 2026-12-25 | DEC-2026-12-25-01：H1 样本门方案 C 落地（H1c/H1b2 登记，q-budget 重算 N=7；不改阈值） | manifest 271 文件 e637994c4909 | commit 44c8187
+- 2026-12-25 | DEC-2026-12-25-01：H1 样本门方案 C 落地（H1c/H1b2 登记，q-budget 重算 N=7；不改阈值） | manifest 271 文件 e637994c4909 | commit 120163f
