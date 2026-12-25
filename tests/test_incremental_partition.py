@@ -292,3 +292,76 @@ def test_flock_is_exclusive_across_processes_on_shared_mount(tmp_path):
     # 模块锁释放后可正常再加锁
     with rp.FileLock(str(lock_path), wait_sec=0):
         pass
+
+
+def test_sigkill_releases_flock_and_stale_metadata_does_not_block_new_holder(tmp_path):
+    """kill -9 持锁进程后 flock 由内核释放；文件里残留的 pid/role 元数据不阻挡新进程取锁。"""
+    lock_path = tmp_path / 'locks' / 'merge.lock'
+    holder_code = (
+        'import os, sys, time\n'
+        'sys.path.insert(0, sys.argv[2])\n'
+        'import raw_partition as rp\n'
+        'lock = rp.FileLock(sys.argv[1], wait_sec=0, role="filter_raw")\n'
+        'lock.acquire()\n'
+        'print("HELD pid=%d" % os.getpid(), flush=True)\n'
+        'time.sleep(60)\n'
+    )
+    holder = subprocess.Popen(
+        [sys.executable, '-c', holder_code, str(lock_path), str(ROOT / 'src')],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+    try:
+        line = holder.stdout.readline().strip()
+        assert line == 'HELD pid=%d' % holder.pid, line
+        meta = json.loads(lock_path.read_text(encoding='utf-8'))
+        assert meta['pid'] == holder.pid
+        assert meta['role'] == 'filter_raw'
+
+        # 持锁期间非阻塞抢锁失败（判锁依据是 flock，不是文件里的 pid）
+        with pytest.raises(rp.LockBusyError):
+            rp.FileLock(str(lock_path), wait_sec=0, role='probe').acquire()
+
+        holder.kill()  # SIGKILL
+        holder.wait(timeout=5)
+        assert holder.returncode == -9
+        assert not Path('/proc/%d' % holder.pid).exists()
+
+        # 锁文件仍保留旧 owner JSON（残留痕迹），但内核已释放 flock
+        stale = json.loads(lock_path.read_text(encoding='utf-8'))
+        assert stale['pid'] == holder.pid
+        assert stale['role'] == 'filter_raw'
+
+        with rp.FileLock(str(lock_path), wait_sec=0, role='merge') as lock:
+            assert lock.owner['pid'] == os.getpid()
+            assert lock.owner['role'] == 'merge'
+        # 新持有者释放后仍可再次取锁
+        with rp.FileLock(str(lock_path), wait_sec=0, role='merge'):
+            pass
+    finally:
+        if holder.poll() is None:
+            holder.kill()
+            holder.wait(timeout=5)
+
+
+def test_stale_merge_lock_from_dead_pid_does_not_block_merge(tmp_path):
+    """死 pid 的残留 merge.lock 元数据不阻挡 merge_incremental，合并成功后覆盖 owner。"""
+    raw, state, main = setup_root(tmp_path)
+    write_main(main, [make_record(9501)])
+    dt = '2026-12-20'
+    rp.write_match(raw, dt, '00', make_record(9502))
+    rp.seal_partition(raw, dt, '00')
+
+    lock_path = Path(rp.merge_lock_path(str(state)))
+    lock_path.parent.mkdir(parents=True, exist_ok=True)
+    lock_path.write_text(json.dumps({
+        'lock': 'merge.lock', 'role': 'filter_raw', 'pid': 3420,
+        'host': 'dead-host', 'token': 'deadbeef',
+        'acquired_at': '2026-12-25T00:18:52+08:00',
+    }), encoding='utf-8')
+
+    result = mi.merge_incremental(raw_root=raw, state_dir=state)
+    assert result['added'] == 1
+    assert result['written'] is True
+    assert set(load_ids(main)) == {'9501', '9502'}
+    meta = json.loads(lock_path.read_text(encoding='utf-8'))
+    assert meta['role'] == 'merge'
+    assert meta['pid'] == os.getpid()

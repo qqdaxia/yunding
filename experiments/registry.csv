@@ -4,3 +4,5 @@ H2,2026-12-16,tft,三件套成装比两件套平均名次更低,avg_placement_de
 H3,2026-12-16,tft,五费核心阵容比四费核心平均名次更低,avg_placement_delta,-0.15,5600,player-match,registered,unit_invalid
 H2b,2026-12-20,tft,三件套成装比两件套平均名次更低（单位=玩家-局；H2 的复测）,avg_placement_delta,-0.10,5600,player-match,registered,pending
 H3b,2026-12-20,tft,五费核心阵容比四费核心平均名次更低（H3 复测：五费≥2 且最高费=5；等级分层）,avg_placement_delta,-0.15,5600,player-match,registered,pending
+H1b2,2026-12-25,tft,KDA 六档比四档平均名次更低（替代 H1b：每臂 5600；8241 仅等臂设计校核）,avg_placement_delta,-0.10,5600,player-match,registered,pending
+H1c,2026-12-25,tft,KDA 六档比四档平均名次更低（跨 patch 合并计样本；G5 两完整 patch、各 patch 同号、异质性报告）,avg_placement_delta,-0.10,5600,player-match,registered,pending

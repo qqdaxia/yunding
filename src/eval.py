@@ -78,6 +78,13 @@ def summarize(rows, key, min_n):
     return sorted(out, key=lambda d: d['avg'])
 
 
+def g5_patches(patch_counts, min_matches, need):
+    """G5 跨 patch：完整 patch = 单 patch 局数达到发布样本门；按维表/配置阈值计数。"""
+    n = sum(1 for v in patch_counts.values() if v >= min_matches)
+    return {'n_patches': n, 'need': need,
+            'status': 'pass' if n >= need else 'exploratory_only'}
+
+
 def _read_baseline(p, rel):
     """读持久基线；缺失/不可读/字段不全/reason 空/deviations 非法时返回失败 dict。"""
     if not os.path.exists(p):
@@ -219,7 +226,7 @@ def main():
                             'excluded_external': len(patch_ids) - n_m, 'attribution': 'inferred_by_game_datetime', 'status': 'pass'},
         'G2_sample': {'n_matches': n_m, 'need': CFG['publish_min_matches'],
                       'status': 'pass' if n_m >= CFG['publish_min_matches'] else 'exploratory_only'},
-        'G5_patches': {'n_patches': 1, 'need': 2, 'status': 'exploratory_only'},
+        'G5_patches': g5_patches(cnt, CFG['publish_min_matches'], CFG['publish_min_patches']),
         'G7_reproducible': {'status': 'pass'},
     }
     res = {'meta': {'game': CFG['game'], 'snapshot': os.path.basename(snap), 'matches': n_m,

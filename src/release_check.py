@@ -1,5 +1,6 @@
 """发布前检查：交付物齐全、版本与日期钉死、manifest 哈希闭合。"""
 import hashlib, json, os, sys
+import patch_util
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 R = os.path.join(ROOT, 'reports')
@@ -13,14 +14,28 @@ def sha(p):
     return h.hexdigest()
 
 
-def main():
+def version_meta(root=ROOT):
+    """版本与赛季标识由 store patch 维表/配置解析，不在代码里写死。"""
+    ver = patch_util.current_patch(root=root)
+    slug = patch_util.season_slug(root=root)
+    if not ver or not slug:
+        raise SystemExit('RELEASE_FAIL version_meta_unresolved')
+    return ver, slug
+
+
+def check(root=ROOT):
     fails, oks = [], []
-    for name in ['index.html', 'quick.html', 'guide.html', 'set19-stats.html', 'lineups.html', 'lineups_detail.html', 'item_scores.html', 'deviations.html', 'portal.html']:
+    R = os.path.join(root, 'reports')
+    ver, slug = version_meta(root)
+    pages = ['index.html', 'quick.html', 'guide.html', '%s-stats.html' % slug,
+             'lineups.html', 'lineups_detail.html', 'item_scores.html',
+             'deviations.html', 'portal.html']
+    for name in pages:
         p = os.path.join(R, name)
         if not os.path.exists(p):
             fails.append('missing ' + name); continue
         t = open(p, encoding='utf-8', errors='ignore').read()
-        if '19.2' not in t:
+        if ver not in t:
             fails.append('no_version ' + name); continue
         oks.append(name)
     for extra in ['jjc.html']:
@@ -42,7 +57,7 @@ def main():
             fails.append('portal_broken_links %s' % ','.join(broken))
         else:
             oks.append('portal links closed')
-    mf = os.path.join(ROOT, 'manifest.json')
+    mf = os.path.join(root, 'manifest.json')
     if not os.path.exists(mf):
         fails.append('missing manifest')
     else:
@@ -54,7 +69,7 @@ def main():
             pairs = [(it['path'], it.get('sha256')) for it in files]
         bad = 0
         for rel, h in pairs:
-            p = os.path.join(ROOT, rel)
+            p = os.path.join(root, rel)
             if not os.path.exists(p) or (h and sha(p) != h):
                 bad += 1
         if bad:
@@ -62,8 +77,8 @@ def main():
         else:
             oks.append('manifest %d files closed' % len(pairs))
     # fail-closed：切片哈希与假设哈希同源；d/q_current 可复算
-    hp = os.path.join(ROOT, 'eval', 'hypotheses.json')
-    sp = os.path.join(ROOT, 'eval', 'slice.json')
+    hp = os.path.join(root, 'eval', 'hypotheses.json')
+    sp = os.path.join(root, 'eval', 'slice.json')
     H = None
     if not (os.path.exists(hp) and os.path.exists(sp)):
         fails.append('hypotheses_or_slice_missing')
@@ -81,12 +96,12 @@ def main():
         miss = [k for k, v in hyps.items() if 'unit' not in v or 'verdict' not in v]
         if miss:
             fails.append('hypotheses_missing_unit %s' % ','.join(miss))
-    qp = os.path.join(ROOT, 'state', 'qbudget.json')
+    qp = os.path.join(root, 'state', 'qbudget.json')
     if not os.path.exists(qp):
         fails.append('missing state/qbudget.json')
     elif H is not None:
         try:
-            cfg = json.load(open(os.path.join(ROOT, 'config.json'), encoding='utf-8'))
+            cfg = json.load(open(os.path.join(root, 'config.json'), encoding='utf-8'))
             st = cfg.get('stats') or {}
             r = int(st.get('r', 9)); lv = int(st.get('loss_budget_lv', 20))
             qt = float(st.get('q_target', 0.05))
@@ -103,7 +118,11 @@ def main():
                 oks.append('qbudget d=%d q_current=%.4f q_gate=%.4f' % (d, qc, qg))
         except Exception as e:
             fails.append('qbudget_bad %s' % e)
+    return fails, oks
 
+
+def main():
+    fails, oks = check(ROOT)
     print('RELEASE_OK' if not fails else 'RELEASE_FAIL', '|', '; '.join(oks + fails))
     if fails:
         sys.exit(1)

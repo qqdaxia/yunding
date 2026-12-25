@@ -22,6 +22,7 @@
  "min_n_unit": 60,
  "min_n_trait_bp": 40,
  "publish_min_matches": 5600,
+ "publish_min_patches": 2,
  "user_agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/158.0.0.0 Safari/537.36",
  "patch_calendar_basis": "CST",
  "patch_calendar_pt_reference": [

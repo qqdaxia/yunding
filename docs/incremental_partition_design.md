@@ -156,6 +156,7 @@
 ### 4.2 锁实现与共享盘可靠性
 
 - 首选沿用仓库已在用的 `flock`：对 `state/locks/merge.lock` 以独占、非阻塞方式加锁；锁文件内容写 JSON 元数据（锁名、pid、host、角色/命令、token、获取时间、最近心跳、过期时间）。**不要 unlink 锁文件**（unlink 会造成 inode 竞争），只释放锁。进程崩溃时内核自动释放 `flock`，不会留下永久死锁。
+- 判锁只看 `flock` 是否可取，锁文件内 `pid`/`host`/`acquired_at` 等仅为诊断元数据、不参与判锁：持锁进程被 kill -9 后，内核自动释放 `flock`，但文件里的旧 owner JSON 会保留到下一次取锁时才被覆盖。该残留文件是**无害痕迹**，不得因“pid 已不存在但文件还在”而判定 `MERGE_BUSY`，也无需手工删锁；新进程直接按上述 `flock` 流程取锁并覆盖元数据即可。对应回归测试：`tests/test_incremental_partition.py` 的 `test_sigkill_releases_flock_and_stale_metadata_does_not_block_new_holder` 与 `test_stale_merge_lock_from_dead_pid_does_not_block_merge`。
 - 失败兜底：若共享盘文件系统不支持 `flock`（返回不支持错误或实测跨进程不可靠），改用原子 `mkdir` 目录租约 `state/locks/merge.lease.d/`（或 `partition.<dt>.<HH>.lease.d/`）：目录内写 `owner.json`，持有者每 60 秒写心跳，租约 TTL 600 秒；只有 TTL 已过且（同主机 pid 不存在或主机不可达）才允许接管，旧租约移到 `state/locks/stale/` 留证；接管前必须复核 token。两种机制都不可用/无法确认时**拒绝合并且退出非 0**（fail-closed），不得裸跑。
 - 第二道防线：即使锁失效，合并步骤 7 的「基线摘要 CAS 复核」会在替换前发现主 raw 被其他写者改过并中止；被覆盖的窗口被压缩到极小但仍存在，所以共享盘锁实测是上线前必做项（见 §7）。
 
