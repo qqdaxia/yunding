@@ -19,6 +19,12 @@ import name_resolve as nr  # noqa: E402
 
 CONTENT = b'{"version":"19.19.3","season":"S20","setId":"19","data":{}}'
 
+# raw/ 与 state/ 不入公开仓，公开副本里这两项实仓断言应跳过
+HAVE_LIVE_CACHE = (os.path.exists(os.path.join(ROOT, 'raw', 'jjc_19193', alias_check.AUGMENT_SRC))
+                   and os.path.exists(os.path.join(ROOT, 'state', 'jjc_19193_sources.json')))
+needs_live_cache = pytest.mark.skipif(
+    not HAVE_LIVE_CACHE, reason='raw/ 与 state/ 不入公开仓，实仓断言只在 live 工作副本执行')
+
 
 @pytest.fixture(autouse=True)
 def _restore_module_state():
@@ -77,6 +83,7 @@ def test_registry_missing_fails_closed(tmp_path):
 
 
 # ------------------------------------------------------------- C10 全链行为
+@needs_live_cache
 def test_c10_real_repo_no_false_alarm():
     alias_check.failures.clear()
     alias_check.notes.clear()
@@ -106,6 +113,7 @@ def test_c10_hash_mismatch_fails(tmp_path):
 
 
 # ------------------------------------------------------- 真实仓源的事实锁死
+@needs_live_cache
 def test_real_source_matches_registry():
     src = alias_check.jjc_augment_source(ROOT)
     assert src['state'] == 'ok'
