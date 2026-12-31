@@ -13,7 +13,19 @@
   "avg_b": 4.1139,
   "gate_met": false,
   "unit": "player-match",
-  "verdict": "exploratory_only"
+  "verdict": "exploratory_only",
+  "mde80": {
+   "coef": 2.8016,
+   "se_cr0": 0.043163,
+   "mde80": 0.1209,
+   "min_effect": 0.1,
+   "status": "fail",
+   "status_rule": "pass = MDE80 ≤ 0.10（对门槛级效应有 80% 功效）；fail = 功效不足",
+   "g_clusters": 7439,
+   "n_a": 2914,
+   "n_b": 9295,
+   "basis": "CR0 对局簇稳健 SE：Δ 的影响函数按 match_id 汇总，Var=G/(G−1)·Σ_g(Σ_i IF_i)²；双侧 α=0.05、80% 功效；仅自检，不改判级"
+  }
  },
  "H2": {
   "n_a": 73870,
@@ -31,7 +43,19 @@
   "gate_met_published_record": true,
   "gate_met_note": "发布时按棋子行聚合记为 true；按 D41 撤为 unit_invalid，gate_met 置 false；点估计与 CI 未改",
   "unit": "player-match",
-  "verdict": "unit_invalid"
+  "verdict": "unit_invalid",
+  "mde80": {
+   "coef": 2.8016,
+   "se_cr0": 0.008355,
+   "mde80": 0.0234,
+   "min_effect": 0.1,
+   "status": "pass",
+   "status_rule": "pass = MDE80 ≤ 0.10（对门槛级效应有 80% 功效）；fail = 功效不足",
+   "g_clusters": 9286,
+   "n_a": 73870,
+   "n_b": 36962,
+   "basis": "CR0 对局簇稳健 SE：Δ 的影响函数按 match_id 汇总，Var=G/(G−1)·Σ_g(Σ_i IF_i)²；双侧 α=0.05、80% 功效；仅自检，不改判级"
+  }
  },
  "H3": {
   "n_a": 41967,
@@ -49,12 +73,30 @@
   "gate_met_published_record": true,
   "gate_met_note": "发布时按棋子行聚合记为 true；按 D42 撤为 unit_invalid，gate_met 置 false；点估计与 CI 未改",
   "unit": "player-match",
-  "verdict": "unit_invalid"
+  "verdict": "unit_invalid",
+  "mde80": {
+   "coef": 2.8016,
+   "se_cr0": 0.018156,
+   "mde80": 0.0509,
+   "min_effect": 0.1,
+   "status": "pass",
+   "status_rule": "pass = MDE80 ≤ 0.10（对门槛级效应有 80% 功效）；fail = 功效不足",
+   "g_clusters": 9286,
+   "n_a": 41967,
+   "n_b": 18017,
+   "basis": "CR0 对局簇稳健 SE：Δ 的影响函数按 match_id 汇总，Var=G/(G−1)·Σ_g(Σ_i IF_i)²；双侧 α=0.05、80% 功效；仅自检，不改判级"
+  }
  },
  "meta": {
   "slice_sha256": "528c5ab61f07899cc163ec6827e12894de6e0447ed3b1c035d3f17ffc9ba0e5a",
   "slice_matches": 9286,
   "snapshot": "dt=2026-12-24",
-  "result_hash": "d53b55369a14b9fefa40e6afb3b72f05435854015dabd3c0e0a5472ed3e9ae9c"
+  "result_hash": "d53b55369a14b9fefa40e6afb3b72f05435854015dabd3c0e0a5472ed3e9ae9c",
+  "mde80": {
+   "coef": 2.8016,
+   "min_effect": 0.1,
+   "basis": "CR0 对局簇稳健 SE：Δ 的影响函数按 match_id 汇总，Var=G/(G−1)·Σ_g(Σ_i IF_i)²；双侧 α=0.05、80% 功效；仅自检，不改判级",
+   "note": "MDE80=2.8016×SE_CR0 只作自检输出，不参与 verdict，不改阈值（publish_min_matches=5600、Δ=−0.10、q=0.05、r 由 qbudget 管理）"
+  }
  }
 }

@@ -20,3 +20,4 @@
 - 2026-12-25 | daily pipeline | manifest 267 文件 e05e4bc40033 | commit 3d13d49
 - 2026-12-25 | 12-25 日更：12-24 hour=01 并入 56 局，raw 13,261 / 19.2 9,286；当日 key 401/403 未采集；G7 基线 accept 528c5ab6 | manifest 267 文件 d09344a7320e | commit 9958d06
 - 2026-12-25 | DEC-2026-12-25-01：H1 样本门方案 C 落地（H1c/H1b2 登记，q-budget 重算 N=7；不改阈值） | manifest 271 文件 e637994c4909 | commit 120163f
+- 2027-01-01 | MDE80 自检接入评估链路：2.8016×SE_CR0，H1 0.1209(fail)/H2 0.0234(pass)/H3 0.0509(pass)，不改阈值与判级 | manifest 271 文件 d7d38a53783b | commit 17d0bee

@@ -4,6 +4,7 @@ import csv
 import glob
 import hashlib
 import json
+import math
 import os
 import random
 import re
@@ -14,6 +15,80 @@ S = os.path.join(ROOT, 'store', 'snapshots')
 
 # 估计量口径不可识别的假设：样本门即使过，也不得输出 gate_met=true
 UNIT_INVALID = {'H2': 'D41', 'H3': 'D42'}
+
+# MDE80 自检（只输出，不参与 verdict、不改任何判据阈值：5,600 / Δ=−0.10 / q / r 一律不动）
+# 2.8016 = z(1−α/2)=1.959964（双侧 α=0.05）+ z(1−β)=0.841621（80% 功效）
+MDE80_COEF = 2.8016
+MDE80_MIN_EFFECT = 0.10
+MDE80_FIELDS = ('coef', 'se_cr0', 'mde80', 'min_effect', 'status')
+MDE80_BASIS = ('CR0 对局簇稳健 SE：Δ 的影响函数按 match_id 汇总，'
+               'Var=G/(G−1)·Σ_g(Σ_i IF_i)²；双侧 α=0.05、80% 功效；仅自检，不改判级')
+
+
+def cr0_se(pairs_a, pairs_b):
+    """CR0 对局簇稳健标准误（等权两臂均值差的 Δ）。
+
+    pairs_* = [(match_id, placement)]；影响函数 a 臂 +(y−ȳ_a)/n_a、b 臂 −(y−ȳ_b)/n_b，
+    按 match_id 汇总后 Var=G/(G−1)·Σ_g S_g²，G 为该对涉及的局数。
+    """
+    na, nb = len(pairs_a), len(pairs_b)
+    if na < 2 or nb < 2:
+        raise SystemExit('MDE80_NO_DATA n_a=%d n_b=%d' % (na, nb))
+    ma = sum(p for _, p in pairs_a) / na
+    mb = sum(p for _, p in pairs_b) / nb
+    sums = {}
+    for m, p in pairs_a:
+        sums[m] = sums.get(m, 0.0) + (p - ma) / na
+    for m, p in pairs_b:
+        sums[m] = sums.get(m, 0.0) - (p - mb) / nb
+    g = len(sums)
+    if g < 2:
+        raise SystemExit('MDE80_CLUSTERS_TOO_FEW g=%d' % g)
+    var = sum(s * s for s in sums.values()) * g / (g - 1.0)
+    if not math.isfinite(var) or var <= 0:
+        raise SystemExit('MDE80_VAR_INVALID var=%r' % var)
+    return math.sqrt(var), g
+
+
+def mde80_value(se):
+    """MDE80 = 2.8016 × SE_CR0，并给出与 0.10 比较的 pass/fail。"""
+    if isinstance(se, bool) or not isinstance(se, (int, float)):
+        raise SystemExit('MDE80_SE_INVALID se=%r' % (se,))
+    if not math.isfinite(se) or se <= 0:
+        raise SystemExit('MDE80_SE_INVALID se=%r' % (se,))
+    v = round(MDE80_COEF * se, 4)
+    return v, ('pass' if v <= MDE80_MIN_EFFECT + 1e-9 else 'fail')
+
+
+def mde80(pairs_a, pairs_b):
+    se, g = cr0_se(pairs_a, pairs_b)
+    v, status = mde80_value(se)
+    return {'coef': MDE80_COEF, 'se_cr0': round(se, 6), 'mde80': v,
+            'min_effect': MDE80_MIN_EFFECT, 'status': status,
+            'status_rule': 'pass = MDE80 ≤ 0.10（对门槛级效应有 80% 功效）；fail = 功效不足',
+            'g_clusters': g, 'n_a': len(pairs_a), 'n_b': len(pairs_b),
+            'basis': MDE80_BASIS}
+
+
+def require_mde80(rec, key):
+    """fail-closed：MDE80 自检字段缺失或非法即报错，不允许静默跳过。"""
+    m = rec.get('mde80') if isinstance(rec, dict) else None
+    if not isinstance(m, dict):
+        raise SystemExit('MDE80_MISSING %s: 缺 mde80 字段' % key)
+    missing = [k for k in MDE80_FIELDS if k not in m]
+    if missing:
+        raise SystemExit('MDE80_MISSING %s: 缺字段 %s' % (key, ','.join(missing)))
+    for k in ('coef', 'se_cr0', 'mde80', 'min_effect'):
+        v = m[k]
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
+            raise SystemExit('MDE80_INVALID %s.%s=%r' % (key, k, v))
+    if m['se_cr0'] <= 0 or m['mde80'] <= 0:
+        raise SystemExit('MDE80_INVALID %s: se_cr0/mde80 必须为正' % key)
+    want = 'pass' if m['mde80'] <= m['min_effect'] + 1e-9 else 'fail'
+    if m['status'] != want:
+        raise SystemExit('MDE80_INCONSISTENT %s: status=%s 但 mde80=%s min_effect=%s'
+                         % (key, m['status'], m['mde80'], m['min_effect']))
+    return m
 
 
 def norm(k):
@@ -65,8 +140,10 @@ def compute(ids, U, T, cost):
     U = [r for r in U if r['match_id'] in ids]
     T = [r for r in T if r['match_id'] in ids]
     res = {}
-    res['H1'] = delta([(r['match_id'], float(r['placement'])) for r in T if r['trait'] == 'DA_KDA19' and r['num_units'] == '6'],
-                      [(r['match_id'], float(r['placement'])) for r in T if r['trait'] == 'DA_KDA19' and r['num_units'] == '4'])
+    arms = {}
+    arms['H1'] = ([(r['match_id'], float(r['placement'])) for r in T if r['trait'] == 'DA_KDA19' and r['num_units'] == '6'],
+                  [(r['match_id'], float(r['placement'])) for r in T if r['trait'] == 'DA_KDA19' and r['num_units'] == '4'])
+    res['H1'] = delta(*arms['H1'])
     # H2 点估计按玩家-局（每个玩家每局一票），CI 仍按对局聚类
     h2 = {}
     for r in U:
@@ -80,8 +157,9 @@ def compute(ids, U, T, cost):
                 c[1] = True
             if n_it == 2:
                 c[2] = True
-    res['H2'] = delta([(m, y) for (m, _p), (y, a, _b) in h2.items() if a],
-                      [(m, y) for (m, _p), (y, _a, b) in h2.items() if b])
+    arms['H2'] = ([(m, y) for (m, _p), (y, a, _b) in h2.items() if a],
+                  [(m, y) for (m, _p), (y, _a, b) in h2.items() if b])
+    res['H2'] = delta(*arms['H2'])
     # H3 点估计也按玩家-局（每玩家每局一票），避免行数重复计权；口径仍判 unit_invalid
     best = {}
     place = {}
@@ -91,8 +169,9 @@ def compute(ids, U, T, cost):
         if c > best.get(k, 0):
             best[k] = c
         place[k] = float(r['placement'])
-    res['H3'] = delta([(m, place[(m, p)]) for (m, p), c in best.items() if c == 5],
-                      [(m, place[(m, p)]) for (m, p), c in best.items() if c == 4])
+    arms['H3'] = ([(m, place[(m, p)]) for (m, p), c in best.items() if c == 5],
+                  [(m, place[(m, p)]) for (m, p), c in best.items() if c == 4])
+    res['H3'] = delta(*arms['H3'])
     reg = {r['id']: r for r in csv.DictReader(open(os.path.join(ROOT, 'experiments', 'registry.csv'), encoding='utf-8'))}
     for k, v in res.items():
         if v is None:
@@ -114,6 +193,9 @@ def compute(ids, U, T, cost):
             v['verdict'] = 'unit_invalid'
         else:
             v['verdict'] = 'pass' if (v['delta'] <= thr and v['ci'][1] < 0) else 'fail'
+        # MDE80 自检：只新增输出字段，verdict/阈值/CI 不动；字段缺失或非法即 fail-closed 报错
+        v['mde80'] = mde80(*arms[k])
+        require_mde80(v, k)
     return res
 
 
@@ -134,6 +216,9 @@ def main():
     mp = os.path.join(E, 'metrics.json')
     if os.path.exists(mp):
         meta['result_hash'] = json.load(open(mp, encoding='utf-8')).get('result_hash')
+    meta['mde80'] = {'coef': MDE80_COEF, 'min_effect': MDE80_MIN_EFFECT, 'basis': MDE80_BASIS,
+                     'note': 'MDE80=2.8016×SE_CR0 只作自检输出，不参与 verdict，不改阈值'
+                             '（publish_min_matches=5600、Δ=−0.10、q=0.05、r 由 qbudget 管理）'}
     res['meta'] = meta
     for k, v in res.items():
         if k == 'meta':
@@ -142,6 +227,10 @@ def main():
             print(k, 'NO_DATA'); continue
         print(k, 'unit', v.get('unit'), 'delta', v['delta'], 'ci', v['ci'], 'n', v['n_a'], v['n_b'],
               'matches', v['n_matches_a'], v['n_matches_b'], v['verdict'])
+    print('MDE80 coef=%s min_effect=%s %s'
+          % (MDE80_COEF, MDE80_MIN_EFFECT,
+             ' '.join('%s=%s(%s)' % (k, v['mde80']['mde80'], v['mde80']['status'])
+                      for k, v in res.items() if k != 'meta' and v)))
     json.dump(res, open(os.path.join(E, 'hypotheses.json'), 'w'), ensure_ascii=False, indent=1)
 
 
