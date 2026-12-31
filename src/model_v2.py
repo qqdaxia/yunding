@@ -6,8 +6,9 @@
 - 特征只来自 store/snapshots/dt=2026-12-17 与 store/dim_v2；不读 eval/、reports/、store/dim。
 - 时间外切分：19.1（< 2026-12-16 05:00 CST）训练，19.2 测试。
 - 聚类：所有置信区间按局（match_id）做整群自助法，不按行重采样。
-- 已知近似泄漏字段 last_round 不进主模型（与名次相关 -0.90，等价于 lore 结果的另一种写法），
-  只作为「泄漏探针」单独报告，用于量化若误用会虚高多少。
+- 已知终局泄漏字段 last_round 不进主模型（与名次相关 -0.90，等价于 lore 结果的另一种写法），
+  只作为 post-hoc 泄漏探针单独写 leak_probe_posthoc.json，不进入 metrics.json/tables.md。
+- M1/M2 的特征全部为终局态（post-hoc retrodiction），predictive_use=prohibited（D52/LK-01）。
 - 不可识别：无站位、无逐回合、无强化（augments 全空）、无单位血量/伤害/击杀、无装备槽位号。
 
 用法：
@@ -573,8 +574,13 @@ class ClusterEval:
 
 
 def fit_all(train, test, features, features_m2):
-    """返回 {模型名: (pred_place, pred_top4)} 与模型元信息。"""
+    """返回主模型 {模型名: (pred_place, pred_top4)}、元信息、负对照与 post-hoc 泄漏探针。
+
+    D1 泄漏探针只用终局字段 last_round 量化误用代价，属 post-hoc 诊断，
+    不进 predictive 产物（metrics.json / tables.md），单独落盘为 posthoc_leak_probe.json。
+    """
     res, meta = {}, {}
+    posthoc_res, posthoc_meta = {}, {}
 
     # B0 常量：训练集中位数名次 / 训练前四率
     med = float(train["placement"].median())
@@ -631,13 +637,19 @@ def fit_all(train, test, features, features_m2):
             [(features_m2[i], float(imp2[i])) for i in range(len(features_m2))],
             key=lambda t: -t[1])[:10]}
 
-    # D1 泄漏探针：加入 last_round（不进主模型，只量化误用代价）
+    # D1 泄漏探针（post-hoc 诊断，不是预测用途）：加入 last_round 量化误用代价。
+    # 与主模型 res/meta 隔离，只写 posthoc_leak_probe.json，禁止进入 predictive 产物。
     Xtr3 = np.column_stack([Xtr, train["last_round"].to_numpy(float)])
     Xte3 = np.column_stack([Xte, test["last_round"].to_numpy(float)])
     gb3 = HistGBDT().fit(Xtr3, train["placement"].to_numpy(float))
     gb3l = HistGBDT(loss="logistic").fit(Xtr3, train["top4"].to_numpy(float))
-    res["D1_leak_lastround"] = (gb3.predict(Xte3), gb3l.predict(Xte3))
-    meta["D1_leak_lastround"] = {"note": "仅诊断，含 last_round，禁止作为交付模型"}
+    posthoc_res["D1_leak_probe"] = (gb3.predict(Xte3), gb3l.predict(Xte3))
+    posthoc_meta["D1_leak_probe"] = {
+        "temporal_class": "posthoc_terminal_leak",
+        "predictive_use": "prohibited",
+        "leak_fields_used": ["last_round"],
+        "note": "仅 post-hoc 诊断，量化泄漏代价；不是预测模型，禁止作为交付/暴露产物",
+    }
 
     # C1 负对照：训练标签置换（多种子）。期望 MAE≈2.0、AUC≈0.5。
     # 注意：特征高度共线（同指「棋盘强度」），噪声拟合出的预测仍近似落在主方向上，
@@ -656,7 +668,7 @@ def fit_all(train, test, features, features_m2):
             "mae": float(np.abs(pp - test["placement"].to_numpy(float)).mean()),
         })
 
-    return res, meta, neg
+    return res, meta, neg, posthoc_res, posthoc_meta
 
 
 # ---------------------------------------------------------------- 报告
@@ -752,7 +764,7 @@ def main():
     te = df[df["patch"] == "19.2"].reset_index(drop=True)
     features_m2 = FEATURES + [c + PCT_SUFFIX for c in PCT_FEATURES]
 
-    res_raw, meta, neg = fit_all(tr, te, FEATURES, features_m2)
+    res_raw, meta, neg, posthoc_raw, posthoc_meta = fit_all(tr, te, FEATURES, features_m2)
 
     ev = ClusterEval(te)
     results = {}
@@ -765,6 +777,14 @@ def main():
         if name == "M1_gbdt":
             calib = calib_table(te["top4"].values, pt)
             deciles = placement_deciles(te["placement"].values, pp)
+
+    # post-hoc 泄漏探针单独评估，绝不混入 results/smoke_example/predictive 产物
+    posthoc_results = {}
+    for name, (pp, pt) in posthoc_raw.items():
+        r = ev.point(pp, pt)
+        if args.boot > 0:
+            r["ci"] = ev.bootstrap(pp, pt, reps=args.boot)
+        posthoc_results[name] = r
 
     # C2 同 patch 对照：19.2 内按局 50/50 集团切分，用于区分「patch 漂移」与「模型容量」
     rng = np.random.default_rng(SEED + 7)
@@ -831,6 +851,14 @@ def main():
                         for k, v in FEATURE_DOC.items()},
         "models": meta,
         "results": results,
+        "temporal_use": "posthoc_terminal_retrodiction",
+        "posthoc_leak_probe_artifact": os.path.join(args.out, "leak_probe_posthoc.json"),
+        "evidence_grade": "MECHANISM_ONLY",
+        "claim_scope": "已知终局棋盘（淘汰时 / 冠军终局）的名次解释（retrodiction），不是赛前或局中预测",
+        "predictive_use": "prohibited",
+        "floor_comparison_allowed": False,
+        "claim_note": "0.9855 不得与 2.0 无信息地板并列读作预测效果；24 个特征赛前均不可得，赛前合法基线仅比地板低 0.0035。见 state/model_v2_leak_check.md LK-01（P0，D52 已修复）。",
+        "leak_audit_ref": "state/model_v2_leak_check.md#LK-01",
         "calibration_top4_M1": calib,
         "placement_deciles_M1": deciles,
         "in_patch_control": in_patch,
@@ -850,12 +878,30 @@ def main():
             "逐回合 / 阶段快照（快照只存终局）",
             "强化（snapshot augments 全空，match-v1 不返回；官方强化榜 101 受限）",
             "装备身份（只统计槽位数；同名装备重复计槽，见 match_semantics_audit §4）",
-            "单位血量 / 伤害 / 击杀（time_eliminated 未落盘，total_damage 恒 0）",
+            "单位血量 / 伤害 / 击杀（淘汰时点原始字段未随旧快照落盘，total_damage 恒 0）",
             "对局中操作（D 牌次数、金币收入、连胜连败、海克斯选择顺序）",
         ],
     }
     with open(os.path.join(outdir, "metrics.json"), "w") as f:
         json.dump(_json_safe(out), f, ensure_ascii=False, indent=1)
+
+    # 回归守卫：predictive 产物（metrics.json）不得出现任何泄漏字段名
+    metrics_txt = open(os.path.join(outdir, "metrics.json"), encoding="utf-8").read()
+    for _f in ("last_round", "time_eliminated", "elim_ratio"):
+        if _f in metrics_txt:
+            raise SystemExit("LK01_LEAK_FIELD_FORBIDDEN predictive_artifact=metrics.json field=%s" % _f)
+
+    posthoc_out = {
+        "use": "posthoc_diagnostic_only",
+        "predictive_use": "prohibited",
+        "temporal_class": "posthoc_terminal_leak",
+        "note": "D1 泄漏探针：仅量化把 last_round 当特征时的误用代价，不是预测模型，不进入 metrics.json/tables.md",
+        "models": posthoc_meta,
+        "results": posthoc_results,
+        "leak_audit_ref": "state/model_v2_leak_check.md#LK-01",
+    }
+    with open(os.path.join(outdir, "leak_probe_posthoc.json"), "w") as f:
+        json.dump(_json_safe(posthoc_out), f, ensure_ascii=False, indent=1)
 
     tables = md_tables(results, calib, deciles, meta, neg)
     with open(os.path.join(outdir, "tables.md"), "w") as f:

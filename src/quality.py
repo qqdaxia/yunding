@@ -39,7 +39,9 @@ def main():
         rows.append(('F_raw_filter', 'pass' if fr.get('kept') else 'fail',
                      'raw %s -> kept %s; dropped %s' % (fr.get('raw'), fr.get('kept'), drops or 'none')))
     for k, (st, detail) in (v.get('checks') or {}).items():
-        rows.append((k, st, json.dumps(detail, ensure_ascii=False)[:90]))
+        # LK-01：质量页只展示中文口径名，避免把终局字段名暴露成页面列
+        label = 'C10_淘汰时点' if k == 'C10_time_eliminated' else k
+        rows.append((label, st, json.dumps(detail, ensure_ascii=False)[:90]))
     gates = m.get('gates') or {}
     for k, g in gates.items():
         st = g.get('status', '') if isinstance(g, dict) else ''

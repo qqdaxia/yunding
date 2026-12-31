@@ -28,3 +28,4 @@
 - 2027-01-01 | 补正：引用面计数排除 state/logs；「60 处」复现不出、CSV 口径=51（不改数） | manifest 283 文件 3f59a509e356 | commit d3fb26c
 - 2027-01-01 | test(c10): 实仓断言在无 raw/state 的公开副本自动 skip | manifest 283 文件 3f59a509e356 | commit 79c66eb
 - 2027-01-01 | D59 6 单位标注+在售口径排除清单（不改值）；D60 引用计数口径锁定 *.csv 51/39/17 | manifest 284 文件 21d78eefe06a | commit cd74a58
+- 2027-01-01 | 关闭 D52 LK-01：D1 探针移出 predictive 产物为 posthoc；新增 leak_guard fail-closed 守卫与 11 例回归测试 | manifest 285 文件 da9802fc25c6 | commit 44b7fe7

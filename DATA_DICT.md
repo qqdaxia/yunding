@@ -22,7 +22,7 @@
 - **主键**：`units` 为 `(match_id, puuid, unit_seq)`；`items` 为 `(match_id, puuid, unit_seq, item_slot)`。修订前最细键 `(match_id, puuid, character_id, tier, items)` 在 11,464 局快照上撞 1,878 行 / 900 组（同人同名同星且都无装备），修订后新键碰撞 0（见 `validation.json` C7/C8 与 `src/audit.py`）。
 - **items 空值（统一为 NULL 语义）**：无装备 = 空。CSV 落盘为空字段，DuckDB `read_csv_auto` 默认读成 NULL（本轮 332,292 行），因此 **`items = ''` 永远 0 命中**；过滤无装备请用 `item_n = 0` 或 `coalesce(items,'') = ''`。`items.csv` 无行即该单位无装备。
 - **恒 0 字段隔离**：raw 的 `total_damage_to_players`、`players_eliminated` 覆盖 100% 但恒 0，**不写入快照、不进入指标**；`validation.json` C12 留档非零行数（本轮 0/0）。
-- **time_eliminated**：raw 100% 有值，落盘保留原始精度；与 `placement` 严格单调（名次越高越早淘汰），只能做描述/分层，不能当独立解释变量。容差 `time_eliminated <= game_length + 0.5s`（C10）。
+- **time_eliminated / last_round**：淘汰瞬间（冠军为终局）的 post-hoc 终局字段，raw 100% 有值；与 `placement` 严格单调（名次越高越早淘汰），只能做描述/分层，**不得作赛前特征、解释变量或预测输入**（D52 / LK-01）。容差 `time_eliminated <= game_length + 0.5s`（C10）。predictive/exposure 产物出现 `last_round`/`time_eliminated`/`elim_ratio` 或同义字段由 `src/leak_guard.py` 以错误码 `LK01_LEAK_FIELD_FORBIDDEN` fail-closed 拦截。
 - **左连接覆盖**：`participants` 与 `units` 按 `(match_id, puuid)` 左连接，`units_n=0` 的人显式保留并标 0；本轮 11,464 局下 79 人无单位行，audit 校验 `units_n=0` 人数 = 无单位行人数。
 
 

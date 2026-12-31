@@ -57,6 +57,7 @@ pip install -r requirements.txt
 - **TFT**：只有 match-v1 逐局结果与国服聚合榜，**没有站位/对位/棋盘坐标**（`unit_seq` 仅用于唯一化）；**没有强化**（match-v1 不返回 augments，D33：原因是**无合规数据源**，不是「Riot 禁止强化统计」，政策原文见 `docs/augment_source_policy.md`）；克制、站位只能机制推演。韩服逐局与国服聚合**不同源、不可混算**。
 - **JJC**：**没有逐局数据**，只有官方维表与官方阵容；不计算胜率、平均名次、登场率；F0–F3 是机制可行性分组，不得读作强弱。
 - **Ratings 只用平均名次**（`avg_placement` / `avg_rank`，越低越好），前四率仅作同向佐证；国服榜只取 `[1,8]` 内的 `avg_rank`，禁止用 `cnt/total` 推算比例。T0–T3 强度分级与证据等级是两套体系，不得混用。
+- **泄漏守卫（D52 / LK-01）**：`last_round` / `time_eliminated` / `elim_ratio` 属淘汰瞬间终局字段，只作描述；`src/leak_guard.py` 在 predictive/exposure 产物中出现即 fail-closed 报 `LK01_LEAK_FIELD_FORBIDDEN`。
 - **密钥**：`state/github.token`、`state/riot.key` 仅存本地（0600，已被 `.gitignore` 排除），不进入任何提交或 remote URL；推送前扫描 Riot 密钥前缀、GitHub token 前缀和私钥头标记，命中即中止。
 
 ## GitHub 更新说明

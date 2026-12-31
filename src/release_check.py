@@ -1,6 +1,7 @@
 """发布前检查：交付物齐全、版本与日期钉死、manifest 哈希闭合。"""
 import hashlib, json, os, sys
 import patch_util
+import leak_guard
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 R = os.path.join(ROOT, 'reports')
@@ -118,6 +119,10 @@ def check(root=ROOT):
                 oks.append('qbudget d=%d q_current=%.4f q_gate=%.4f' % (d, qc, qg))
         except Exception as e:
             fails.append('qbudget_bad %s' % e)
+    # LK-01 / D52 fail-closed：predictive/exposure 产物出现 last_round 或同义泄漏字段即失败
+    lg_fails, lg_oks = leak_guard.check(root)
+    fails.extend(lg_fails)
+    oks.extend(lg_oks)
     return fails, oks
 
 

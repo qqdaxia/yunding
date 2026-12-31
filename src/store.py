@@ -91,6 +91,8 @@ def main():
                   'tft_set': i['tft_set_number'], 'queue_id': i['queue_id'], 'game_length': i['game_length'],
                   'source': source_of(m)})
         for p in i['participants']:
+            # LK-01 / D52：last_round / time_eliminated 为淘汰瞬间（冠军为终局）的
+            # post-hoc 终局字段，仅落盘作描述与数据质量校验，禁止进入赛前特征或预测用途。
             te = p.get('time_eliminated')
             if te is None:
                 t_missing += 1

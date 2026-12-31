@@ -125,7 +125,7 @@ def main():
         fails.append('items_empty_mismatch %d vs item_n0 %d' % (empty_items, item_n0))
     if sum(int(r['item_n']) for r in U if r['match_id'] in ids) != sum(1 for r in I if r['match_id'] in ids):
         fails.append('item_rows_mismatch')
-    # time_eliminated：100% 覆盖且不超过 game_length+0.5s 容差
+    # time_eliminated：100% 覆盖且不超过 game_length+0.5s 容差（仅数据质量校验，非赛前特征）
     gl = {r['match_id']: float(r['game_length']) for r in matches}
     t_missing = t_bad = t_over = 0
     for r in P:

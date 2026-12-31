@@ -104,9 +104,9 @@ CREATE TABLE IF NOT EXISTS v2_tft.fact_participant (
     level             SMALLINT     NOT NULL,
     gold_left         SMALLINT     NOT NULL,
     gold_outlier      BOOLEAN      NOT NULL,   -- gold_left > 200
-    last_round        SMALLINT     NOT NULL,
-    time_eliminated   DECIMAL(8,2) NOT NULL,   -- 秒；raw 100% 覆盖，禁止置 NULL
-    elim_ratio        DECIMAL(6,4) NOT NULL,   -- time_eliminated / game_length_sec
+    last_round        SMALLINT     NOT NULL,   -- 终局回合（post-hoc；仅描述，禁止入模/预测）
+    time_eliminated   DECIMAL(8,2) NOT NULL,   -- 秒；raw 100% 覆盖，禁止置 NULL；post-hoc 仅描述
+    elim_ratio        DECIMAL(6,4) NOT NULL,   -- time_eliminated / game_length_sec；post-hoc 仅描述
     win_top4          BOOLEAN      NOT NULL,   -- Riot 字段名 win，语义=前四
     total_damage_to_players INTEGER NOT NULL,  -- 恒 0，仅留档
     damage_unpopulated BOOLEAN     NOT NULL,   -- 恒 true

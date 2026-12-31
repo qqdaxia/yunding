@@ -585,6 +585,7 @@ LEFT JOIN tagg      t ON t.game=p.game AND t.platform=p.platform AND t.match_id=
 4. `win_top4` 是 `placement` 的确定性函数，**不得与 `placement` 同时作为因变量**；top4 只作同号佐证（与团队主指标规范一致）。
 5. 统计门：单 patch n≥5,600 且 ≥2 个完整 patch；19.2 只有 1 个完整 patch → 证据等级上限 `exploratory_only`；发布级上限观察。
 6. H2/H3 的 `verdict` 已置 `unit_invalid`（D41/D42）。v2 不复活旧的行级口径；复测只能走 H2b/H3b（`player-match`，每臂每玩家-局最多计 1 次）。
+7. **D52 / LK-01 关闭（2027-01-01）**：`last_round` / `time_eliminated` / `elim_ratio` 及同义字段只允许出现在描述层与 post-hoc 诊断（`state/model_v2*/leak_probe_posthoc.json`，显式标 `posthoc_diagnostic_only` / `predictive_use=prohibited`）；`src/leak_guard.py` 在 predictive/exposure 产物上 fail-closed（错误码 `LK01_LEAK_FIELD_FORBIDDEN`），接入 `run_all.sh` 与 `release_check.py`。
 
 ### 8.6 一致性对拍
 
