@@ -5,7 +5,9 @@
 事后无法复现。本脚本把可定义的口径全部列出来，分别给出现次数 / 命中行数 / 命中文件数，
 用于登记口径差，不改任何被计数的文件。
 
-口径一律基于 git 已跟踪文件（git ls-files），因此可被任何人复算。
+口径一律基于 git 已跟踪文件（git ls-files，排除 state/ 与 logs/ 生成物），因此可被任何人复算。
+注意：docs/ 与「含 docs」的口径会把登记本文自身算进去，数字随文档增长而上升；
+稳定口径是 reports/、store/、*.csv、*.html（不含 docs）。
 用法：
     python3 src/count_name_citations.py                  # 默认计数 阿卡丽 / 阿卡莉
     python3 src/count_name_citations.py 塔莉垭 塔莉娅
@@ -23,7 +25,9 @@ OUT = os.path.join(ROOT, 'state', 'citation_count.json')
 
 def tracked():
     out = subprocess.run(['git', 'ls-files'], cwd=ROOT, capture_output=True, text=True, check=True)
-    return [p for p in out.stdout.splitlines() if os.path.isfile(os.path.join(ROOT, p))]
+    # state/ 与 logs/ 是生成物（本脚本自己的输出也在里面），算进引用面会自我放大
+    return [p for p in out.stdout.splitlines()
+            if os.path.isfile(os.path.join(ROOT, p)) and not p.startswith(('state/', 'logs/'))]
 
 
 def scopes(files):
