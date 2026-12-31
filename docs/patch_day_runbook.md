@@ -425,7 +425,7 @@ python3 src/audit.py
 |---|---|---|
 | `status` | 不是 `fail`；`warn` 允许，且只应来自 C5 | `fail` 停线，逐项看 C1–C12 |
 | C1 名次均衡 | 1–8 每个名次各出现 `n_matches` 次 | 停 |
-| C2 单赛季 | 快照内 `tft_set` 只有 1 个值 | 停；若为 20 见 §4.4 |
+| C2 单赛季 | 快照内 `tft_set` 只有 1 个值 | 停；若为 20 见 §3.6 |
 | C3 单队列 | `queue_id` 只有 1100 | 停 |
 | C4 八人 | 每局参与者恰好 8 | 停 |
 | C5 强化 | 全空时 `warn`，不是故障（D33：无合规数据源） | 不阻断，但不得做强化使用率 |
@@ -564,7 +564,7 @@ TFT_VERSION=<19.3 完整版本号> python3 src/quick_official.py
 python3 src/official_gate.py
 ```
 
-玩家可见的过期提示模板见 §5.3。
+玩家可见的过期提示模板见 §4.3。
 
 ---
 

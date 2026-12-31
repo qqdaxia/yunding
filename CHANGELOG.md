@@ -35,3 +35,4 @@
 - 2027-01-01 | 19.3 演练收口：GAP-06…09 修复（g7_accept/日历双源/去硬编码/audit 子集），演练 27 PASS 0 GAP，manifest 293 | manifest 293 文件 277176655a8e | commit f0a996c
 - 2027-01-01 | 新增 19.3 样本门预注册 PREREG_19.3 v1.0（per-arm 5907/13633、本轮只能 exploratory） | manifest 294 文件 39f184e6dedc | commit 3ea4d9a
 - 2027-01-01 | docs(runbook): 补丁日手册 v2 门禁口径 + 契约状态同步 | manifest 294 文件 78bbff87174d | commit f2d9e92
+- 2027-01-01 | docs(runbook): 修正章节交叉引用（C2 指向 3.6、过期模板指向 4.3），manifest 294 | manifest 294 文件 062d01761478 | commit a700ae6
