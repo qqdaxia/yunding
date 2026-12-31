@@ -106,7 +106,7 @@
 </ul>
 <p><strong>不确定项</strong></p>
 <ul>
-<li>强化（augments）没有使用率/胜率：match-v1 不返回 augments（D33），官方 <code>tft_augment_rank</code> 访问受限，wiki 无 Set 19 清单；本文只给强化名称与机制优先级。</li>
+<li>强化（augments）没有使用率/胜率：<b>无合规数据源</b>（D33）——match-v1 不返回逐局 augments（C1 原始响应核验：20 抽样 + 全语料 13,667 个 raw 文件 <code>grep -i augment</code> 命中 0），官方 <code>tft_augment_rank</code> 返回 101 访问受限，wiki 无 Set 19 清单；CDragon <code>TFTSet19</code> 只有维表（353 条，无逐局使用）；政策原文见 <code>docs/augment_source_policy.md</code>。本文只给强化名称与机制优先级。</li>
 <li>无逐局对位/lobby 数据：克制、站位、对位只能机制推演或经验（U-03）；切后排威胁名单据技能文本推定，未对局验证。</li>
 <li>三件套分母未解，BiS 只能经验级；CDragon 最高 Set18，禁用于 19.2。</li>
 <li>凯尔：公告同条备注「目前存在BUG，将于后续版本修复」，实际生效待验证。</li>

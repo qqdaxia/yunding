@@ -38,7 +38,7 @@ DDL 原样执行，创建 **13 个对象**：`v2_tft` 下 9 张表（`dim_patch`
 | `fact_unit_slot` | 769,765 | = `units.csv` 行数 = `sum(units_n)` |
 | `fact_item_slot` | 1,113,995 | = `items.csv` 行数 = `sum(item_n)` |
 | `fact_trait_active` | 933,783 | = `traits.csv` 行数 = `sum(traits_n)` |
-| `fact_augment` | 0 | 源无该数组（D33），建表留位 |
+| `fact_augment` | 0 | 源无该数组（D33，**无合规数据源**：match-v1 不返回、`tft_augment_rank` 101 受限、Wiki 无 Set19 清单），建表留位 |
 | `key_quarantine` | 3 | 2 个单位 + 1 个装备占位 |
 
 装载耗时 38 s（DDL 0.1 s / match 6.3 s / participant 11.6 s / unit 20.8 s / item 24.7 s / trait 35.2 s / quarantine 37.7 s），全程未触发 6 GB 内存上限（未单独测峰值）。**DuckDB 2.0.1 强制外键**：按 `dim → match → participant → unit → item/trait` 顺序插入，1.1 M 子行外键校验均在秒级完成，无需 `PRAGMA disable`；`traits_n`/`augments_n` 在插入时算好（未用事后 UPDATE），与 DDL 注释一致。

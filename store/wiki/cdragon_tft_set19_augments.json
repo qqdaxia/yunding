@@ -1,0 +1,8457 @@
+{
+ "source_url": "https://raw.communitydragon.org/latest/cdragon/tft/zh_cn.json",
+ "fetched_at": "2027-01-01T00:50:51+08:00",
+ "file_sha256": "b19e6c67c3f38bdabfdbe6922f1b6935a52350cdf74b8358d8a1f3c410d60c79",
+ "file_bytes": 12363037,
+ "mutator": "TFTSet19",
+ "set_name": "第19赛季",
+ "augment_list": [
+  "DA_LevelUp",
+  "DA_HedgeFund",
+  "DA_WorththeWait",
+  "DA_WorththeWaitII",
+  "DA_PatientStudy",
+  "DA_BuriedTreasuresIII",
+  "DA_GlassCannon_Gold",
+  "DA_ItemGrabBag",
+  "DA_CalledShot",
+  "DA_GlassCannon_Silver",
+  "DA_HeroicGrabBag",
+  "DA_HeroicGrabBagPlus",
+  "DA_HeroicGrabBagPlusPlus",
+  "DA_InvestmentStrategy",
+  "DA_OneBuffTwoBuff",
+  "DA_PortableForge",
+  "DA_SilverSpoon",
+  "DA_CalculatedLoss",
+  "DA_RollingForDays",
+  "DA_LatentForge",
+  "DA_IronAssets",
+  "DA_InvestedPlus",
+  "DA_InvestedPlusPlus",
+  "DA_HealingOrbsI",
+  "DA_HealingOrbsII",
+  "DA_ShoppingSpree",
+  "DA_SwordOverflow",
+  "DA_TradeSector",
+  "DA_UpwardMobility",
+  "DA_InvestmentStrategyI",
+  "DA_CaretakersFavor",
+  "DA_YoungAndWildAndFree",
+  "DA_BeltOverflow",
+  "DA_PrismaticTicket",
+  "DA_PatienceIsAVirtue",
+  "DA_LivingForge",
+  "DA_Epoch",
+  "DA_EpochPlus",
+  "DA_WandOverflow",
+  "DA_Kingslayer",
+  "DA_CookingPot",
+  "DA_RadiantRelic",
+  "DA_HardBargain",
+  "DA_Min_Max",
+  "DA_FocusedFire",
+  "DA_ExtraBuckles",
+  "DA_MakeshiftArmorI",
+  "DA_MakeshiftArmorII",
+  "DA_CryMeARiver",
+  "DA_BandOfThieves",
+  "DA_BandOfThievesII",
+  "DA_BandOfThievesIIPlus",
+  "DA_BandOfThievesIIPlusPlus",
+  "DA_GroupHugI",
+  "DA_GroupHugII",
+  "DA_BacklineBlueprint",
+  "DA_GoldenEgg",
+  "DA_TradeSectorPlus",
+  "DA_BackupBows",
+  "DA_CarveAPath",
+  "DA_LuckyGloves",
+  "DA_LuckyGlovesPlus",
+  "DA_MoneyHungry_NotBroken",
+  "DA_MoneyHungryPlus",
+  "DA_MoneyMonsoon",
+  "DA_Slammin",
+  "DA_SlamminPlus",
+  "DA_CraftedCrafting",
+  "DA_PandorasItemsI",
+  "DA_PandorasItemsIIPlus",
+  "DA_PandorasItemsIII",
+  "DA_SalvageBin",
+  "DA_SalvageBinPlus",
+  "DA_ClearMind",
+  "DA_CelestialBlessingI",
+  "DA_CelestialBlessingII",
+  "DA_CelestialBlessingIII",
+  "DA_AdvancedLoan",
+  "DA_AdvancedLoanPlus",
+  "DA_Pilfer",
+  "DA_TeamBuilding",
+  "DA_RadiantRascal",
+  "DA_GainGold",
+  "DA_LateGameSpecialist",
+  "DA_SmallGrabBag",
+  "DA_ForgeAFriend",
+  "DA_HoldTheLine",
+  "DA_FindYourCenter",
+  "DA_LegionOfThrees",
+  "DA_BirthdayReunion",
+  "DA_TacticiansKitchen",
+  "DA_Flexible",
+  "DA_EpicRolldown",
+  "DA_LateGameScaling",
+  "DA_SoloPlate",
+  "DA_TwinGuardians",
+  "DA_PromisedProtection",
+  "DA_CommerceCore",
+  "DA_BodyguardTraining",
+  "DA_SpeedyDoubleKill",
+  "DA_ForgedInStrength",
+  "DA_SoulAwakening",
+  "DA_FlowingTears",
+  "DA_TheGoldenDragon",
+  "DA_ShimmerscaleEssence",
+  "DA_SeraphimsStaff",
+  "DA_ArcaneViktory",
+  "DA_GiantAndMighty",
+  "DA_WovenMagic",
+  "DA_MaxBuild",
+  "DA_Hustler",
+  "DA_SliceOfLife",
+  "DA_SoloLeveling",
+  "DA_AugmentedPower",
+  "DA_Staffsmith",
+  "DA_Swordsmith",
+  "DA_InfinityProtection",
+  "DA_WeStickTogether",
+  "DA_ElectrochargeI",
+  "DA_ElectrochargeII",
+  "DA_DoubleTrouble",
+  "DA_CognitiveOverload",
+  "DA_Dummify",
+  "DA_EarlyLearnings",
+  "DA_KickStart",
+  "DA_BaronsLair",
+  "DA_HeartOfSteel",
+  "DA_CursedCrown",
+  "DA_Corrosion",
+  "DA_BoxingLessons",
+  "DA_Ascension",
+  "DA_NoScoutNoPivot",
+  "DA_GildedSteel",
+  "DA_Replication",
+  "DA_SweetTreats",
+  "DA_MagicRoll",
+  "DA_SlightlyMagicRoll",
+  "DA_ExpectedUnexpectedness",
+  "DA_FrontlineFoundation",
+  "DA_SpiritOfRedemption",
+  "DA_TheTower",
+  "DA_ExclusiveCustomization",
+  "DA_Warpath",
+  "DA_DeadlierBlades",
+  "DA_FeelingLucky",
+  "DA_ComebackStory",
+  "DA_CallToChaos",
+  "DA_LuxurySubscription",
+  "DA_ComponentQuest",
+  "DA_NestingAnvils",
+  "DA_NestingAnvilsPlus",
+  "DA_ChampDelivery",
+  "DA_ChampDeliveryPlus",
+  "DA_ChampDeliveryPlusPlus",
+  "DA_VerticalityI",
+  "DA_VerticalityII",
+  "DA_VerticalityIII",
+  "DA_CapitalGainsI",
+  "DA_CapitalGainsII",
+  "DA_FutureFocused",
+  "DA_QuickStreaks",
+  "DA_ClutteredMind",
+  "DA_BirthdayPresent",
+  "DA_GoldenGamble",
+  "DA_GoldenGamblePlus",
+  "DA_GoldenGamblePlusPlus",
+  "DA_UrfsGrabBag",
+  "DA_URF",
+  "DA_PartialAscension",
+  "DA_Expedition",
+  "DA_TonsOfStatsI",
+  "DA_TonsOfStatsII",
+  "DA_BoosterPack",
+  "DA_BoosterPackPlus",
+  "DA_BoosterPackPlusPlus",
+  "DA_CyberneticUplink_Gold",
+  "DA_CyberneticImplants_Gold",
+  "DA_PlotArmor",
+  "DA_ItsMeBaby",
+  "DA_DeadlierCaps",
+  "DA_GoldDestiny",
+  "DA_GoldDestinyPlus",
+  "DA_SilverDestiny",
+  "DA_SilverDestinyPlus",
+  "DA_SilverDestinyPlusPlus",
+  "DA_PrismaticDestiny",
+  "DA_PrismaticDestinyPlus",
+  "DA_MissedConnections",
+  "DA_Swiftstriker19_DeathByAThousandCuts",
+  "DA_Choreographer19_DanceParty",
+  "DA_DemonVision19_Deathbringer",
+  "DA_DemonVision19_RockAllNite",
+  "DA_Heavenscale19_TheImmortalJourney",
+  "DA_ConstructACompanion",
+  "DA_SpreadingRoots",
+  "DA_SpreadingRootsPlus",
+  "DA_TheTraitTree",
+  "DA_TheTraitTreePlus",
+  "DA_TimeSkip",
+  "DA_TraitLadder",
+  "DA_PandorasBench",
+  "DA_Recombobulator",
+  "DA_19_ArcanistCrown",
+  "DA_19_ChoreographerCrown",
+  "DA_19_DemonVisionCrown",
+  "DA_19_HeartsteelCrown",
+  "DA_19_HitmakerCrown",
+  "DA_19_IllBeatsCrown",
+  "DA_19_IonicSparkCrown",
+  "DA_19_JazzCrown",
+  "DA_19_KDACrown",
+  "DA_19_MosherCrown",
+  "DA_19_OceanSongCrown",
+  "DA_19_PentakillCrown",
+  "DA_19_RenegadeCrown",
+  "DA_19_SwiftstrikerCrown",
+  "DA_19_TrueDamageCrown",
+  "DA_19_VirtuososCrown",
+  "DA_TrueDamage19_PainIntoPassion",
+  "DA_19_ArcanistCirclet",
+  "DA_19_ChoreographerCirclet",
+  "DA_19_DemonVisionCirclet",
+  "DA_19_HeartsteelCirclet",
+  "DA_19_HitmakerCirclet",
+  "DA_19_IllBeatsCirclet",
+  "DA_19_IonicSparkCirclet",
+  "DA_19_JazzCirclet",
+  "DA_19_KDACirclet",
+  "DA_19_MosherCirclet",
+  "DA_19_OceanSongCirclet",
+  "DA_19_PentakillCirclet",
+  "DA_19_RenegadeCirclet",
+  "DA_19_SwiftstrikerCirclet",
+  "DA_19_TrueDamageCirclet",
+  "DA_19_VirtuososCirclet",
+  "DA_IonicSpark19_LightUpTheSky",
+  "DA_IonicSpark19_ForeverBurningBrighter",
+  "DA_IonicSpark19_OurHeartsAligned",
+  "DA_Glitterbomb19_RerollExe",
+  "DA_MadScience",
+  "DA_19_AimHigh",
+  "DA_CritQuintessence",
+  "DA_19_PyramidScheme",
+  "DA_19_PyramidScheme_Level2",
+  "DA_19_PyramidScheme_Level3",
+  "DA_19_PyramidScheme_Level4",
+  "DA_19_PyramidScheme_Level5",
+  "DA_19_PyramidScheme_Level6",
+  "DA_19_PyramidScheme_Level7",
+  "DA_19_PyramidScheme_Level8",
+  "DA_DuplicatorDeal",
+  "DA_BeltSmith1",
+  "DA_BeltSmith2",
+  "DA_SwordSmith1",
+  "DA_StaffSmith1",
+  "DA_19_HeartsteelPrismaticTour",
+  "DA_19_HeartsteelPrismaticTourPlus",
+  "DA_19_IonicSparkPrismaticTour",
+  "DA_19_IonicSparkPrismaticTourPlus",
+  "DA_19_KDAPrismaticTour",
+  "DA_19_KDAPrismaticTourPlus",
+  "DA_19_PentakillPrismaticTour",
+  "DA_19_PentakillPrismaticTourPlus",
+  "DA_19_TrueDamagePrismaticTour",
+  "DA_Cloning",
+  "DA_VIPAccess",
+  "DA_VIPAccessPlus",
+  "DA_VIPAccessPlusPlus",
+  "DA_PandorasBox",
+  "DA_VIPAccessII",
+  "DA_VIPAccessIIPlus",
+  "DA_StatsOnStats",
+  "DA_StatsOnStatsII",
+  "DA_ArmorStand",
+  "DA_Steamroll",
+  "DA_BoosterBox",
+  "DA_Augment19_Heartsteel_SmallSquad",
+  "DA_Olaf19_HeroAugment",
+  "DA_Sett19_HeroAugment",
+  "DA_ChampionAirdrop",
+  "DA_Pinata",
+  "DA_Augment19_Manager_StakeholderMeeting",
+  "DA_Augment19_Manager_StakeholderMeetingLate",
+  "DA_Augment19_Manager_ManagementTrack",
+  "DA_Augment19_Manager_ManagementTrackPlus",
+  "DA_Lillia19_HeroAugment",
+  "DA_Oceansong19_EconAugment",
+  "DA_Classical19_CombatAugment",
+  "DA_SubmitToThePit",
+  "DA_ThreeFourTime",
+  "DA_FourFourTime",
+  "DA_ArmedAndGenerous",
+  "DA_BattleOfTheBands",
+  "DA_WorldTour",
+  "DA_Royalties",
+  "DA_ThatsThatEspresso",
+  "DA_StarOfTheShow",
+  "DA_DangerousDuet",
+  "DA_DangerousDuetII",
+  "DA_DangerousDuetIII",
+  "DA_Renekton19_HeroAugment",
+  "DA_Jazz19_DigOnThis",
+  "DA_KDA19_StarPower",
+  "DA_KDA19_RunningWild",
+  "DA_18_WeightTheWorth",
+  "DA_BuildABud",
+  "DA_18_FOURcing",
+  "DA_BonusGiftPlus",
+  "DA_BonusGift",
+  "DA_OneTwosThree",
+  "DA_OneTwoFive",
+  "DA_GoodForSomethingI",
+  "DA_DuoQueue",
+  "DA_CaretakersAlly",
+  "DA_BranchingOutPlus",
+  "DA_BranchingOut",
+  "DA_AllThatShimmers+",
+  "DA_AllThatShimmers",
+  "DA_Annie19_HeroAugment",
+  "DA_FighterFlight",
+  "DA_FighterFlightII",
+  "DA_Elise19_HeroAugment",
+  "DA_Renegade19_HighRolling",
+  "DA_ReunionShowI",
+  "DA_ReunionShowII",
+  "DA_CritQuintessence",
+  "DA_TankApprentice",
+  "DA_FighterApprentice",
+  "DA_MarksmanApprentice",
+  "DA_CasterApprentice",
+  "DA_CheatCode",
+  "DA_Kennen19_HeroAugment",
+  "DA_CheatCodeGold",
+  "DA_CheatCodePrismatic",
+  "DA_GoodFOURtune",
+  "DA_GainGold",
+  "DA_FeelingLucky",
+  "DA_Omelas",
+  "DA_KnowledgeDownload",
+  "DA_GainGold",
+  "DA_BundleOShrooms",
+  "DA_BundleOShrooms",
+  "DA_Pentakill19_GatheringStorm",
+  "DA_Augment19_Heartsteel_BigSolo",
+  "DA_TheDrop",
+  "DA_TheDropGold",
+  "DA_ThreeStepsAhead",
+  "DA_PandorasItemsIIMinus",
+  "DA_PandorasItemsIIPlusPlus",
+  "DA_BigGrabBag",
+  "DA_JeweledLotus_I",
+  "DA_JeweledLotus_II",
+  "DA_19_HundredPercentChanceOfSlay"
+ ],
+ "augment_detail": {
+  "DA_LevelUp": {
+   "name": "升级咯！",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_HedgeFund": {
+   "name": "对冲基金",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_WorththeWait": {
+   "name": "值得等待",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_WorththeWaitII": {
+   "name": "值得等待 II",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_PatientStudy": {
+   "name": "耐心学习",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BuriedTreasuresIII": {
+   "name": "珍藏财宝 III",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_GlassCannon_Gold": {
+   "name": "玻璃大炮 II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ItemGrabBag": {
+   "name": "装备百宝袋",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CalledShot": {
+   "name": "进攻宣告",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_GlassCannon_Silver": {
+   "name": "玻璃大炮",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_HeroicGrabBag": {
+   "name": "英勇福袋",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_HeroicGrabBagPlus": {
+   "name": "英勇福袋+",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_HeroicGrabBagPlusPlus": {
+   "name": "英勇福袋++",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_InvestmentStrategy": {
+   "name": "投资策略 II",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_OneBuffTwoBuff": {
+   "name": "1个霸符，2个霸符",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_PortableForge": {
+   "name": "便携锻炉",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SilverSpoon": {
+   "name": "银汤匙",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CalculatedLoss": {
+   "name": "存心失利",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_RollingForDays": {
+   "name": "D个痛快！",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_LatentForge": {
+   "name": "休眠锻炉",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_IronAssets": {
+   "name": "黑铁资产",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_InvestedPlus": {
+   "name": "投资+",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_InvestedPlusPlus": {
+   "name": "投资++",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_HealingOrbsI": {
+   "name": "治疗法球",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_HealingOrbsII": {
+   "name": "治疗法球 II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ShoppingSpree": {
+   "name": "大买特买",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SwordOverflow": {
+   "name": "大剑溢流",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_TradeSector": {
+   "name": "DD街区",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_UpwardMobility": {
+   "name": "上进心",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_InvestmentStrategyI": {
+   "name": "投资策略",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CaretakersFavor": {
+   "name": "游神的眷顾",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_YoungAndWildAndFree": {
+   "name": "不拘一格",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BeltOverflow": {
+   "name": "腰带溢流",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_PrismaticTicket": {
+   "name": "棱彩门票",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_PatienceIsAVirtue": {
+   "name": "耐心是一种美德",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_LivingForge": {
+   "name": "活体锻炉",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Epoch": {
+   "name": "新纪元",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_EpochPlus": {
+   "name": "新纪元+",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_WandOverflow": {
+   "name": "法杖溢流",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Kingslayer": {
+   "name": "弑君突刺",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CookingPot": {
+   "name": "金色炊具",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_RadiantRelic": {
+   "name": "光明圣物",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_HardBargain": {
+   "name": "砍价高手",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Min_Max": {
+   "name": "可大可小",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_FocusedFire": {
+   "name": "集中火力",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ExtraBuckles": {
+   "name": "战时补给：巨人腰带",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_MakeshiftArmorI": {
+   "name": "应急护甲",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_MakeshiftArmorII": {
+   "name": "应急护甲 II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CryMeARiver": {
+   "name": "泪流成河",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BandOfThieves": {
+   "name": "窃贼帮派",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BandOfThievesII": {
+   "name": "窃贼帮派 II",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BandOfThievesIIPlus": {
+   "name": "窃贼帮派 II+",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BandOfThievesIIPlusPlus": {
+   "name": "窃贼帮派 II++",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_GroupHugI": {
+   "name": "拥抱",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_GroupHugII": {
+   "name": "拥抱 II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BacklineBlueprint": {
+   "name": "后排蓝图",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_GoldenEgg": {
+   "name": "金蛋",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_TradeSectorPlus": {
+   "name": "DD街区+",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BackupBows": {
+   "name": "战时补给：反曲之弓",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CarveAPath": {
+   "name": "战时补给：暴风大剑",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_LuckyGloves": {
+   "name": "幸运手套",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_LuckyGlovesPlus": {
+   "name": "幸运手套+",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_MoneyHungry_NotBroken": {
+   "name": "贪财",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_MoneyHungryPlus": {
+   "name": "贪财+",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_MoneyMonsoon": {
+   "name": "摇钱树",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Slammin": {
+   "name": "物尽其用",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SlamminPlus": {
+   "name": "物尽其用+",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CraftedCrafting": {
+   "name": "精心打造",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_PandorasItemsI": {
+   "name": "潘朵拉的装备",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_PandorasItemsIIPlus": {
+   "name": "潘朵拉的装备 II+",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_PandorasItemsIII": {
+   "name": "潘朵拉的装备 III",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SalvageBin": {
+   "name": "打捞桶",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SalvageBinPlus": {
+   "name": "打捞桶+",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ClearMind": {
+   "name": "清晰头脑",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CelestialBlessingI": {
+   "name": "星界赐福",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CelestialBlessingII": {
+   "name": "星界赐福 II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CelestialBlessingIII": {
+   "name": "星界赐福 III",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_AdvancedLoan": {
+   "name": "高级贷款",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_AdvancedLoanPlus": {
+   "name": "高级贷款+",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Pilfer": {
+   "name": "挖角",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_TeamBuilding": {
+   "name": "团队建设",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_RadiantRascal": {
+   "name": "光明无赖",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_GainGold": {
+   "name": "获得21金币",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_LateGameSpecialist": {
+   "name": "后期专家",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SmallGrabBag": {
+   "name": "小小福袋",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ForgeAFriend": {
+   "name": "锻造挚友",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_HoldTheLine": {
+   "name": "坚守防线",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_FindYourCenter": {
+   "name": "C位的觉悟",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_LegionOfThrees": {
+   "name": "三幻神",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BirthdayReunion": {
+   "name": "生日聚会",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_TacticiansKitchen": {
+   "name": "锅铲厨房",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Flexible": {
+   "name": "灵活摇摆",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_EpicRolldown": {
+   "name": "8级D干的传说",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_LateGameScaling": {
+   "name": "后期收益",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SoloPlate": {
+   "name": "单身板甲",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_TwinGuardians": {
+   "name": "双子守护神",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_PromisedProtection": {
+   "name": "承诺之护",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CommerceCore": {
+   "name": "贸易中心",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BodyguardTraining": {
+   "name": "利落保镖",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SpeedyDoubleKill": {
+   "name": "一波带走俩",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ForgedInStrength": {
+   "name": "神力天铸",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SoulAwakening": {
+   "name": "灵魂唤醒",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_FlowingTears": {
+   "name": "战时补给：女神之泪",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_TheGoldenDragon": {
+   "name": "金霖龙",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ShimmerscaleEssence": {
+   "name": "金鳞精萃",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SeraphimsStaff": {
+   "name": "炽天使之拥",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ArcaneViktory": {
+   "name": "双城赢家",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_GiantAndMighty": {
+   "name": "大而有力",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_WovenMagic": {
+   "name": "纺织魔法",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_MaxBuild": {
+   "name": "顶尖构筑",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Hustler": {
+   "name": "花到上头",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SliceOfLife": {
+   "name": "人生切片",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SoloLeveling": {
+   "name": "独自升级",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_AugmentedPower": {
+   "name": "强化之能量",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Staffsmith": {
+   "name": "杖之工匠 II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Swordsmith": {
+   "name": "剑之工匠 II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_InfinityProtection": {
+   "name": "三相庇护",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_WeStickTogether": {
+   "name": "水乳交融",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ElectrochargeI": {
+   "name": "电火花",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ElectrochargeII": {
+   "name": "电火花 II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_DoubleTrouble": {
+   "name": "好事成双",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CognitiveOverload": {
+   "name": "认知过载",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Dummify": {
+   "name": "假人化",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_EarlyLearnings": {
+   "name": "宝宝学院",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_KickStart": {
+   "name": "博弈开启",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BaronsLair": {
+   "name": "男爵幻域",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_HeartOfSteel": {
+   "name": "心之钢",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CursedCrown": {
+   "name": "诅咒冠冕",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Corrosion": {
+   "name": "腐蚀",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BoxingLessons": {
+   "name": "拳击课程",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Ascension": {
+   "name": "飞升",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_NoScoutNoPivot": {
+   "name": "不侦察，不变阵",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_GildedSteel": {
+   "name": "镀金钢铁",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Replication": {
+   "name": "反响",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SweetTreats": {
+   "name": "甜点",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_MagicRoll": {
+   "name": "魔法投掷",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SlightlyMagicRoll": {
+   "name": "轻量魔法投掷",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ExpectedUnexpectedness": {
+   "name": "意料之中的意外",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_FrontlineFoundation": {
+   "name": "前线地基",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SpiritOfRedemption": {
+   "name": "救赎盔甲",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_TheTower": {
+   "name": "高塔",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ExclusiveCustomization": {
+   "name": "专属定制",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Warpath": {
+   "name": "征战之路",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_DeadlierBlades": {
+   "name": "更要命的战刃",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_FeelingLucky": {
+   "name": "手气不错",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ComebackStory": {
+   "name": "绝境反击",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CallToChaos": {
+   "name": "混沌召唤",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_LuxurySubscription": {
+   "name": "奢侈品订购",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ComponentQuest": {
+   "name": "基础装备大冒险",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_NestingAnvils": {
+   "name": "锻造器套娃",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_NestingAnvilsPlus": {
+   "name": "锻造器套娃+",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ChampDelivery": {
+   "name": "弈子配送",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ChampDeliveryPlus": {
+   "name": "弈子配送+",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ChampDeliveryPlusPlus": {
+   "name": "弈子配送++",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_VerticalityI": {
+   "name": "纵深",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_VerticalityII": {
+   "name": "纵深 II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_VerticalityIII": {
+   "name": "纵深 III",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CapitalGainsI": {
+   "name": "资本利得",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CapitalGainsII": {
+   "name": "资本利得 II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_FutureFocused": {
+   "name": "高瞻远瞩",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_QuickStreaks": {
+   "name": "连败连胜才能连鸡",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ClutteredMind": {
+   "name": "纷乱头脑",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BirthdayPresent": {
+   "name": "生日礼物",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_GoldenGamble": {
+   "name": "黄金赌约",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_GoldenGamblePlus": {
+   "name": "黄金赌约+",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_GoldenGamblePlusPlus": {
+   "name": "黄金赌约++",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_UrfsGrabBag": {
+   "name": "阿福的百宝袋",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_URF": {
+   "name": "厨神阿福",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_PartialAscension": {
+   "name": "部分飞升",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Expedition": {
+   "name": "远征",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_TonsOfStatsI": {
+   "name": "成吨的属性",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_TonsOfStatsII": {
+   "name": "成吨的属性！",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BoosterPack": {
+   "name": "扩展包",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BoosterPackPlus": {
+   "name": "扩展包+",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BoosterPackPlusPlus": {
+   "name": "扩展包++",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CyberneticUplink_Gold": {
+   "name": "源计划上行链路",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CyberneticImplants_Gold": {
+   "name": "源计划植入",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_PlotArmor": {
+   "name": "应急护盾",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ItsMeBaby": {
+   "name": "是我，宝贝！",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_DeadlierCaps": {
+   "name": "更要命的帽子",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_GoldDestiny": {
+   "name": "黄金命运",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_GoldDestinyPlus": {
+   "name": "黄金命运+",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SilverDestiny": {
+   "name": "白银命运",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SilverDestinyPlus": {
+   "name": "白银命运+",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SilverDestinyPlusPlus": {
+   "name": "白银命运++",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_PrismaticDestiny": {
+   "name": "棱彩命运",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_PrismaticDestinyPlus": {
+   "name": "棱彩命运+",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_MissedConnections": {
+   "name": "别再错过",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Swiftstriker19_DeathByAThousandCuts": {
+   "name": "千刀万剐",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Choreographer19_DanceParty": {
+   "name": "舞蹈派对",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_DemonVision19_Deathbringer": {
+   "name": "寄灭绝于偶像",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_DemonVision19_RockAllNite": {
+   "name": "彻夜摇滚",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Heavenscale19_TheImmortalJourney": {
+   "name": "我欲成仙",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ConstructACompanion": {
+   "name": "挑个好伙计！",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SpreadingRoots": {
+   "name": "蔓延之根",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SpreadingRootsPlus": {
+   "name": "蔓延之根+",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_TheTraitTree": {
+   "name": "羁绊树",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_TheTraitTreePlus": {
+   "name": "羁绊树+",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_TimeSkip": {
+   "name": "时间跳跃",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_TraitLadder": {
+   "name": "羁绊天梯",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_PandorasBench": {
+   "name": "潘朵拉的备战席",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Recombobulator": {
+   "name": "变形重组器",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_ArcanistCrown": {
+   "name": "法师之冕",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_ChoreographerCrown": {
+   "name": "编舞师之冕",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_DemonVisionCrown": {
+   "name": "摇滚恶魔之冕",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_HeartsteelCrown": {
+   "name": "心之钢之冕",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_HitmakerCrown": {
+   "name": "音乐制作人之冕",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_IllBeatsCrown": {
+   "name": "大触打击乐之冕",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_IonicSparkCrown": {
+   "name": "离子火花之冕",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_JazzCrown": {
+   "name": "爵士乐之冕",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_KDACrown": {
+   "name": "K/DA之冕",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_MosherCrown": {
+   "name": "舞者之冕",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_OceanSongCrown": {
+   "name": "海之歌之冕",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_PentakillCrown": {
+   "name": "五杀乐队之冕",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_RenegadeCrown": {
+   "name": "非主流之冕",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_SwiftstrikerCrown": {
+   "name": "迅击鼓手之冕",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_TrueDamageCrown": {
+   "name": "真实伤害之冕",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_VirtuososCrown": {
+   "name": "古典乐之冕",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_TrueDamage19_PainIntoPassion": {
+   "name": "化痛苦为激情",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_ArcanistCirclet": {
+   "name": "法师之环",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_ChoreographerCirclet": {
+   "name": "编舞师之环",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_DemonVisionCirclet": {
+   "name": "摇滚恶魔之环",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_HeartsteelCirclet": {
+   "name": "心之钢之环",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_HitmakerCirclet": {
+   "name": "音乐制作人之环",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_IllBeatsCirclet": {
+   "name": "大触打击乐之环",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_IonicSparkCirclet": {
+   "name": "离子火花之环",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_JazzCirclet": {
+   "name": "爵士乐之环",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_KDACirclet": {
+   "name": "K/DA之环",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_MosherCirclet": {
+   "name": "舞者之环",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_OceanSongCirclet": {
+   "name": "海之歌之环",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_PentakillCirclet": {
+   "name": "五杀乐队之环",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_RenegadeCirclet": {
+   "name": "非主流之环",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_SwiftstrikerCirclet": {
+   "name": "迅击鼓手之环",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_TrueDamageCirclet": {
+   "name": "真实伤害之环",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_VirtuososCirclet": {
+   "name": "古典乐之环",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_IonicSpark19_LightUpTheSky": {
+   "name": "夜空正被点亮",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_IonicSpark19_ForeverBurningBrighter": {
+   "name": "各绽异彩，光芒万丈",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_IonicSpark19_OurHeartsAligned": {
+   "name": "声浪高涨，心跳合拍",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Glitterbomb19_RerollExe": {
+   "name": "刷新.exe",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_MadScience": {
+   "name": "科学狂人",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_AimHigh": {
+   "name": "志存高远",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CritQuintessence": {
+   "name": "暴击符文",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_PyramidScheme": {
+   "name": "金字塔骗局",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_PyramidScheme_Level2": {
+   "name": "金字塔骗局，等级2",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_PyramidScheme_Level3": {
+   "name": "金字塔骗局，等级3",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_PyramidScheme_Level4": {
+   "name": "金字塔骗局，等级4",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_PyramidScheme_Level5": {
+   "name": "金字塔骗局，等级5",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_PyramidScheme_Level6": {
+   "name": "金字塔骗局，等级6",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_PyramidScheme_Level7": {
+   "name": "金字塔骗局，等级7",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_PyramidScheme_Level8": {
+   "name": "金字塔骗局，等级8",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_DuplicatorDeal": {
+   "name": "盗宗逆徒",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BeltSmith1": {
+   "name": "带之工匠",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BeltSmith2": {
+   "name": "带之工匠 II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SwordSmith1": {
+   "name": "剑之工匠",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_StaffSmith1": {
+   "name": "杖之工匠",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_HeartsteelPrismaticTour": {
+   "name": "棱彩巡演：心之钢",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_HeartsteelPrismaticTourPlus": {
+   "name": "棱彩巡演：心之钢+",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_IonicSparkPrismaticTour": {
+   "name": "棱彩巡演：离子火花",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_IonicSparkPrismaticTourPlus": {
+   "name": "棱彩巡演：离子火花+",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_KDAPrismaticTour": {
+   "name": "棱彩巡演：K/DA",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_KDAPrismaticTourPlus": {
+   "name": "棱彩巡演：K/DA+",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_PentakillPrismaticTour": {
+   "name": "棱彩巡演：五杀乐队",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_PentakillPrismaticTourPlus": {
+   "name": "棱彩巡演：五杀乐队+",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_TrueDamagePrismaticTour": {
+   "name": "棱彩巡演：真实伤害",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Cloning": {
+   "name": "克隆",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_VIPAccess": {
+   "name": "盲盒",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_VIPAccessPlus": {
+   "name": "盲盒",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_VIPAccessPlusPlus": {
+   "name": "盲盒",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_PandorasBox": {
+   "name": "超级变形重组器",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_VIPAccessII": {
+   "name": "盲盒 II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_VIPAccessIIPlus": {
+   "name": "盲盒 II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_StatsOnStats": {
+   "name": "属性叠属性",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_StatsOnStatsII": {
+   "name": "属性叠属性 II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ArmorStand": {
+   "name": "盔甲架",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Steamroll": {
+   "name": "跟上节奏",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BoosterBox": {
+   "name": "强化宝盒",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Augment19_Heartsteel_SmallSquad": {
+   "name": "小分队",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Olaf19_HeroAugment": {
+   "name": "狂斧渐强音",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Sett19_HeroAugment": {
+   "name": "爆梗重拳",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ChampionAirdrop": {
+   "name": "弈子空投",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Pinata": {
+   "name": "皮纳塔",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Augment19_Manager_StakeholderMeeting": {
+   "name": "股东大会",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Augment19_Manager_StakeholderMeetingLate": {
+   "name": "股东大会+",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Augment19_Manager_ManagementTrack": {
+   "name": "生涯规划",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Augment19_Manager_ManagementTrackPlus": {
+   "name": "生涯规划+",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Lillia19_HeroAugment": {
+   "name": "我又蹦又唱",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Oceansong19_EconAugment": {
+   "name": "赶海",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Classical19_CombatAugment": {
+   "name": "在剧院中永生",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_SubmitToThePit": {
+   "name": "冲进舞池",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ThreeFourTime": {
+   "name": "四分之三拍",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_FourFourTime": {
+   "name": "四分之四拍",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ArmedAndGenerous": {
+   "name": "悬枪济世",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BattleOfTheBands": {
+   "name": "乐队之战",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_WorldTour": {
+   "name": "世界巡演",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Royalties": {
+   "name": "版税",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ThatsThatEspresso": {
+   "name": "浓缩咖啡",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_StarOfTheShow": {
+   "name": "大明星",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_DangerousDuet": {
+   "name": "奇异二重奏",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_DangerousDuetII": {
+   "name": "奇异二重奏 II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_DangerousDuetIII": {
+   "name": "奇异二重奏 III",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Renekton19_HeroAugment": {
+   "name": "救生员值班中",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Jazz19_DigOnThis": {
+   "name": "洗耳恭听",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_KDA19_StarPower": {
+   "name": "巨星能量",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_KDA19_RunningWild": {
+   "name": "叫嚣着狂乱的极致",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_18_WeightTheWorth": {
+   "name": "等待得值",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BuildABud": {
+   "name": "来个好伙计！",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_18_FOURcing": {
+   "name": "四之力",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BonusGiftPlus": {
+   "name": "意外之礼+",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BonusGift": {
+   "name": "意外之礼",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_OneTwosThree": {
+   "name": "一二二三",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_OneTwoFive": {
+   "name": "一，二，五！",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_GoodForSomethingI": {
+   "name": "有用之材",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_DuoQueue": {
+   "name": "双排",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CaretakersAlly": {
+   "name": "游神的盟友",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BranchingOutPlus": {
+   "name": "节外生枝+",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BranchingOut": {
+   "name": "节外生枝",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_AllThatShimmers+": {
+   "name": "闪若金鳞+",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_AllThatShimmers": {
+   "name": "闪若金鳞",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Annie19_HeroAugment": {
+   "name": "举高点，提伯斯！我看不到舞台",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_FighterFlight": {
+   "name": "战斗机编队",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_FighterFlightII": {
+   "name": "战斗机编队 II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Elise19_HeroAugment": {
+   "name": "齿痕",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Renegade19_HighRolling": {
+   "name": "丶掷骰犭王人灬",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ReunionShowI": {
+   "name": "重聚演出",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ReunionShowII": {
+   "name": "重聚演出 II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_TankApprentice": {
+   "name": "坦克学徒",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_FighterApprentice": {
+   "name": "战士学徒",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_MarksmanApprentice": {
+   "name": "射手学徒",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CasterApprentice": {
+   "name": "法师学徒",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CheatCode": {
+   "name": "作弊码",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Kennen19_HeroAugment": {
+   "name": "他是电 他是光",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CheatCodeGold": {
+   "name": "作弊码 II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_CheatCodePrismatic": {
+   "name": "作弊码 III",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_GoodFOURtune": {
+   "name": "四喜临门",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Omelas": {
+   "name": "假人祭品",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_KnowledgeDownload": {
+   "name": "知识下载",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BundleOShrooms": {
+   "name": "蘑菇大礼包",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Pentakill19_GatheringStorm": {
+   "name": "风暴聚集",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_Augment19_Heartsteel_BigSolo": {
+   "name": "一枝独秀",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_TheDrop": {
+   "name": "Drop",
+   "tier": "Silver",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_TheDropGold": {
+   "name": "Drop II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_ThreeStepsAhead": {
+   "name": "武者之心，灭而后生",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_PandorasItemsIIMinus": {
+   "name": "潘朵拉的装备 II",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_PandorasItemsIIPlusPlus": {
+   "name": "潘朵拉的装备 II++",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_BigGrabBag": {
+   "name": "大百宝袋",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_JeweledLotus_I": {
+   "name": "珠光莲花",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_JeweledLotus_II": {
+   "name": "珠光莲花 II",
+   "tier": "Prismatic",
+   "isAugment": true,
+   "id": null
+  },
+  "DA_19_HundredPercentChanceOfSlay": {
+   "name": "100%的风头归我",
+   "tier": "Gold",
+   "isAugment": true,
+   "id": null
+  }
+ },
+ "name_index_for_team_names": {
+  "基克的先驱": [
+   {
+    "apiName": "DA_ZekesHerald",
+    "isAugment": false,
+    "tags": [
+     "Item.Equippable.Item.Support",
+     "Item.Equippable.CantReforge"
+    ]
+   },
+   {
+    "apiName": "TFT11_Encounter_ChoiceItem_GiveZekes",
+    "isAugment": false,
+    "tags": [
+     "{27557a09}",
+     "{d8d00bcc}",
+     "{ec243f6b}"
+    ]
+   },
+   {
+    "apiName": "TFT_Item_ZekesHerald",
+    "isAugment": false,
+    "tags": [
+     "{27557a09}",
+     "{d8d00bcc}",
+     "{ec243f6b}"
+    ]
+   }
+  ],
+  "兰顿之兆": [
+   {
+    "apiName": "DA_RanduinsOmen",
+    "isAugment": false,
+    "tags": [
+     "Item.Equippable.Item.Support",
+     "Item.Equippable.CantReforge"
+    ]
+   },
+   {
+    "apiName": "TFT4_Item_OrnnRanduinsSanctum",
+    "isAugment": false,
+    "tags": [
+     "{27557a09}",
+     "{ec243f6b}",
+     "{d8d00bcc}"
+    ]
+   }
+  ],
+  "能量圣杯": [
+   {
+    "apiName": "DA_ChaliceOfPower",
+    "isAugment": false,
+    "tags": [
+     "Item.Equippable.Item.Support",
+     "Item.Equippable.CantReforge"
+    ]
+   },
+   {
+    "apiName": "TFT_Item_Chalice",
+    "isAugment": false,
+    "tags": [
+     "{27557a09}",
+     "{d8d00bcc}",
+     "{ec243f6b}"
+    ]
+   }
+  ],
+  "兹若特传送门": [
+   {
+    "apiName": "DA_ZZRotPortal",
+    "isAugment": false,
+    "tags": [
+     "Item.Equippable.Item.Support",
+     "Item.Equippable.CantReforge"
+    ]
+   },
+   {
+    "apiName": "TFT5_Item_ZzRotPortalRadiant",
+    "isAugment": false,
+    "tags": [
+     "{27557a09}",
+     "{d8d00bcc}",
+     "{ec243f6b}"
+    ]
+   },
+   {
+    "apiName": "TFT_Item_TitanicHydra",
+    "isAugment": false,
+    "tags": []
+   },
+   {
+    "apiName": "DA_ZZRotAugment",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems.UniqueItem"
+    ]
+   }
+  ],
+  "升级咯！": [
+   {
+    "apiName": "DA_LevelUp",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.LevelUp",
+     "Augment.Category.Economic",
+     "Augment.Property.GrantsXP"
+    ]
+   },
+   {
+    "apiName": "TFT17_MarketOffering_Augment_LevelUp",
+    "isAugment": false,
+    "tags": []
+   },
+   {
+    "apiName": "TFT6_Augment_MaxLevel10",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{1f815778}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{7aaa3b47}",
+     "{24d36c27}"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_Legend_MaxLevel10",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{0eab60b1}",
+     "{1f815778}",
+     "{24d36c27}"
+    ]
+   }
+  ],
+  "对冲基金": [
+   {
+    "apiName": "DA_HedgeFund",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.HedgeFund",
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeChonccsTreasure"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_HedgeFund",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{24d36c27}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{1f815778}",
+     "{7aaa3b47}"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_Legend_HedgeFund",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{24d36c27}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{1f815778}",
+     "{0eab60b1}"
+    ]
+   }
+  ],
+  "值得等待": [
+   {
+    "apiName": "DA_WorththeWait",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.WorthTheWait"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_WorthTheWaitGold",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{92e7310e}"
+    ]
+   }
+  ],
+  "值得等待 II": [
+   {
+    "apiName": "DA_WorththeWaitII",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.WorthTheWait"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_WorthTheWaitPrismatic",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{84a6d904}",
+     "{382a7131}"
+    ]
+   }
+  ],
+  "耐心学习": [
+   {
+    "apiName": "DA_PatientStudy",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic",
+     "Augment.Property.GrantsXP"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_LearningFromExperience2",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{1f815778}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{7aaa3b47}",
+     "{24d36c27}"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_Legend_LearningFromExperience2",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{1f815778}",
+     "{d22ae649}",
+     "{0eab60b1}",
+     "{d12ae4b6}",
+     "{24d36c27}",
+     "{7aaa3b47}"
+    ]
+   }
+  ],
+  "珍藏财宝 III": [
+   {
+    "apiName": "DA_BuriedTreasuresIII",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BuriedTreasures",
+     "Augment.Category.GrantsItems"
+    ]
+   }
+  ],
+  "玻璃大炮 II": [
+   {
+    "apiName": "DA_GlassCannon_Gold",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.GlassCannon",
+     "Augment.Complexity.Complex",
+     "Augment.Category.Positioning.Line"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_GlassCannonII",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{c5c463aa}",
+     "{8e758f9d}",
+     "{807eed8a}",
+     "{92e7310e}"
+    ]
+   }
+  ],
+  "装备百宝袋": [
+   {
+    "apiName": "DA_ItemGrabBag",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_ItemGrabBag1",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "进攻宣告": [
+   {
+    "apiName": "DA_CalledShot",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_CalledShot",
+    "isAugment": true,
+    "tags": [
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{d11fd6d5}",
+     "{7aaa3b47}",
+     "{24d36c27}"
+    ]
+   }
+  ],
+  "玻璃大炮": [
+   {
+    "apiName": "DA_GlassCannon_Silver",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.GlassCannon",
+     "Augment.Complexity.Complex",
+     "Augment.Category.Positioning.Line"
+    ]
+   }
+  ],
+  "英勇福袋": [
+   {
+    "apiName": "DA_HeroicGrabBag",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.HeroicGrabBag",
+     "Augment.Category.Reroll"
+    ]
+   },
+   {
+    "apiName": "TFT10_Augment_HeroicGrabBag",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{66fe0140}"
+    ]
+   }
+  ],
+  "英勇福袋+": [
+   {
+    "apiName": "DA_HeroicGrabBagPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.HeroicGrabBag"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_HeroicGrabBagPlus",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d02ae323}",
+     "{66fe0140}"
+    ]
+   }
+  ],
+  "英勇福袋++": [
+   {
+    "apiName": "DA_HeroicGrabBagPlusPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.HeroicGrabBag",
+     "Augment.Category.Reroll"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_HeroicGrabBagPlusPlus",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d12ae4b6}",
+     "{66fe0140}"
+    ]
+   }
+  ],
+  "投资策略 II": [
+   {
+    "apiName": "DA_InvestmentStrategy",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.InvestmentStrategy",
+     "Augment.Category.Reroll"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_InvestmentStrategy2",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{7aaa3b47}",
+     "{66fe0140}",
+     "{4529fead}"
+    ]
+   }
+  ],
+  "1个霸符，2个霸符": [
+   {
+    "apiName": "DA_OneBuffTwoBuff",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.OneBuffTwoBuff",
+     "Augment.Category.GrantsItems",
+     "Augment.Mode.ExcludeChonccsTreasure"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_OneBuffTwoBuff",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{8fba48a3}",
+     "{ee04db7b}"
+    ]
+   }
+  ],
+  "便携锻炉": [
+   {
+    "apiName": "DA_PortableForge",
+    "isAugment": true,
+    "tags": [
+     "Augment.Property.GrantsArtifactAnvil",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_PortableForge",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{1f815778}",
+     "{ee609993}"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_Legend_PortableForge",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{1f815778}",
+     "{ee609993}",
+     "{0eab60b1}"
+    ]
+   }
+  ],
+  "银汤匙": [
+   {
+    "apiName": "DA_SilverSpoon",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_SilverSpoon",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{4529fead}",
+     "{7aaa3b47}",
+     "{24d36c27}"
+    ]
+   }
+  ],
+  "存心失利": [
+   {
+    "apiName": "DA_CalculatedLoss",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeTockers",
+     "Augment.Variant.CalculatedLoss"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_CalculatedLoss",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{24d36c27}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{4529fead}"
+    ]
+   }
+  ],
+  "D个痛快！": [
+   {
+    "apiName": "DA_RollingForDays",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic",
+     "Augment.Variant.RollingForDays"
+    ]
+   }
+  ],
+  "休眠锻炉": [
+   {
+    "apiName": "DA_LatentForge",
+    "isAugment": true,
+    "tags": [
+     "Augment.Property.GrantsArtifactAnvil"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_LongTimeCraftingHR",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{1f815778}"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_LongTimeCrafting",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{1f815778}",
+     "{7aaa3b47}",
+     "{94b91e70}",
+     "{8fba48a3}",
+     "{4529fead}"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_Legend_LongTimeCrafting",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{1f815778}",
+     "{0eab60b1}",
+     "{94b91e70}",
+     "{8fba48a3}",
+     "{4529fead}"
+    ]
+   }
+  ],
+  "黑铁资产": [
+   {
+    "apiName": "DA_IronAssets",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_IronAssets",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "投资+": [
+   {
+    "apiName": "DA_InvestedPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Invested+",
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeChonccsTreasure"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_InvestedPlus",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{24d36c27}",
+     "{d02ae323}",
+     "{d22ae649}",
+     "{7aaa3b47}"
+    ]
+   }
+  ],
+  "投资++": [
+   {
+    "apiName": "DA_InvestedPlusPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Invested++",
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeChonccsTreasure"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_InvestedPlusPlus",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{24d36c27}",
+     "{d12ae4b6}",
+     "{d02ae323}",
+     "{7aaa3b47}"
+    ]
+   }
+  ],
+  "治疗法球": [
+   {
+    "apiName": "DA_HealingOrbsI",
+    "isAugment": true,
+    "tags": []
+   }
+  ],
+  "治疗法球 II": [
+   {
+    "apiName": "DA_HealingOrbsII",
+    "isAugment": true,
+    "tags": []
+   },
+   {
+    "apiName": "TFT9_Augment_HealingOrbsII",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{807eed8a}",
+     "{d02ae323}"
+    ]
+   }
+  ],
+  "大买特买": [
+   {
+    "apiName": "DA_ShoppingSpree",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.ShoppingSpree",
+     "Augment.Category.Economic"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_HighEndSector",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{1f815778}",
+     "{24d36c27}"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_Legend_HighEndSector",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{1f815778}",
+     "{24d36c27}",
+     "{0eab60b1}"
+    ]
+   }
+  ],
+  "大剑溢流": [
+   {
+    "apiName": "DA_SwordOverflow",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_SwordOverflow",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{7b2d141a}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "DD街区": [
+   {
+    "apiName": "DA_TradeSector",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.TradeSector",
+     "Augment.Category.Economic"
+    ]
+   },
+   {
+    "apiName": "TFT17_MarketOffering_Augment_TradeSectorPlus",
+    "isAugment": false,
+    "tags": []
+   },
+   {
+    "apiName": "TFT6_Augment_TradeSector",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{1f815778}",
+     "{7aaa3b47}",
+     "{24d36c27}",
+     "{4529fead}"
+    ]
+   },
+   {
+    "apiName": "TFTEvent_PM_Augment_TradeSector",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{1f815778}",
+     "{7aaa3b47}",
+     "{24d36c27}",
+     "{4529fead}"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_Legend_TradeSector",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{1f815778}",
+     "{0eab60b1}",
+     "{24d36c27}",
+     "{4529fead}"
+    ]
+   }
+  ],
+  "上进心": [
+   {
+    "apiName": "DA_UpwardMobility",
+    "isAugment": true,
+    "tags": [
+     "Augment.Rarity.Common",
+     "Augment.Variant.UpwardMobility",
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeDoubleUp"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_UpwardMobility",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{4529fead}",
+     "{7aaa3b47}",
+     "{77b330ea}",
+     "{24d36c27}"
+    ]
+   }
+  ],
+  "投资策略": [
+   {
+    "apiName": "DA_InvestmentStrategyI",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.InvestmentStrategy",
+     "Augment.Category.Reroll"
+    ]
+   }
+  ],
+  "游神的眷顾": [
+   {
+    "apiName": "DA_CaretakersFavor",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_BardPlaybook2",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{1f815778}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{8fba48a3}"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_Legend_BardPlaybook2",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{1f815778}",
+     "{0eab60b1}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "不拘一格": [
+   {
+    "apiName": "DA_YoungAndWildAndFree",
+    "isAugment": true,
+    "tags": [
+     "Augment.Mode.ExcludeTockers"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_YoungAndWildAndFree",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d7a60eba}",
+     "{7aaa3b47}",
+     "{d12ae4b6}"
+    ]
+   }
+  ],
+  "腰带溢流": [
+   {
+    "apiName": "DA_BeltOverflow",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_BeltOverflow",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "棱彩门票": [
+   {
+    "apiName": "DA_PrismaticTicket",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic",
+     "Augment.Category.Reroll",
+     "Augment.Variant.PrismaticTicket"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_GachaAddict",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{24d36c27}"
+    ]
+   }
+  ],
+  "耐心是一种美德": [
+   {
+    "apiName": "DA_PatienceIsAVirtue",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.PatienceIsAVirtue",
+     "Augment.Category.Economic"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_PatienceIsAVirtue",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{24d36c27}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{7aaa3b47}"
+    ]
+   }
+  ],
+  "活体锻炉": [
+   {
+    "apiName": "DA_LivingForge",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.LivingForge",
+     "Augment.Property.GrantsArtifactAnvil",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT7_Augment_LivingForgeHR",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}"
+    ]
+   },
+   {
+    "apiName": "TFT7_Augment_LivingForge",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{1f815778}",
+     "{7aaa3b47}",
+     "{8fba48a3}",
+     "{4529fead}"
+    ]
+   },
+   {
+    "apiName": "TFT7_Augment_Legend_LivingForge",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{1f815778}",
+     "{0eab60b1}",
+     "{8fba48a3}",
+     "{4529fead}"
+    ]
+   }
+  ],
+  "新纪元": [
+   {
+    "apiName": "DA_Epoch",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Epoch",
+     "Augment.Category.Economic",
+     "Augment.Property.GrantsXP",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   },
+   {
+    "apiName": "TFT11_Augment_Epoch",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{24d36c27}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{7aaa3b47}"
+    ]
+   }
+  ],
+  "新纪元+": [
+   {
+    "apiName": "DA_EpochPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Epoch",
+     "Augment.Category.Economic",
+     "Augment.Property.GrantsXP",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   },
+   {
+    "apiName": "TFT11_Augment_EpochPlus",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{24d36c27}",
+     "{d22ae649}",
+     "{d02ae323}",
+     "{7aaa3b47}"
+    ]
+   }
+  ],
+  "法杖溢流": [
+   {
+    "apiName": "DA_WandOverflow",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_WandOverflow",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{b2be200a}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "弑君突刺": [
+   {
+    "apiName": "DA_Kingslayer",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Kingslayer",
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_Kingslayer",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{7aaa3b47}",
+     "{24d36c27}"
+    ]
+   }
+  ],
+  "金色炊具": [
+   {
+    "apiName": "DA_CookingPot",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.CookingPot",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_CookingPot_HR",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{92e7310e}",
+     "{8e758f9d}"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_CookingPot",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{92e7310e}",
+     "{8e758f9d}"
+    ]
+   }
+  ],
+  "光明圣物": [
+   {
+    "apiName": "DA_RadiantRelic",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_RadiantRelics",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "砍价高手": [
+   {
+    "apiName": "DA_HardBargain",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeDoubleUp",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_HardBargain",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{7aaa3b47}",
+     "{0d98debd}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{4529fead}",
+     "{77b330ea}"
+    ]
+   }
+  ],
+  "可大可小": [
+   {
+    "apiName": "DA_Min_Max",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems",
+     "Augment.Mode.ExcludeChonccsTreasure",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_MinMaxer",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d22ae649}"
+    ]
+   }
+  ],
+  "集中火力": [
+   {
+    "apiName": "DA_FocusedFire",
+    "isAugment": true,
+    "tags": [
+     "Augment.Tier.Silver"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_MarksMan",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{7b2d141a}",
+     "{807eed8a}"
+    ]
+   }
+  ],
+  "战时补给：巨人腰带": [
+   {
+    "apiName": "DA_ExtraBuckles",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.ExtraBuckles",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_ComponentQuestBelt_PAIRS",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{8fba48a3}"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_ComponentQuestBelt",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "应急护甲": [
+   {
+    "apiName": "DA_MakeshiftArmorI",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.MakeshiftArmor"
+    ]
+   }
+  ],
+  "应急护甲 II": [
+   {
+    "apiName": "DA_MakeshiftArmorII",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.MakeshiftArmor"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_MakeshiftArmor2",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{b025dbf8}",
+     "{d22ae649}",
+     "{807eed8a}"
+    ]
+   }
+  ],
+  "泪流成河": [
+   {
+    "apiName": "DA_CryMeARiver",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.CryMeARiver",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_CryMeARiver",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{8fba48a3}",
+     "{b2be200a}"
+    ]
+   }
+  ],
+  "窃贼帮派": [
+   {
+    "apiName": "DA_BandOfThieves",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BandOfThieves",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT7_Augment_BandOfThieves1",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "窃贼帮派 II": [
+   {
+    "apiName": "DA_BandOfThievesII",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BandOfThieves",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_BandOfThieves2",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}"
+    ]
+   }
+  ],
+  "窃贼帮派 II+": [
+   {
+    "apiName": "DA_BandOfThievesIIPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BandOfThieves",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_BandOfThieves2Plus",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d22ae649}"
+    ]
+   }
+  ],
+  "窃贼帮派 II++": [
+   {
+    "apiName": "DA_BandOfThievesIIPlusPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BandOfThieves",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_BandOfThieves2PlusPlus",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d12ae4b6}"
+    ]
+   }
+  ],
+  "拥抱": [
+   {
+    "apiName": "DA_GroupHugI",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.GroupHug",
+     "Augment.Category.Positioning.Clump"
+    ]
+   }
+  ],
+  "拥抱 II": [
+   {
+    "apiName": "DA_GroupHugII",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.GroupHug",
+     "Augment.Category.Positioning.Clump"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_GroupHug2",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{1062df02}",
+     "{d02ae323}"
+    ]
+   }
+  ],
+  "后排蓝图": [
+   {
+    "apiName": "DA_BacklineBlueprint",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BacklineBlueprint"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_BacklineBlueprint",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{ef273b4c}"
+    ]
+   }
+  ],
+  "金蛋": [
+   {
+    "apiName": "DA_GoldenEgg",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic",
+     "Augment.Variant.GoldenEgg",
+     "Augment.Category.NoLowHealth",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_TheGoldenEgg",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{24d36c27}",
+     "{d02ae323}",
+     "{d12ae4b6}",
+     "{7aaa3b47}",
+     "{86d6da1b}",
+     "{ef273b4c}"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_TheGoldenEggHR",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{24d36c27}",
+     "{d12ae4b6}",
+     "{d02ae323}"
+    ]
+   }
+  ],
+  "DD街区+": [
+   {
+    "apiName": "DA_TradeSectorPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.TradeSector",
+     "Augment.Category.Economic"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_TradeSectorPlus",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d22ae649}",
+     "{24d36c27}"
+    ]
+   }
+  ],
+  "战时补给：反曲之弓": [
+   {
+    "apiName": "DA_BackupBows",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BackupBows",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_ComponentQuestBow",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{8fba48a3}"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_ComponentQuestBow_PAIRS",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "战时补给：暴风大剑": [
+   {
+    "apiName": "DA_CarveAPath",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.CarveAPath",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_ComponentQuestSword_PAIRS",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{8fba48a3}"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_ComponentQuestSword",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "幸运手套": [
+   {
+    "apiName": "DA_LuckyGloves",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.LuckyGloves",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT7_Augment_LuckyGloves",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "幸运手套+": [
+   {
+    "apiName": "DA_LuckyGlovesPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.LuckyGloves",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT7_Augment_LuckyGlovesPlus",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "贪财": [
+   {
+    "apiName": "DA_MoneyHungry_NotBroken",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.MoneyHungry",
+     "Augment.Category.Economic"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_MoneyHungry",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{24d36c27}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{7aaa3b47}",
+     "{ef273b4c}"
+    ]
+   }
+  ],
+  "贪财+": [
+   {
+    "apiName": "DA_MoneyHungryPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.MoneyHungry",
+     "Augment.Category.Economic",
+     "Augment.Rarity.Common"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_MoneyHungryPlus",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{24d36c27}",
+     "{d22ae649}",
+     "{d02ae323}",
+     "{7aaa3b47}",
+     "{ef273b4c}"
+    ]
+   }
+  ],
+  "摇钱树": [
+   {
+    "apiName": "DA_MoneyMonsoon",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_MoneyMonsoon",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{24d36c27}",
+     "{d02ae323}",
+     "{d12ae4b6}",
+     "{7aaa3b47}",
+     "{ef273b4c}"
+    ]
+   }
+  ],
+  "物尽其用": [
+   {
+    "apiName": "DA_Slammin",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Slammin",
+     "Augment.Category.GrantsItems",
+     "Augment.Property.GrantsXP",
+     "Augment.Mode.ExcludeDoubleUp"
+    ]
+   },
+   {
+    "apiName": "TFT11_Augment_Slammin",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{7aaa3b47}",
+     "{c5c463aa}",
+     "{77b330ea}",
+     "{24d36c27}",
+     "{4529fead}"
+    ]
+   }
+  ],
+  "物尽其用+": [
+   {
+    "apiName": "DA_SlamminPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Slammin",
+     "Augment.Category.GrantsItems",
+     "Augment.Property.GrantsXP",
+     "Augment.Mode.ExcludeDoubleUp"
+    ]
+   },
+   {
+    "apiName": "TFT11_Augment_Slammin_Plus",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d02ae323}",
+     "{7aaa3b47}",
+     "{77b330ea}",
+     "{24d36c27}"
+    ]
+   }
+  ],
+  "精心打造": [
+   {
+    "apiName": "DA_CraftedCrafting",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.CraftedCrafting",
+     "Augment.Category.Economic"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_CraftedCrafting",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{b72bd3bf}",
+     "{24d36c27}"
+    ]
+   }
+  ],
+  "潘朵拉的装备": [
+   {
+    "apiName": "DA_PandorasItemsI",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.PandorasItems",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_PandorasItems",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{1f815778}",
+     "{c5c463aa}",
+     "{8fba48a3}",
+     "{ef273b4c}"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_Legend_PandorasItems",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{1f815778}",
+     "{0eab60b1}",
+     "{8fba48a3}",
+     "{ef273b4c}"
+    ]
+   }
+  ],
+  "潘朵拉的装备 II+": [
+   {
+    "apiName": "DA_PandorasItemsIIPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.PandorasItems",
+     "Augment.Category.GrantsItems"
+    ]
+   }
+  ],
+  "潘朵拉的装备 III": [
+   {
+    "apiName": "DA_PandorasItemsIII",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.PandorasItems",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_PandorasRadiantBox",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{1f815778}",
+     "{d22ae649}",
+     "{ef273b4c}"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_Legend_PandorasRadiantBox",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{d22ae649}",
+     "{1f815778}",
+     "{ef273b4c}",
+     "{0eab60b1}"
+    ]
+   }
+  ],
+  "打捞桶": [
+   {
+    "apiName": "DA_SalvageBin",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.SalvageBin",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_SalvageBinHR",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{23454359}"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_SalvageBin",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{7aaa3b47}"
+    ]
+   }
+  ],
+  "打捞桶+": [
+   {
+    "apiName": "DA_SalvageBinPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems",
+     "Augment.Variant.SalvageBin"
+    ]
+   },
+   {
+    "apiName": "TFT8_Augment_SalvageBinPlusHR",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{23454359}"
+    ]
+   },
+   {
+    "apiName": "TFT8_Augment_SalvageBinPlus",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{d02ae323}",
+     "{7aaa3b47}"
+    ]
+   }
+  ],
+  "清晰头脑": [
+   {
+    "apiName": "DA_ClearMind",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.ClearMind",
+     "Augment.Property.GrantsXP",
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeDoubleUp"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_ClearMind",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{24d36c27}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{7aaa3b47}",
+     "{c5c463aa}",
+     "{77b330ea}",
+     "{4529fead}"
+    ]
+   }
+  ],
+  "星界赐福": [
+   {
+    "apiName": "DA_CelestialBlessingI",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.CelestialBlessing"
+    ]
+   }
+  ],
+  "星界赐福 II": [
+   {
+    "apiName": "DA_CelestialBlessingII",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.CelestialBlessing"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_CelestialBlessing2",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{807eed8a}"
+    ]
+   }
+  ],
+  "星界赐福 III": [
+   {
+    "apiName": "DA_CelestialBlessingIII",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.CelestialBlessing"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_CelestialBlessing3",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{807eed8a}"
+    ]
+   }
+  ],
+  "高级贷款": [
+   {
+    "apiName": "DA_AdvancedLoan",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic",
+     "Augment.Variant.AdvancedLoan"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_AdvancedLoan",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{24d36c27}"
+    ]
+   }
+  ],
+  "高级贷款+": [
+   {
+    "apiName": "DA_AdvancedLoanPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic",
+     "Augment.Variant.AdvancedLoan"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_AdvancedLoanPlus",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d02ae323}",
+     "{24d36c27}"
+    ]
+   }
+  ],
+  "挖角": [
+   {
+    "apiName": "DA_Pilfer",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Pilfer",
+     "Augment.Rarity.Common",
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeChonccsTreasure"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_Pilfer",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{7aaa3b47}",
+     "{24d36c27}",
+     "{d22ae649}"
+    ]
+   }
+  ],
+  "团队建设": [
+   {
+    "apiName": "DA_TeamBuilding",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.TeamBuilding",
+     "Augment.Category.Reroll"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_ArmyBuildingHR",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{23454359}"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_ArmyBuilding",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{7aaa3b47}",
+     "{94b91e70}"
+    ]
+   }
+  ],
+  "光明无赖": [
+   {
+    "apiName": "DA_RadiantRascal",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.RadiantRascal",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_RollTheDice",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d02ae323}"
+    ]
+   }
+  ],
+  "获得21金币": [
+   {
+    "apiName": "DA_GainGold",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.GainGold",
+     "Augment.Category.Economic"
+    ]
+   }
+  ],
+  "后期专家": [
+   {
+    "apiName": "DA_LateGameSpecialist",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.LateGameSpecialist",
+     "Augment.Category.Economic"
+    ]
+   },
+   {
+    "apiName": "TFT7_Augment_LategameSpecialist",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{24d36c27}",
+     "{d22ae649}",
+     "{d02ae323}",
+     "{7aaa3b47}"
+    ]
+   }
+  ],
+  "小小福袋": [
+   {
+    "apiName": "DA_SmallGrabBag",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.SmallGrabBag",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_SmallGrabBag",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{8fba48a3}",
+     "{d02ae323}"
+    ]
+   }
+  ],
+  "锻造挚友": [
+   {
+    "apiName": "DA_ForgeAFriend",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.ForgeAFriend"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_ForgeAFriend",
+    "isAugment": true,
+    "tags": [
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d12ae4b6}",
+     "{d11fd6d5}"
+    ]
+   }
+  ],
+  "坚守防线": [
+   {
+    "apiName": "DA_HoldTheLine",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.HoldtheLine",
+     "Augment.Category.Positioning.Line"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_HoldTheLine",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{0d98debd}",
+     "{807eed8a}"
+    ]
+   }
+  ],
+  "C位的觉悟": [
+   {
+    "apiName": "DA_FindYourCenter",
+    "isAugment": true,
+    "tags": []
+   },
+   {
+    "apiName": "TFT_Augment_FindYourCenter",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{8e758f9d}",
+     "{807eed8a}"
+    ]
+   }
+  ],
+  "三幻神": [
+   {
+    "apiName": "DA_LegionOfThrees",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems",
+     "Augment.Variant.LegionofThrees"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_LegionOfThrees",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{4529fead}",
+     "{38bcced7}"
+    ]
+   }
+  ],
+  "生日聚会": [
+   {
+    "apiName": "DA_BirthdayReunion",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BirthdayReunion",
+     "Augment.Rarity.Common"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_BirthdayReunion",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{4529fead}"
+    ]
+   }
+  ],
+  "锅铲厨房": [
+   {
+    "apiName": "DA_TacticiansKitchen",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_TacticiansKitchen",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{8fba48a3}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{382a7131}",
+     "{38bcced7}"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_TacticiansKitchen_HR",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{8fba48a3}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{382a7131}"
+    ]
+   }
+  ],
+  "灵活摇摆": [
+   {
+    "apiName": "DA_Flexible",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Flexible",
+     "Augment.Mode.ExcludeTockers",
+     "Augment.Category.GrantsEmblem"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_Flexible",
+    "isAugment": true,
+    "tags": [
+     "{92e7310e}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{7aaa3b47}",
+     "{b72bd3bf}",
+     "{382a7131}",
+     "{cf1fd3af}",
+     "{38bcced7}"
+    ]
+   }
+  ],
+  "8级D干的传说": [
+   {
+    "apiName": "DA_EpicRolldown",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.EpicRolldown",
+     "Augment.Category.Economic"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_EpicRolldown",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d22ae649}",
+     "{24d36c27}"
+    ]
+   }
+  ],
+  "后期收益": [
+   {
+    "apiName": "DA_LateGameScaling",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.LateGameScaling",
+     "Augment.Property.GrantsXP",
+     "Augment.Category.Economic"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_LateGameScaling",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{4529fead}",
+     "{24d36c27}"
+    ]
+   }
+  ],
+  "单身板甲": [
+   {
+    "apiName": "DA_SoloPlate",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.SoloPlate",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_ItemGargoyleStoneplate",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "双子守护神": [
+   {
+    "apiName": "DA_TwinGuardians",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.TwinGuardians",
+     "Augment.Rarity.Common"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_TwinGuardians",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{807eed8a}"
+    ]
+   }
+  ],
+  "承诺之护": [
+   {
+    "apiName": "DA_PromisedProtection",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.PromisedProtection",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_PromisedProtection",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{8fba48a3}",
+     "{d22ae649}"
+    ]
+   }
+  ],
+  "贸易中心": [
+   {
+    "apiName": "DA_CommerceCore",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.CommerceCore",
+     "Augment.Category.Economic"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_TradeSector2",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d02ae323}",
+     "{7aaa3b47}",
+     "{24d36c27}"
+    ]
+   }
+  ],
+  "利落保镖": [
+   {
+    "apiName": "DA_BodyguardTraining",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BodyguardTraining"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_BodyguardTraining",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{4529fead}"
+    ]
+   }
+  ],
+  "一波带走俩": [
+   {
+    "apiName": "DA_SpeedyDoubleKill",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.SpeedyDoubleKill",
+     "Augment.Category.GrantsItems",
+     "Augment.Mode.ExcludeDoubleUp",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_SpeedyDoubleKill",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{77b330ea}",
+     "{4529fead}"
+    ]
+   }
+  ],
+  "神力天铸": [
+   {
+    "apiName": "DA_ForgedInStrength",
+    "isAugment": true,
+    "tags": [
+     "Augment.Property.GrantsArtifactAnvil",
+     "Augment.Category.GrantsItems",
+     "Augment.Variant.ForgedinStrength"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_ForgedInStrength",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{4529fead}"
+    ]
+   }
+  ],
+  "灵魂唤醒": [
+   {
+    "apiName": "DA_SoulAwakening",
+    "isAugment": true,
+    "tags": [
+     "Augment.Rarity.Common",
+     "Augment.Variant.SoulAwakening"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_AwakenedSoul",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{807eed8a}"
+    ]
+   }
+  ],
+  "战时补给：女神之泪": [
+   {
+    "apiName": "DA_FlowingTears",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.FlowingTears",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_ComponentQuestTear_PAIRS",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{8fba48a3}"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_ComponentQuestTear",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "金霖龙": [
+   {
+    "apiName": "DA_TheGoldenDragon",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.TheGoldenDragon",
+     "Augment.Category.GrantsItems",
+     "Augment.Complexity.Complex"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_TheGoldenDragon",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d22ae649}",
+     "{8fba48a3}",
+     "{807eed8a}",
+     "{d12ae4b6}"
+    ]
+   }
+  ],
+  "金鳞精萃": [
+   {
+    "apiName": "DA_ShimmerscaleEssence",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT17_MarketOffering_Augment_ShimmerscaleEssence",
+    "isAugment": false,
+    "tags": []
+   },
+   {
+    "apiName": "TFT_Augment_ShimmerscaleEssence",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{7aaa3b47}",
+     "{8fba48a3}",
+     "{24d36c27}"
+    ]
+   }
+  ],
+  "炽天使之拥": [
+   {
+    "apiName": "DA_SeraphimsStaff",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_SeraphimsStaff",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "双城赢家": [
+   {
+    "apiName": "DA_ArcaneViktory",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.ArcaneViktory"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_ArcaneViktory",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{807eed8a}"
+    ]
+   }
+  ],
+  "大而有力": [
+   {
+    "apiName": "DA_GiantAndMighty",
+    "isAugment": true,
+    "tags": []
+   },
+   {
+    "apiName": "TFT_Augment_GiantAndMighty",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{807eed8a}"
+    ]
+   }
+  ],
+  "纺织魔法": [
+   {
+    "apiName": "DA_WovenMagic",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.WovenMagic",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_TheVidalion",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}"
+    ]
+   }
+  ],
+  "顶尖构筑": [
+   {
+    "apiName": "DA_MaxBuild",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.MaxBuild",
+     "Augment.Mode.ExcludeChonccsTreasure"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_MaxBuild",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d02ae323}",
+     "{ef273b4c}"
+    ]
+   }
+  ],
+  "花到上头": [
+   {
+    "apiName": "DA_Hustler",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic",
+     "Augment.Variant.Hustler",
+     "Augment.Complexity.Complex"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_HyperRoll",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{24d36c27}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{af5e87d2}",
+     "{4529fead}"
+    ]
+   }
+  ],
+  "人生切片": [
+   {
+    "apiName": "DA_SliceOfLife",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.SliceofLife",
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_SliceOfLife",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{4529fead}",
+     "{24d36c27}"
+    ]
+   }
+  ],
+  "独自升级": [
+   {
+    "apiName": "DA_SoloLeveling",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.SoloLeveling",
+     "Augment.Complexity.Complex",
+     "Augment.Mode.ExcludeTockers",
+     "Augment.Mode.ExcludeChonccsTreasure"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_SoloLeveling",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{4529fead}"
+    ]
+   }
+  ],
+  "强化之能量": [
+   {
+    "apiName": "DA_AugmentedPower",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.AugmentedPower"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_PowerUp",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d22ae649}"
+    ]
+   }
+  ],
+  "杖之工匠 II": [
+   {
+    "apiName": "DA_Staffsmith",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   }
+  ],
+  "剑之工匠 II": [
+   {
+    "apiName": "DA_Swordsmith",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   }
+  ],
+  "三相庇护": [
+   {
+    "apiName": "DA_InfinityProtection",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems",
+     "Augment.Mode.ExcludeTockers",
+     "Augment.Category.Positioning.Line"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_InfinityProtection",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{b72bd3bf}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "水乳交融": [
+   {
+    "apiName": "DA_WeStickTogether",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.WeStickTogether",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_WeStickTogether",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{4529fead}",
+     "{92e7310e}",
+     "{38bcced7}"
+    ]
+   }
+  ],
+  "电火花": [
+   {
+    "apiName": "DA_ElectrochargeI",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Electrocharge"
+    ]
+   }
+  ],
+  "电火花 II": [
+   {
+    "apiName": "DA_ElectrochargeII",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Electrocharge"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_Electrocharge2",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}"
+    ]
+   }
+  ],
+  "好事成双": [
+   {
+    "apiName": "DA_DoubleTrouble",
+    "isAugment": true,
+    "tags": [
+     "Augment.Complexity.Complex",
+     "Augment.Category.Reroll",
+     "Augment.Variant.DoubleTrouble"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_Twins2",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{ee609993}",
+     "{66fe0140}",
+     "{4529fead}"
+    ]
+   }
+  ],
+  "认知过载": [
+   {
+    "apiName": "DA_CognitiveOverload",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.CognitiveOverload",
+     "Augment.Property.GrantsXP",
+     "Augment.Category.Economic"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_CognitiveOverload",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d22ae649}",
+     "{24d36c27}"
+    ]
+   }
+  ],
+  "假人化": [
+   {
+    "apiName": "DA_Dummify",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Dummify",
+     "Augment.Complexity.Complex",
+     "Augment.Mode.ExcludeChonccsTreasure"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_Dummify",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{d02ae323}",
+     "{d22ae649}",
+     "{c5c463aa}",
+     "{807eed8a}"
+    ]
+   }
+  ],
+  "宝宝学院": [
+   {
+    "apiName": "DA_EarlyLearnings",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.EarlyLearnings",
+     "Augment.Category.Reroll"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_EarlyLearning",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{4529fead}",
+     "{807eed8a}"
+    ]
+   }
+  ],
+  "博弈开启": [
+   {
+    "apiName": "DA_KickStart",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.KickStart",
+     "Augment.Category.Economic"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_KickStart",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{4529fead}",
+     "{ef273b4c}"
+    ]
+   }
+  ],
+  "男爵幻域": [
+   {
+    "apiName": "DA_BaronsLair",
+    "isAugment": true,
+    "tags": [
+     "Augment.Rarity.Common",
+     "Augment.Variant.BaronsLair"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_TheBaronsLair",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d02ae323}"
+    ]
+   }
+  ],
+  "心之钢": [
+   {
+    "apiName": "DA_HeartOfSteel",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.HeartOfSteel",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_WarmogsBuckle",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{d22ae649}",
+     "{8fba48a3}",
+     "{d12ae4b6}",
+     "{b72bd3bf}"
+    ]
+   }
+  ],
+  "诅咒冠冕": [
+   {
+    "apiName": "DA_CursedCrown",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.CursedCrown",
+     "Augment.Category.GrantsItems",
+     "Augment.Complexity.Complex",
+     "Augment.Mode.ExcludeDoubleUp",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   },
+   {
+    "apiName": "TFT7_Augment_CursedCrown",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{a7b22c38}",
+     "{77b330ea}",
+     "{d22ae649}",
+     "{807eed8a}"
+    ]
+   }
+  ],
+  "腐蚀": [
+   {
+    "apiName": "DA_Corrosion",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Corrosion"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_Corrosion",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{807eed8a}"
+    ]
+   }
+  ],
+  "拳击课程": [
+   {
+    "apiName": "DA_BoxingLessons",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BoxingLessons",
+     "Augment.Category.Positioning.Line"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_BoxingLessons",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{807eed8a}"
+    ]
+   }
+  ],
+  "飞升": [
+   {
+    "apiName": "DA_Ascension",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Ascension"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_Ascension",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d02ae323}"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_Commander_Ascension",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{807eed8a}"
+    ]
+   }
+  ],
+  "不侦察，不变阵": [
+   {
+    "apiName": "DA_NoScoutNoPivot",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.NOSCOUTNOPIVOT",
+     "Augment.Complexity.Complex",
+     "Augment.Category.Reroll",
+     "Augment.Mode.ExcludeDoubleUp"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_NoScoutNoPivot",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{92e7310e}",
+     "{7aaa3b47}",
+     "{ee609993}",
+     "{77b330ea}",
+     "{4529fead}"
+    ]
+   }
+  ],
+  "镀金钢铁": [
+   {
+    "apiName": "DA_GildedSteel",
+    "isAugment": true,
+    "tags": [
+     "Augment.Rarity.Common",
+     "Augment.Variant.GildedSteel"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_GildedSteel",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d12ae4b6}"
+    ]
+   }
+  ],
+  "反响": [
+   {
+    "apiName": "DA_Replication",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_Replication",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "甜点": [
+   {
+    "apiName": "DA_SweetTreats",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.SweetTreats",
+     "Augment.Property.GrantsArtifactAnvil",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_SweetTreats",
+    "isAugment": true,
+    "tags": [
+     "{b72bd3bf}",
+     "{cf1fd3af}",
+     "{d02ae323}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "魔法投掷": [
+   {
+    "apiName": "DA_MagicRoll",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.MagicRoll"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_MagicRoll",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d22ae649}"
+    ]
+   }
+  ],
+  "轻量魔法投掷": [
+   {
+    "apiName": "DA_SlightlyMagicRoll",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.MagicRoll"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_MagicRollMinus",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}"
+    ]
+   }
+  ],
+  "意料之中的意外": [
+   {
+    "apiName": "DA_ExpectedUnexpectedness",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.MagicRoll",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_ExpectedUnexpectedness",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{92e7310e}",
+     "{7aaa3b47}",
+     "{382a7131}"
+    ]
+   }
+  ],
+  "前线地基": [
+   {
+    "apiName": "DA_FrontlineFoundation",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.FrontlineFoundation"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_FrontlineFoundation",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{ef273b4c}"
+    ]
+   }
+  ],
+  "救赎盔甲": [
+   {
+    "apiName": "DA_SpiritOfRedemption",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.SpiritofRedemption",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_ItemSpiritVisage",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "高塔": [
+   {
+    "apiName": "DA_TheTower",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.TheTower"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_TheTower",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}"
+    ]
+   }
+  ],
+  "专属定制": [
+   {
+    "apiName": "DA_ExclusiveCustomization",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.ExclusiveCustomization",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_ExclusiveCustomization",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{8fba48a3}",
+     "{0d98debd}",
+     "{d02ae323}"
+    ]
+   }
+  ],
+  "征战之路": [
+   {
+    "apiName": "DA_Warpath",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Warpath",
+     "Augment.Mode.ExcludeDoubleUp",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_Warpath",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{b72bd3bf}",
+     "{7aaa3b47}",
+     "{77b330ea}",
+     "{4529fead}"
+    ]
+   }
+  ],
+  "更要命的战刃": [
+   {
+    "apiName": "DA_DeadlierBlades",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.DeadlierBlades",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_TragicalBlade",
+    "isAugment": true,
+    "tags": [
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{8fba48a3}",
+     "{0d98debd}",
+     "{d12ae4b6}",
+     "{cf1fd3af}"
+    ]
+   }
+  ],
+  "手气不错": [
+   {
+    "apiName": "DA_FeelingLucky",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.FeelingLucky",
+     "Augment.Category.Economic"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_FeelingLucky",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d22ae649}"
+    ]
+   }
+  ],
+  "绝境反击": [
+   {
+    "apiName": "DA_ComebackStory",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.ComebackStory",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_ComebackStory",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{4529fead}",
+     "{807eed8a}"
+    ]
+   }
+  ],
+  "混沌召唤": [
+   {
+    "apiName": "DA_CallToChaos",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.CallToChaos",
+     "Augment.Rarity.Common"
+    ]
+   },
+   {
+    "apiName": "TFT11_Augment_Calltochaos",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d02ae323}",
+     "{7aaa3b47}"
+    ]
+   }
+  ],
+  "奢侈品订购": [
+   {
+    "apiName": "DA_LuxurySubscription",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.LuxurySubscription"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_LuxurySubscription",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d22ae649}",
+     "{7aaa3b47}"
+    ]
+   }
+  ],
+  "基础装备大冒险": [
+   {
+    "apiName": "DA_ComponentQuest",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.ComponentQuest",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   }
+  ],
+  "锻造器套娃": [
+   {
+    "apiName": "DA_NestingAnvils",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.NestingAnvils",
+     "Augment.Property.GrantsArtifactAnvil"
+    ]
+   }
+  ],
+  "锻造器套娃+": [
+   {
+    "apiName": "DA_NestingAnvilsPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.NestingAnvils",
+     "Augment.Property.GrantsArtifactAnvil"
+    ]
+   }
+  ],
+  "弈子配送": [
+   {
+    "apiName": "DA_ChampDelivery",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic"
+    ]
+   }
+  ],
+  "弈子配送+": [
+   {
+    "apiName": "DA_ChampDeliveryPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic"
+    ]
+   }
+  ],
+  "弈子配送++": [
+   {
+    "apiName": "DA_ChampDeliveryPlusPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic"
+    ]
+   }
+  ],
+  "纵深": [
+   {
+    "apiName": "DA_VerticalityI",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Verticality"
+    ]
+   }
+  ],
+  "纵深 II": [
+   {
+    "apiName": "DA_VerticalityII",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Verticality"
+    ]
+   }
+  ],
+  "纵深 III": [
+   {
+    "apiName": "DA_VerticalityIII",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Verticality"
+    ]
+   }
+  ],
+  "资本利得": [
+   {
+    "apiName": "DA_CapitalGainsI",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   }
+  ],
+  "资本利得 II": [
+   {
+    "apiName": "DA_CapitalGainsII",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   }
+  ],
+  "高瞻远瞩": [
+   {
+    "apiName": "DA_FutureFocused",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeDoubleUp",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   }
+  ],
+  "连败连胜才能连鸡": [
+   {
+    "apiName": "DA_QuickStreaks",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   }
+  ],
+  "纷乱头脑": [
+   {
+    "apiName": "DA_ClutteredMind",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.ClearMind",
+     "Augment.Category.Economic",
+     "Augment.Property.GrantsXP",
+     "Augment.Mode.ExcludeDoubleUp"
+    ]
+   },
+   {
+    "apiName": "TFT7_Augment_ClutteredMind",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{24d36c27}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{7aaa3b47}",
+     "{c5c463aa}",
+     "{77b330ea}",
+     "{4529fead}"
+    ]
+   }
+  ],
+  "生日礼物": [
+   {
+    "apiName": "DA_BirthdayPresent",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic"
+    ]
+   },
+   {
+    "apiName": "TFT7_Augment_BirthdayPresents",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{24d36c27}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{7aaa3b47}",
+     "{382a7131}"
+    ]
+   }
+  ],
+  "黄金赌约": [
+   {
+    "apiName": "DA_GoldenGamble",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems",
+     "Augment.Variant.GoldenGamble"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_GoldenGamble",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{8fba48a3}",
+     "{d12ae4b6}",
+     "{d22ae649}"
+    ]
+   }
+  ],
+  "黄金赌约+": [
+   {
+    "apiName": "DA_GoldenGamblePlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems",
+     "Augment.Variant.GoldenGamble"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_GoldenGamblePlus",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{8fba48a3}",
+     "{d02ae323}",
+     "{d22ae649}"
+    ]
+   }
+  ],
+  "黄金赌约++": [
+   {
+    "apiName": "DA_GoldenGamblePlusPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems",
+     "Augment.Variant.GoldenGamble"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_GoldenGamblePlusPlus",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{8fba48a3}",
+     "{d02ae323}",
+     "{d12ae4b6}"
+    ]
+   }
+  ],
+  "阿福的百宝袋": [
+   {
+    "apiName": "DA_UrfsGrabBag",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems",
+     "Augment.Category.Trait"
+    ]
+   },
+   {
+    "apiName": "TFT7_Augment_UrfsGrabBag2",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d12ae4b6}"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_FinalGrabBagPlusPlus",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{0eab60b1}"
+    ]
+   }
+  ],
+  "厨神阿福": [
+   {
+    "apiName": "DA_URF",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems",
+     "Augment.Variant.URF"
+    ]
+   },
+   {
+    "apiName": "TFT16_Augment_UltraRapidFire",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{38bcced7}"
+    ]
+   }
+  ],
+  "部分飞升": [
+   {
+    "apiName": "DA_PartialAscension",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Ascension"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_Commander_PartialAscension",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d02ae323}"
+    ]
+   }
+  ],
+  "远征": [
+   {
+    "apiName": "DA_Expedition",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Expedition",
+     "Augment.Complexity.Complex",
+     "Augment.Mode.ExcludeDoubleUp"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_Expedition",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{b72bd3bf}",
+     "{7aaa3b47}",
+     "{77b330ea}",
+     "{4529fead}",
+     "{92e7310e}",
+     "{84a6d904}"
+    ]
+   }
+  ],
+  "成吨的属性": [
+   {
+    "apiName": "DA_TonsOfStatsI",
+    "isAugment": true,
+    "tags": []
+   }
+  ],
+  "成吨的属性！": [
+   {
+    "apiName": "DA_TonsOfStatsII",
+    "isAugment": true,
+    "tags": []
+   },
+   {
+    "apiName": "TFTTutorial_Augment_AbilityPwr",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}"
+    ]
+   },
+   {
+    "apiName": "TFTTutorial_Augment_Mana",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}"
+    ]
+   },
+   {
+    "apiName": "TFTTutorial_Augment_Armor",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}"
+    ]
+   },
+   {
+    "apiName": "TFTTutorial_Augment_AtkDmg",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}"
+    ]
+   },
+   {
+    "apiName": "TFTTutorial_Augment_AtkSpeed",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}"
+    ]
+   },
+   {
+    "apiName": "TFTTutorial_Augment_MR",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}"
+    ]
+   },
+   {
+    "apiName": "TFTTutorial_Augment_Health",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_TonsOfStats",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{807eed8a}"
+    ]
+   }
+  ],
+  "扩展包": [
+   {
+    "apiName": "DA_BoosterPack",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BoosterPack",
+     "Augment.Category.Economic"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_BoosterPack",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}"
+    ]
+   }
+  ],
+  "扩展包+": [
+   {
+    "apiName": "DA_BoosterPackPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BoosterPack",
+     "Augment.Category.Economic"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_BoosterPackPlus",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d22ae649}"
+    ]
+   }
+  ],
+  "扩展包++": [
+   {
+    "apiName": "DA_BoosterPackPlusPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BoosterPack",
+     "Augment.Category.Economic"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_BoosterPackPlusPlus",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d12ae4b6}",
+     "{7aaa3b47}"
+    ]
+   }
+  ],
+  "源计划上行链路": [
+   {
+    "apiName": "DA_CyberneticUplink_Gold",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.CyberneticUplink",
+     "Augment.Variant.CyberneticUplinkAllTiers"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_CyberneticUplink2",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{807eed8a}",
+     "{d02ae323}",
+     "{8fba48a3}",
+     "{b2be200a}"
+    ]
+   }
+  ],
+  "源计划植入": [
+   {
+    "apiName": "DA_CyberneticImplants_Gold",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.CyberneticImplantsAllTiers",
+     "Augment.Variant.CyberneticImplants"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_CyberneticImplants2",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{807eed8a}",
+     "{7b2d141a}",
+     "{ee609993}",
+     "{d02ae323}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "应急护盾": [
+   {
+    "apiName": "DA_PlotArmor",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.PlotArmor"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_PlotArmor",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{807eed8a}"
+    ]
+   }
+  ],
+  "是我，宝贝！": [
+   {
+    "apiName": "DA_ItsMeBaby",
+    "isAugment": true,
+    "tags": []
+   }
+  ],
+  "更要命的帽子": [
+   {
+    "apiName": "DA_DeadlierCaps",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.DeadlierCaps",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_DeadlierCaps",
+    "isAugment": true,
+    "tags": [
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{8fba48a3}",
+     "{b2be200a}",
+     "{0d98debd}",
+     "{d12ae4b6}",
+     "{cf1fd3af}"
+    ]
+   }
+  ],
+  "黄金命运": [
+   {
+    "apiName": "DA_GoldDestiny",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Destiny",
+     "Augment.Category.RandomAugment"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_GoldDestiny",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{92e7310e}",
+     "{53220453}"
+    ]
+   }
+  ],
+  "黄金命运+": [
+   {
+    "apiName": "DA_GoldDestinyPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Destiny",
+     "Augment.Category.RandomAugment"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_GoldDestinyPlus",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d22ae649}",
+     "{92e7310e}",
+     "{53220453}"
+    ]
+   }
+  ],
+  "白银命运": [
+   {
+    "apiName": "DA_SilverDestiny",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Destiny",
+     "Augment.Category.RandomAugment"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_SilverDestiny",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{92e7310e}",
+     "{53220453}"
+    ]
+   }
+  ],
+  "白银命运+": [
+   {
+    "apiName": "DA_SilverDestinyPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Destiny",
+     "Augment.Category.RandomAugment"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_SilverDestinyPlus",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d22ae649}",
+     "{92e7310e}",
+     "{53220453}"
+    ]
+   }
+  ],
+  "白银命运++": [
+   {
+    "apiName": "DA_SilverDestinyPlusPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Destiny",
+     "Augment.Category.RandomAugment"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_SilverDestinyPlusPlus",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d12ae4b6}",
+     "{92e7310e}",
+     "{53220453}"
+    ]
+   }
+  ],
+  "棱彩命运": [
+   {
+    "apiName": "DA_PrismaticDestiny",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Destiny",
+     "Augment.Category.RandomAugment"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_PrismaticDestiny",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{92e7310e}",
+     "{53220453}"
+    ]
+   }
+  ],
+  "棱彩命运+": [
+   {
+    "apiName": "DA_PrismaticDestinyPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Destiny",
+     "Augment.Category.RandomAugment"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_PrismaticDestinyPlus",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d22ae649}",
+     "{92e7310e}"
+    ]
+   }
+  ],
+  "别再错过": [
+   {
+    "apiName": "DA_MissedConnections",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.MissedConnections"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_MissedConnections",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{24d36c27}"
+    ]
+   }
+  ],
+  "千刀万剐": [
+   {
+    "apiName": "DA_Swiftstriker19_DeathByAThousandCuts",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait"
+    ]
+   }
+  ],
+  "舞蹈派对": [
+   {
+    "apiName": "DA_Choreographer19_DanceParty",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait"
+    ]
+   }
+  ],
+  "寄灭绝于偶像": [
+   {
+    "apiName": "DA_DemonVision19_Deathbringer",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait"
+    ]
+   }
+  ],
+  "彻夜摇滚": [
+   {
+    "apiName": "DA_DemonVision19_RockAllNite",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait"
+    ]
+   }
+  ],
+  "我欲成仙": [
+   {
+    "apiName": "DA_Heavenscale19_TheImmortalJourney",
+    "isAugment": true,
+    "tags": [
+     "Augment.Mode.ExcludeDoubleUp",
+     "Augment.Category.Trait"
+    ]
+   }
+  ],
+  "挑个好伙计！": [
+   {
+    "apiName": "DA_ConstructACompanion",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.ConstructACompanion"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_ConstructACompanion",
+    "isAugment": true,
+    "tags": [
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d22ae649}",
+     "{ce1fd21c}",
+     "{ef273b4c}"
+    ]
+   }
+  ],
+  "蔓延之根": [
+   {
+    "apiName": "DA_SpreadingRoots",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.SpreadingRoots",
+     "Augment.Category.GrantsItems",
+     "Augment.Category.Trait"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_SpreadingRoots",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{92e7310e}",
+     "{38bcced7}"
+    ]
+   }
+  ],
+  "蔓延之根+": [
+   {
+    "apiName": "DA_SpreadingRootsPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.SpreadingRoots",
+     "Augment.Category.GrantsItems",
+     "Augment.Category.Trait"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_SpreadingRootsPlus",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d02ae323}",
+     "{92e7310e}",
+     "{38bcced7}"
+    ]
+   }
+  ],
+  "羁绊树": [
+   {
+    "apiName": "DA_TheTraitTree",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.TheTraitTree",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_TraitTree",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{92e7310e}",
+     "{38bcced7}"
+    ]
+   }
+  ],
+  "羁绊树+": [
+   {
+    "apiName": "DA_TheTraitTreePlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.TheTraitTree",
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_TraitTreePlus",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d02ae323}",
+     "{92e7310e}",
+     "{38bcced7}"
+    ]
+   }
+  ],
+  "时间跳跃": [
+   {
+    "apiName": "DA_TimeSkip",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_TimeSkip",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{4529fead}"
+    ]
+   }
+  ],
+  "羁绊天梯": [
+   {
+    "apiName": "DA_TraitLadder",
+    "isAugment": true,
+    "tags": [
+     "Augment.Complexity.Complex",
+     "Augment.Variant.TraitLadder"
+    ]
+   }
+  ],
+  "潘朵拉的备战席": [
+   {
+    "apiName": "DA_PandorasBench",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.PandorasBench",
+     "Augment.Mode.ExcludeDoubleUp",
+     "Augment.Mode.ExcludeChonccsTreasure"
+    ]
+   },
+   {
+    "apiName": "TFT7_Augment_PandorasBench",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{c5c463aa}",
+     "{77b330ea}",
+     "{d22ae649}",
+     "{66fe0140}"
+    ]
+   }
+  ],
+  "变形重组器": [
+   {
+    "apiName": "DA_Recombobulator",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Recombobulator",
+     "Augment.Complexity.Complex"
+    ]
+   },
+   {
+    "apiName": "TFT6_Augment_Recombobulator",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{92e7310e}",
+     "{d02ae323}",
+     "{c5c463aa}",
+     "{d22ae649}"
+    ]
+   }
+  ],
+  "法师之冕": [
+   {
+    "apiName": "DA_19_ArcanistCrown",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.ArcanistCrown"
+    ]
+   },
+   {
+    "apiName": "TFT13_Augment_SorcererCrown",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{3754d0ae}",
+     "{38baf02e}"
+    ]
+   },
+   {
+    "apiName": "TFT16_Augment_ArcanistCrown",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{3754d0ae}",
+     "{38baf02e}",
+     "{d22ae649}",
+     "{4529fead}",
+     "{d12ae4b6}"
+    ]
+   },
+   {
+    "apiName": "TFT15_Augment_SpellslingerCrown",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{3754d0ae}",
+     "{38baf02e}",
+     "{d12ae4b6}",
+     "{d22ae649}"
+    ]
+   },
+   {
+    "apiName": "TFT7_Augment_MageEmblem2",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{3754d0ae}",
+     "{38baf02e}"
+    ]
+   }
+  ],
+  "编舞师之冕": [
+   {
+    "apiName": "DA_19_ChoreographerCrown",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.ChoreographerCrown"
+    ]
+   }
+  ],
+  "摇滚恶魔之冕": [
+   {
+    "apiName": "DA_19_DemonVisionCrown",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.DemonVisionCrown"
+    ]
+   }
+  ],
+  "心之钢之冕": [
+   {
+    "apiName": "DA_19_HeartsteelCrown",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.HeartsteelCrown"
+    ]
+   }
+  ],
+  "音乐制作人之冕": [
+   {
+    "apiName": "DA_19_HitmakerCrown",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.HitmakerCrown"
+    ]
+   }
+  ],
+  "大触打击乐之冕": [
+   {
+    "apiName": "DA_19_IllBeatsCrown",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.IllBeatsCrown"
+    ]
+   }
+  ],
+  "离子火花之冕": [
+   {
+    "apiName": "DA_19_IonicSparkCrown",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.IonicSparkCrown"
+    ]
+   }
+  ],
+  "爵士乐之冕": [
+   {
+    "apiName": "DA_19_JazzCrown",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.JazzCrown"
+    ]
+   }
+  ],
+  "K/DA之冕": [
+   {
+    "apiName": "DA_19_KDACrown",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.KDACrown"
+    ]
+   }
+  ],
+  "舞者之冕": [
+   {
+    "apiName": "DA_19_MosherCrown",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.MosherCrown"
+    ]
+   }
+  ],
+  "海之歌之冕": [
+   {
+    "apiName": "DA_19_OceanSongCrown",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.OceanSongCrown"
+    ]
+   }
+  ],
+  "五杀乐队之冕": [
+   {
+    "apiName": "DA_19_PentakillCrown",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.PentakillCrown"
+    ]
+   }
+  ],
+  "非主流之冕": [
+   {
+    "apiName": "DA_19_RenegadeCrown",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.RenegadeCrown"
+    ]
+   }
+  ],
+  "迅击鼓手之冕": [
+   {
+    "apiName": "DA_19_SwiftstrikerCrown",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.SwiftstrikerCrown"
+    ]
+   }
+  ],
+  "真实伤害之冕": [
+   {
+    "apiName": "DA_19_TrueDamageCrown",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.TrueDamageCrown"
+    ]
+   }
+  ],
+  "古典乐之冕": [
+   {
+    "apiName": "DA_19_VirtuososCrown",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.VirtuososCrown"
+    ]
+   }
+  ],
+  "化痛苦为激情": [
+   {
+    "apiName": "DA_TrueDamage19_PainIntoPassion",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait"
+    ]
+   }
+  ],
+  "法师之环": [
+   {
+    "apiName": "DA_19_ArcanistCirclet",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.ArcanistCirclet"
+    ]
+   },
+   {
+    "apiName": "TFT16_Augment_ArcanistCirclet",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{3754d0ae}",
+     "{38baf02e}",
+     "{d02ae323}"
+    ]
+   },
+   {
+    "apiName": "TFT15_Augment_SpellslingerCirclet",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{3754d0ae}",
+     "{38baf02e}",
+     "{d02ae323}"
+    ]
+   }
+  ],
+  "编舞师之环": [
+   {
+    "apiName": "DA_19_ChoreographerCirclet",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.ChoreographerCirclet"
+    ]
+   }
+  ],
+  "摇滚恶魔之环": [
+   {
+    "apiName": "DA_19_DemonVisionCirclet",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.DemonVisionCirclet"
+    ]
+   }
+  ],
+  "心之钢之环": [
+   {
+    "apiName": "DA_19_HeartsteelCirclet",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.HeartsteelCirclet"
+    ]
+   }
+  ],
+  "音乐制作人之环": [
+   {
+    "apiName": "DA_19_HitmakerCirclet",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.HitmakerCirclet"
+    ]
+   }
+  ],
+  "大触打击乐之环": [
+   {
+    "apiName": "DA_19_IllBeatsCirclet",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.IllBeatsCirclet"
+    ]
+   }
+  ],
+  "离子火花之环": [
+   {
+    "apiName": "DA_19_IonicSparkCirclet",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.IonicSparkCirclet"
+    ]
+   }
+  ],
+  "爵士乐之环": [
+   {
+    "apiName": "DA_19_JazzCirclet",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.JazzCirclet"
+    ]
+   }
+  ],
+  "K/DA之环": [
+   {
+    "apiName": "DA_19_KDACirclet",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.KDACirclet"
+    ]
+   }
+  ],
+  "舞者之环": [
+   {
+    "apiName": "DA_19_MosherCirclet",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.MosherCirclet"
+    ]
+   }
+  ],
+  "海之歌之环": [
+   {
+    "apiName": "DA_19_OceanSongCirclet",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.OceanSongCirclet"
+    ]
+   }
+  ],
+  "五杀乐队之环": [
+   {
+    "apiName": "DA_19_PentakillCirclet",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.PentakillCirclet"
+    ]
+   }
+  ],
+  "非主流之环": [
+   {
+    "apiName": "DA_19_RenegadeCirclet",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.RenegadeCirclet"
+    ]
+   }
+  ],
+  "迅击鼓手之环": [
+   {
+    "apiName": "DA_19_SwiftstrikerCirclet",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.SwiftstrikerCirclet"
+    ]
+   }
+  ],
+  "真实伤害之环": [
+   {
+    "apiName": "DA_19_TrueDamageCirclet",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.TrueDamageCirclet"
+    ]
+   }
+  ],
+  "古典乐之环": [
+   {
+    "apiName": "DA_19_VirtuososCirclet",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.VirtuososCirclet"
+    ]
+   }
+  ],
+  "夜空正被点亮": [
+   {
+    "apiName": "DA_IonicSpark19_LightUpTheSky",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait"
+    ]
+   }
+  ],
+  "各绽异彩，光芒万丈": [
+   {
+    "apiName": "DA_IonicSpark19_ForeverBurningBrighter",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait"
+    ]
+   }
+  ],
+  "声浪高涨，心跳合拍": [
+   {
+    "apiName": "DA_IonicSpark19_OurHeartsAligned",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait"
+    ]
+   }
+  ],
+  "刷新.exe": [
+   {
+    "apiName": "DA_Glitterbomb19_RerollExe",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait"
+    ]
+   }
+  ],
+  "科学狂人": [
+   {
+    "apiName": "DA_MadScience",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.MadScience"
+    ]
+   }
+  ],
+  "志存高远": [
+   {
+    "apiName": "DA_19_AimHigh",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.AimHigh"
+    ]
+   }
+  ],
+  "暴击符文": [
+   {
+    "apiName": "DA_CritQuintessence",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.CritQuintessence",
+     "Augment.Category.Economic"
+    ]
+   }
+  ],
+  "金字塔骗局": [
+   {
+    "apiName": "DA_19_PyramidScheme",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.PyramidScheme",
+     "Augment.Category.Economic",
+     "Augment.Complexity.Complex",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   }
+  ],
+  "金字塔骗局，等级2": [
+   {
+    "apiName": "DA_19_PyramidScheme_Level2",
+    "isAugment": true,
+    "tags": [
+     "Augment.ExcludeFromCatalog"
+    ]
+   }
+  ],
+  "金字塔骗局，等级3": [
+   {
+    "apiName": "DA_19_PyramidScheme_Level3",
+    "isAugment": true,
+    "tags": [
+     "Augment.ExcludeFromCatalog"
+    ]
+   }
+  ],
+  "金字塔骗局，等级4": [
+   {
+    "apiName": "DA_19_PyramidScheme_Level4",
+    "isAugment": true,
+    "tags": [
+     "Augment.ExcludeFromCatalog"
+    ]
+   }
+  ],
+  "金字塔骗局，等级5": [
+   {
+    "apiName": "DA_19_PyramidScheme_Level5",
+    "isAugment": true,
+    "tags": [
+     "Augment.ExcludeFromCatalog"
+    ]
+   }
+  ],
+  "金字塔骗局，等级6": [
+   {
+    "apiName": "DA_19_PyramidScheme_Level6",
+    "isAugment": true,
+    "tags": [
+     "Augment.ExcludeFromCatalog"
+    ]
+   }
+  ],
+  "金字塔骗局，等级7": [
+   {
+    "apiName": "DA_19_PyramidScheme_Level7",
+    "isAugment": true,
+    "tags": [
+     "Augment.ExcludeFromCatalog"
+    ]
+   }
+  ],
+  "金字塔骗局，等级8": [
+   {
+    "apiName": "DA_19_PyramidScheme_Level8",
+    "isAugment": true,
+    "tags": [
+     "Augment.ExcludeFromCatalog"
+    ]
+   }
+  ],
+  "盗宗逆徒": [
+   {
+    "apiName": "DA_DuplicatorDeal",
+    "isAugment": true,
+    "tags": [
+     "Augment.Complexity.Complex",
+     "Augment.Mode.ExcludeChonccsTreasure",
+     "Augment.Mode.ExcludeDoubleUp"
+    ]
+   }
+  ],
+  "带之工匠": [
+   {
+    "apiName": "DA_BeltSmith1",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems",
+     "Augment.Variant.Beltsmith"
+    ]
+   }
+  ],
+  "带之工匠 II": [
+   {
+    "apiName": "DA_BeltSmith2",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems",
+     "Augment.Variant.Beltsmith"
+    ]
+   }
+  ],
+  "剑之工匠": [
+   {
+    "apiName": "DA_SwordSmith1",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_ForgeSword",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{8fba48a3}",
+     "{d02ae323}",
+     "{d12ae4b6}",
+     "{7b2d141a}"
+    ]
+   }
+  ],
+  "杖之工匠": [
+   {
+    "apiName": "DA_StaffSmith1",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_ForgeRod",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{8fba48a3}",
+     "{d02ae323}",
+     "{d12ae4b6}",
+     "{b2be200a}"
+    ]
+   }
+  ],
+  "棱彩巡演：心之钢": [
+   {
+    "apiName": "DA_19_HeartsteelPrismaticTour",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.PrismaticTour.Heartsteel"
+    ]
+   }
+  ],
+  "棱彩巡演：心之钢+": [
+   {
+    "apiName": "DA_19_HeartsteelPrismaticTourPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.PrismaticTour.Heartsteel"
+    ]
+   }
+  ],
+  "棱彩巡演：离子火花": [
+   {
+    "apiName": "DA_19_IonicSparkPrismaticTour",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.PrismaticTour.IonicSpark"
+    ]
+   }
+  ],
+  "棱彩巡演：离子火花+": [
+   {
+    "apiName": "DA_19_IonicSparkPrismaticTourPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.PrismaticTour.IonicSpark"
+    ]
+   }
+  ],
+  "棱彩巡演：K/DA": [
+   {
+    "apiName": "DA_19_KDAPrismaticTour",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.PrismaticTour.KDA"
+    ]
+   }
+  ],
+  "棱彩巡演：K/DA+": [
+   {
+    "apiName": "DA_19_KDAPrismaticTourPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.PrismaticTour.KDA"
+    ]
+   }
+  ],
+  "棱彩巡演：五杀乐队": [
+   {
+    "apiName": "DA_19_PentakillPrismaticTour",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.PrismaticTour.Pentakill"
+    ]
+   }
+  ],
+  "棱彩巡演：五杀乐队+": [
+   {
+    "apiName": "DA_19_PentakillPrismaticTourPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.PrismaticTour.Pentakill"
+    ]
+   }
+  ],
+  "棱彩巡演：真实伤害": [
+   {
+    "apiName": "DA_19_TrueDamagePrismaticTour",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.PrismaticTour.TrueDamage"
+    ]
+   }
+  ],
+  "克隆": [
+   {
+    "apiName": "DA_Cloning",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Cloning"
+    ]
+   }
+  ],
+  "盲盒": [
+   {
+    "apiName": "DA_VIPAccess",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Destiny",
+     "Augment.Category.RandomAugment"
+    ]
+   },
+   {
+    "apiName": "DA_VIPAccessPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Destiny",
+     "Augment.Category.RandomAugment"
+    ]
+   },
+   {
+    "apiName": "DA_VIPAccessPlusPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Destiny",
+     "Augment.Category.RandomAugment"
+    ]
+   }
+  ],
+  "超级变形重组器": [
+   {
+    "apiName": "DA_PandorasBox",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Recombobulator",
+     "Augment.Complexity.Complex",
+     "Augment.Category.RandomAugment"
+    ]
+   }
+  ],
+  "盲盒 II": [
+   {
+    "apiName": "DA_VIPAccessII",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Destiny",
+     "Augment.Category.RandomAugment"
+    ]
+   },
+   {
+    "apiName": "DA_VIPAccessIIPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Destiny",
+     "Augment.Category.RandomAugment"
+    ]
+   }
+  ],
+  "属性叠属性": [
+   {
+    "apiName": "DA_StatsOnStats",
+    "isAugment": true,
+    "tags": []
+   }
+  ],
+  "属性叠属性 II": [
+   {
+    "apiName": "DA_StatsOnStatsII",
+    "isAugment": true,
+    "tags": []
+   }
+  ],
+  "盔甲架": [
+   {
+    "apiName": "DA_ArmorStand",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Omelas"
+    ]
+   }
+  ],
+  "跟上节奏": [
+   {
+    "apiName": "DA_Steamroll",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   }
+  ],
+  "强化宝盒": [
+   {
+    "apiName": "DA_BoosterBox",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BoosterPack",
+     "Augment.Category.Economic"
+    ]
+   }
+  ],
+  "小分队": [
+   {
+    "apiName": "DA_Augment19_Heartsteel_SmallSquad",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.HeartsteelSmallSquad"
+    ]
+   }
+  ],
+  "狂斧渐强音": [
+   {
+    "apiName": "DA_Olaf19_HeroAugment",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Hero",
+     "Augment.Variant.19OlafHeroAugment"
+    ]
+   }
+  ],
+  "爆梗重拳": [
+   {
+    "apiName": "DA_Sett19_HeroAugment",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Hero",
+     "Augment.Variant.19SettHeroAugment"
+    ]
+   }
+  ],
+  "弈子空投": [
+   {
+    "apiName": "DA_ChampionAirdrop",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.ChampionAirdrop"
+    ]
+   }
+  ],
+  "皮纳塔": [
+   {
+    "apiName": "DA_Pinata",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Pinata"
+    ]
+   }
+  ],
+  "股东大会": [
+   {
+    "apiName": "DA_Augment19_Manager_StakeholderMeeting",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.StakeholderMeeting"
+    ]
+   }
+  ],
+  "股东大会+": [
+   {
+    "apiName": "DA_Augment19_Manager_StakeholderMeetingLate",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.StakeholderMeeting"
+    ]
+   }
+  ],
+  "生涯规划": [
+   {
+    "apiName": "DA_Augment19_Manager_ManagementTrack",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait",
+     "Augment.Variant.ManagementTrack"
+    ]
+   }
+  ],
+  "我又蹦又唱": [
+   {
+    "apiName": "DA_Lillia19_HeroAugment",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Hero",
+     "Augment.Variant.19LilliaHeroAugment"
+    ]
+   }
+  ],
+  "赶海": [
+   {
+    "apiName": "DA_Oceansong19_EconAugment",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait"
+    ]
+   }
+  ],
+  "在剧院中永生": [
+   {
+    "apiName": "DA_Classical19_CombatAugment",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait"
+    ]
+   }
+  ],
+  "冲进舞池": [
+   {
+    "apiName": "DA_SubmitToThePit",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.SubmitToThePit"
+    ]
+   }
+  ],
+  "四分之三拍": [
+   {
+    "apiName": "DA_ThreeFourTime",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.CommonTime",
+     "Augment.Mode.ExcludeDoubleUp",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   }
+  ],
+  "四分之四拍": [
+   {
+    "apiName": "DA_FourFourTime",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.CommonTime",
+     "Augment.Mode.ExcludeDoubleUp",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   }
+  ],
+  "悬枪济世": [
+   {
+    "apiName": "DA_ArmedAndGenerous",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.ArmedAndGenerous",
+     "Augment.Category.GrantsItems"
+    ]
+   }
+  ],
+  "乐队之战": [
+   {
+    "apiName": "DA_BattleOfTheBands",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BattleOfTheBands"
+    ]
+   }
+  ],
+  "世界巡演": [
+   {
+    "apiName": "DA_WorldTour",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.WorldTour",
+     "Augment.Category.GrantsItems"
+    ]
+   }
+  ],
+  "版税": [
+   {
+    "apiName": "DA_Royalties",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Royalties"
+    ]
+   }
+  ],
+  "浓缩咖啡": [
+   {
+    "apiName": "DA_ThatsThatEspresso",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.ThatsThatEspresso",
+     "Augment.Category.GrantsItems"
+    ]
+   }
+  ],
+  "奇异二重奏": [
+   {
+    "apiName": "DA_DangerousDuet",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.DangerousDuet",
+     "Augment.Category.Positioning.Pair"
+    ]
+   }
+  ],
+  "奇异二重奏 II": [
+   {
+    "apiName": "DA_DangerousDuetII",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.DangerousDuet",
+     "Augment.Category.Positioning.Pair"
+    ]
+   }
+  ],
+  "奇异二重奏 III": [
+   {
+    "apiName": "DA_DangerousDuetIII",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.DangerousDuet",
+     "Augment.Category.Positioning.Pair"
+    ]
+   }
+  ],
+  "救生员值班中": [
+   {
+    "apiName": "DA_Renekton19_HeroAugment",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Hero",
+     "Augment.Variant.19RenektonHeroAugment"
+    ]
+   }
+  ],
+  "洗耳恭听": [
+   {
+    "apiName": "DA_Jazz19_DigOnThis",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait"
+    ]
+   }
+  ],
+  "巨星能量": [
+   {
+    "apiName": "DA_KDA19_StarPower",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait"
+    ]
+   },
+   {
+    "apiName": "TFT15_Augment_StarGuardian_Superstar",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{37baee9b}",
+     "{3754d0ae}"
+    ]
+   }
+  ],
+  "叫嚣着狂乱的极致": [
+   {
+    "apiName": "DA_KDA19_RunningWild",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait"
+    ]
+   }
+  ],
+  "等待得值": [
+   {
+    "apiName": "DA_18_WeightTheWorth",
+    "isAugment": true,
+    "tags": [
+     "Augment.Complexity.Complex",
+     "Augment.Category.Reroll",
+     "Augment.Variant.WeightTheWorth"
+    ]
+   }
+  ],
+  "来个好伙计！": [
+   {
+    "apiName": "DA_BuildABud",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BuildaBud"
+    ]
+   },
+   {
+    "apiName": "TFT11_Augment_Buildabud",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{382a7131}",
+     "{24d36c27}",
+     "{ef273b4c}"
+    ]
+   }
+  ],
+  "四之力": [
+   {
+    "apiName": "DA_18_FOURcing",
+    "isAugment": true,
+    "tags": []
+   }
+  ],
+  "意外之礼+": [
+   {
+    "apiName": "DA_BonusGiftPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BonusGift",
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeDoubleUp",
+     "Augment.Mode.ExcludeChonccsTreasure"
+    ]
+   }
+  ],
+  "意外之礼": [
+   {
+    "apiName": "DA_BonusGift",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BonusGift",
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeDoubleUp",
+     "Augment.Mode.ExcludeChonccsTreasure"
+    ]
+   }
+  ],
+  "一二二三": [
+   {
+    "apiName": "DA_OneTwosThree",
+    "isAugment": true,
+    "tags": []
+   }
+  ],
+  "一，二，五！": [
+   {
+    "apiName": "DA_OneTwoFive",
+    "isAugment": true,
+    "tags": []
+   },
+   {
+    "apiName": "TFT6_Augment_OneTwoFive",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{24d36c27}",
+     "{d02ae323}",
+     "{d12ae4b6}",
+     "{ef273b4c}"
+    ]
+   }
+  ],
+  "有用之材": [
+   {
+    "apiName": "DA_GoodForSomethingI",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.GoodForSomething"
+    ]
+   }
+  ],
+  "双排": [
+   {
+    "apiName": "DA_DuoQueue",
+    "isAugment": true,
+    "tags": []
+   },
+   {
+    "apiName": "TFT_Augment_DuoQueue",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d02ae323}",
+     "{d12ae4b6}",
+     "{8fba48a3}",
+     "{ef273b4c}"
+    ]
+   },
+   {
+    "apiName": "DA_18_DuoQueue",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}"
+    ]
+   }
+  ],
+  "游神的盟友": [
+   {
+    "apiName": "DA_CaretakersAlly",
+    "isAugment": true,
+    "tags": []
+   },
+   {
+    "apiName": "TFT9_Augment_BardPlaybook1",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{1f815778}",
+     "{d12ae4b6}",
+     "{d22ae649}"
+    ]
+   },
+   {
+    "apiName": "DA_18_CaretakersAlly",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_Legend_BardPlaybook1",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{1f815778}",
+     "{0eab60b1}"
+    ]
+   }
+  ],
+  "节外生枝+": [
+   {
+    "apiName": "DA_BranchingOutPlus",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BranchingOut",
+     "Augment.Category.GrantsEmblem"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_BranchingOutPlus",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d02ae323}",
+     "{38bcced7}"
+    ]
+   }
+  ],
+  "节外生枝": [
+   {
+    "apiName": "DA_BranchingOut",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.BranchingOut",
+     "Augment.Category.GrantsEmblem"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_BranchingOut",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{38bcced7}"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_Legend_BranchingOut",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{1f815778}",
+     "{38bcced7}",
+     "{0eab60b1}"
+    ]
+   }
+  ],
+  "闪若金鳞+": [
+   {
+    "apiName": "DA_AllThatShimmers+",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.AllThatShimmers"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_AllThatShimmersPlus",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d02ae323}",
+     "{7aaa3b47}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "闪若金鳞": [
+   {
+    "apiName": "DA_AllThatShimmers",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.AllThatShimmers"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_AllThatShimmers",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{d12ae4b6}",
+     "{7aaa3b47}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "举高点，提伯斯！我看不到舞台": [
+   {
+    "apiName": "DA_Annie19_HeroAugment",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Hero"
+    ]
+   }
+  ],
+  "战斗机编队": [
+   {
+    "apiName": "DA_FighterFlight",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.FighterFlight"
+    ]
+   }
+  ],
+  "战斗机编队 II": [
+   {
+    "apiName": "DA_FighterFlightII",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.FighterFlight"
+    ]
+   }
+  ],
+  "齿痕": [
+   {
+    "apiName": "DA_Elise19_HeroAugment",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Hero",
+     "Augment.Variant.19EliseHeroAugment"
+    ]
+   }
+  ],
+  "丶掷骰犭王人灬": [
+   {
+    "apiName": "DA_Renegade19_HighRolling",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait"
+    ]
+   }
+  ],
+  "重聚演出": [
+   {
+    "apiName": "DA_ReunionShowI",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.ReunionShow"
+    ]
+   }
+  ],
+  "重聚演出 II": [
+   {
+    "apiName": "DA_ReunionShowII",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.ReunionShow"
+    ]
+   }
+  ],
+  "坦克学徒": [
+   {
+    "apiName": "DA_TankApprentice",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   }
+  ],
+  "战士学徒": [
+   {
+    "apiName": "DA_FighterApprentice",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   }
+  ],
+  "射手学徒": [
+   {
+    "apiName": "DA_MarksmanApprentice",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   }
+  ],
+  "法师学徒": [
+   {
+    "apiName": "DA_CasterApprentice",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   }
+  ],
+  "作弊码": [
+   {
+    "apiName": "DA_CheatCode",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.CheatCode",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   }
+  ],
+  "他是电 他是光": [
+   {
+    "apiName": "DA_Kennen19_HeroAugment",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Hero",
+     "Augment.Variant.19KennenHeroAugment"
+    ]
+   }
+  ],
+  "作弊码 II": [
+   {
+    "apiName": "DA_CheatCodeGold",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.CheatCode",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   }
+  ],
+  "作弊码 III": [
+   {
+    "apiName": "DA_CheatCodePrismatic",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.CheatCode",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   }
+  ],
+  "四喜临门": [
+   {
+    "apiName": "DA_GoodFOURtune",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic"
+    ]
+   }
+  ],
+  "假人祭品": [
+   {
+    "apiName": "DA_Omelas",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.Omelas"
+    ]
+   }
+  ],
+  "知识下载": [
+   {
+    "apiName": "DA_KnowledgeDownload",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.KnowledgeDownloadI",
+     "Augment.Category.Economic",
+     "Augment.Property.GrantsXP"
+    ]
+   }
+  ],
+  "蘑菇大礼包": [
+   {
+    "apiName": "DA_BundleOShrooms",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Economic",
+     "Augment.Mode.ExcludeDoubleUp",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   }
+  ],
+  "风暴聚集": [
+   {
+    "apiName": "DA_Pentakill19_GatheringStorm",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait"
+    ]
+   }
+  ],
+  "一枝独秀": [
+   {
+    "apiName": "DA_Augment19_Heartsteel_BigSolo",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.Trait"
+    ]
+   }
+  ],
+  "Drop": [
+   {
+    "apiName": "DA_TheDrop",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.TheDrop"
+    ]
+   }
+  ],
+  "Drop II": [
+   {
+    "apiName": "DA_TheDropGold",
+    "isAugment": true,
+    "tags": [
+     "Augment.Variant.TheDrop"
+    ]
+   }
+  ],
+  "武者之心，灭而后生": [
+   {
+    "apiName": "DA_ThreeStepsAhead",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   }
+  ],
+  "硬性承诺": [
+   {
+    "apiName": "DA_HardCommit",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems",
+     "Augment.Mode.ExcludeTockers"
+    ]
+   },
+   {
+    "apiName": "TFT_Augment_HardCommit",
+    "isAugment": true,
+    "tags": [
+     "{cf1fd3af}",
+     "{b72bd3bf}",
+     "{d22ae649}",
+     "{7aaa3b47}",
+     "{d12ae4b6}",
+     "{382a7131}",
+     "{38bcced7}"
+    ]
+   }
+  ],
+  "基础装备自助餐": [
+   {
+    "apiName": "DA_ComponentBuffet",
+    "isAugment": true,
+    "tags": [
+     "Augment.Category.GrantsItems"
+    ]
+   },
+   {
+    "apiName": "TFT9_Augment_CustomerIsAlwaysRight",
+    "isAugment": true,
+    "tags": [
+     "{d11fd6d5}",
+     "{b72bd3bf}",
+     "{d12ae4b6}",
+     "{d22ae649}",
+     "{8fba48a3}"
+    ]
+   }
+  ],
+  "知识下载 II": [
+   {
+    "apiName": "TFT9_Augment_Commander_Experience2",
+    "isAugment": true,
+    "tags": [
+     "{ce1fd21c}",
+     "{b72bd3bf}",
+     "{0eab60b1}"
+    ]
+   }
+  ]
+ }
+}
