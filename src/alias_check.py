@@ -11,11 +11,13 @@
   C7 augment 同名 1:N 必须与 name_1n_whitelist 完全双向一致
   C8 unit/trait/item/lineup canonical 名唯一；JJC variant 名必须都有 primary 对应
   C9 跨游戏同名仅报告，不判失败（主键带 game，允许同名）
+  C10 维表 patch 必须是当前版本；JJC 强化按 19.19.3 源文件存在 + sha256 判定
 
 用法：python3 src/alias_check.py [--selftest]
 输出：state/alias_check.json
 """
 import csv
+import hashlib
 import json
 import os
 import sys
@@ -26,6 +28,8 @@ import name_resolve as nr
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 DIM = os.path.join(ROOT, 'store', 'dim_v2')
 OUT = os.path.join(ROOT, 'state', 'alias_check.json')
+AUGMENT_SRC = 'hex_19193.js'
+SOURCES_REG = os.path.join('state', 'jjc_19193_sources.json')
 
 failures = []
 notes = []
@@ -170,7 +174,39 @@ def c9_cross_game_overlap(idx):
     return report
 
 
-def c10_patch(idx):
+def jjc_augment_source(root=ROOT):
+    """19.19.3 强化源判定：只看文件存在 + sha256 是否与登记一致，不解析内容。
+
+    state 取值：ok / missing / hash_mismatch（登记缺失同样按 hash_mismatch 处理，fail-closed）。
+    """
+    rel = os.path.join('raw', 'jjc_19193', AUGMENT_SRC)
+    path = os.path.join(root, rel)
+    out = {
+        'file': rel.replace(os.sep, '/'),
+        'registry': SOURCES_REG.replace(os.sep, '/'),
+        'path_exists': os.path.exists(path),
+        'bytes': None,
+        'expected_sha256': None,
+        'actual_sha256': None,
+        'state': None,
+    }
+    if not out['path_exists']:
+        out['state'] = 'missing'
+        return out
+    data = open(path, 'rb').read()
+    out['bytes'] = len(data)
+    out['actual_sha256'] = hashlib.sha256(data).hexdigest()
+    try:
+        with open(os.path.join(root, SOURCES_REG), encoding='utf-8') as f:
+            reg = json.load(f)
+        out['expected_sha256'] = ((reg.get('files') or {}).get(AUGMENT_SRC) or {}).get('sha256')
+    except (OSError, ValueError):
+        out['expected_sha256'] = None
+    out['state'] = 'ok' if out['expected_sha256'] == out['actual_sha256'] else 'hash_mismatch'
+    return out
+
+
+def c10_patch(idx, root=ROOT):
     patches = {}
     for g in ('tft', 'jjc'):
         for etype in ('unit', 'trait', 'item', 'augment', 'lineup'):
@@ -182,7 +218,18 @@ def c10_patch(idx):
             if idx.is_current(g, etype):
                 continue
             if (g, etype) == ('jjc', 'augment'):
-                notes.append('JJC 强化仍为 19.19.2：19.19.3 未出强化表，1:N 白名单只对旧表有效')
+                src = jjc_augment_source(root)
+                if src['state'] == 'ok':
+                    notes.append(
+                        'JJC 强化维表仍是 jjc:19.19.2（别名只增不改，1:N 白名单沿用）；'
+                        '19.19.3 源 %s 存在 %d B，sha256 %s 与登记一致，不判缺表'
+                        % (src['file'], src['bytes'], src['actual_sha256'][:16]))
+                elif src['state'] == 'missing':
+                    fail('C10', 'JJC 强化 19.19.3 源缺失：%s（登记见 %s）；缺表或未抓取，必须先取证'
+                                % (src['file'], src['registry']))
+                else:
+                    fail('C10', 'JJC 强化 19.19.3 源哈希不符：%s actual=%s registered=%s'
+                                % (src['file'], src['actual_sha256'] or 'n/a', src['expected_sha256'] or 'n/a'))
             else:
                 fail('C10', '%s/%s patch %s != current %s' % (g, etype, p, nr.CURRENT[g]))
     return patches
@@ -223,6 +270,7 @@ def main():
     checks['C8_canonical_unique'] = c8_canonical_unique(idx)
     checks['C9_overlap_report'] = c9_cross_game_overlap(idx)
     checks['C10_patch'] = c10_patch(idx)
+    checks['C10_augment_source'] = jjc_augment_source()
     if '--selftest' in sys.argv:
         checks['selftest'] = selftest(idx)
     result = {

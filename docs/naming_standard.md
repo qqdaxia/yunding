@@ -9,6 +9,14 @@
 - 归一函数：NFKC + 去全部空白 + casefold；`alias_norm` 必须等于该函数结果。
 - 同 (game,etype) 下 active 别名归一值唯一；不得与同表其他实体 canonical 名撞名。
 - 别名只影响显示与输入，不覆盖维表 `name`；数值表零改动。
+- 已登记显示别名（2027-01-01，只增不改，主键与数值列零改动）：
+  - JJC 强化 `jjc:a:30822`：19.19.3 `raw/jjc_19193/hex_19193.js` 名为 `超级变形重组器`，
+    维表（19.19.2）canonical 仍是 `潘朵拉的盒子`；19.19.3 写法按 active 别名登记，两种写法都解析到
+    同一 `jjc:a:30822`，显示名仍取维表 canonical。
+  - 全半角：跨线唯一 1 组 `阿卡丽（真实伤害）`（TFT 100574，全角）↔ `阿卡丽(真实伤害)`
+    （JJC 15551，半角）。归一函数（NFKC + 去空白 + casefold）已把两种写法折成同一比较值，
+    因此不新增别名行、不动主键；解析结果仍各自落在 `tft:u:100574` / `jjc:u:15551`，不跨线合并。
+    该口径由 `tests/test_naming.py` C2/C6 锁死。
 
 ## 1:N
 - augment 同名多 id 合法，但必须在 `store/dim_v2/name_1n_whitelist.csv` 登记；
@@ -20,7 +28,11 @@
 
 ## 校验
 - `python3 src/alias_check.py --selftest`：C1–C10 十项只读检查 + 8 个解析用例；
-  C10 按游戏核 patch：TFT 必须 tft:19.2，JJC 必须 jjc:19.19.3（强化单列告警）；
+  C10 按游戏核 patch：TFT 必须 tft:19.2，JJC 必须 jjc:19.19.3。
+  JJC 强化是唯一例外：维表仍为 `jjc:19.19.2`（别名只增不改，1:N 白名单沿用），
+  判定改为「19.19.3 源 `raw/jjc_19193/hex_19193.js` 存在 + sha256 与
+  `state/jjc_19193_sources.json` 登记一致」；文件缺失或哈希不符 → C10 fail-closed。
+  三态回归见 `tests/test_c10_augment_source.py`。
   输出 `state/alias_check.json`，失败退出码 1，已接入 `run_all.sh`。
 - 已知限制：跨游戏同名 92 棋子 / 49 羁绊 / 139 装备，主键带 game 所以允许，
   只报告不判失败；JJC 装备无 api_name，`Ionic Spark` 仅单源候选，不合并。
