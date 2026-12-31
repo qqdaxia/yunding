@@ -14,7 +14,45 @@
   "participants": 74288,
   "participants_without_units": 74,
   "items_basis": "n_slots=装备栏槽位出现次数（同名装备各计一次）；n_units=携带该装备的单位数（同一单位同名装备只计一次）；combos 的 n_units=出现该三件套的单位数",
-  "patch_note": "TFT match-v1 返回 game_version 无版本号；patch 按 game_datetime 换北京时间（CST）推断，19.2 首场为 2026-12-16 05:00 CST，属 inferred 不是接口实测；发布口径只用 patch_calendar_ts（CST），PT 参照行不参与判级与计数"
+  "patch_note": "TFT match-v1 返回 game_version 无版本号；patch 按 game_datetime 换北京时间（CST）推断，19.2 首场为 2026-12-16 05:00 CST，属 inferred 不是接口实测；发布口径只用 patch_calendar_ts（CST），PT 参照行不参与判级与计数",
+  "t0_check": {
+   "status": "pass",
+   "failures": []
+  },
+  "coverage_start_source": "announcement",
+  "coverage_start": "2026-12-16T05:00:00+08:00",
+  "patch_alive_days": 9,
+  "observed_days": 7,
+  "collect_days": 7,
+  "coverage_ratio": 0.7778,
+  "n_complete": 1,
+  "G5_detail": {
+   "19.1": {
+    "matches": 3975,
+    "observed_days": 10,
+    "collect_days": 10,
+    "patch_alive_days": 14,
+    "coverage_ratio": 0.7143,
+    "coverage_start": null,
+    "coverage_start_source": "unverified",
+    "complete": false,
+    "reasons": [
+     "n_lt_min",
+     "coverage_start_unverified"
+    ]
+   },
+   "19.2": {
+    "matches": 9286,
+    "observed_days": 7,
+    "collect_days": 7,
+    "patch_alive_days": 9,
+    "coverage_ratio": 0.7778,
+    "coverage_start": "2026-12-16T05:00:00+08:00",
+    "coverage_start_source": "announcement",
+    "complete": true,
+    "reasons": []
+   }
+  }
  },
  "units": [
   {
@@ -18141,6 +18179,37 @@
    "n_patches": 1,
    "need": 2,
    "status": "exploratory_only"
+  },
+  "G5_detail": {
+   "status": "info",
+   "patches": {
+    "19.1": {
+     "matches": 3975,
+     "observed_days": 10,
+     "collect_days": 10,
+     "patch_alive_days": 14,
+     "coverage_ratio": 0.7143,
+     "coverage_start": null,
+     "coverage_start_source": "unverified",
+     "complete": false,
+     "reasons": [
+      "n_lt_min",
+      "coverage_start_unverified"
+     ]
+    },
+    "19.2": {
+     "matches": 9286,
+     "observed_days": 7,
+     "collect_days": 7,
+     "patch_alive_days": 9,
+     "coverage_ratio": 0.7778,
+     "coverage_start": "2026-12-16T05:00:00+08:00",
+     "coverage_start_source": "announcement",
+     "complete": true,
+     "reasons": []
+    }
+   },
+   "note": "完整 patch = 局数≥publish_min_matches 且 自然日≥7 且 采集日≥3 且 coverage_ratio≥0.70；起点不可证锁 exploratory_only"
   },
   "G7_reproducible": {
    "mode": "slice_aware_baseline",

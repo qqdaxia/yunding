@@ -1,10 +1,35 @@
 """发布前检查：交付物齐全、版本与日期钉死、manifest 哈希闭合。"""
-import hashlib, json, os, sys
+import argparse, hashlib, json, os, sys
 import patch_util
 import leak_guard
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 R = os.path.join(ROOT, 'reports')
+
+
+def _at_dt(at):
+    """规范化为 CST 时刻；None 表示当前时刻。"""
+    if at is None:
+        return patch_util.datetime.datetime.now(patch_util.CST)
+    dt = patch_util._parse_dt(at)
+    if dt is None:
+        raise SystemExit('RELEASE_FAIL bad_now %s' % at)
+    return dt
+
+
+def future_patches(root=ROOT, game=None, at=None):
+    """尚未到生效时刻的 patch 列表（start_date/start_cst > at）。"""
+    at_dt = _at_dt(at)
+    cfg = patch_util._cfg(root)
+    game = game or cfg.get('game', 'tft')
+    out = []
+    for r in patch_util.patch_rows(root, game):
+        start = patch_util._row_start(r)
+        if start is not None and start > at_dt:
+            pid = r.get('patch_id') or ''
+            prefix = game + ':'
+            out.append(pid[len(prefix):] if pid.startswith(prefix) else pid)
+    return out
 
 
 def sha(p):
@@ -15,19 +40,21 @@ def sha(p):
     return h.hexdigest()
 
 
-def version_meta(root=ROOT):
-    """版本与赛季标识由 store patch 维表/配置解析，不在代码里写死。"""
-    ver = patch_util.current_patch(root=root)
-    slug = patch_util.season_slug(root=root)
+def version_meta(root=ROOT, at=None):
+    """版本与赛季标识由 store patch 维表/配置解析，按当前生效时刻取，不在代码里写死。"""
+    ver = patch_util.current_patch(root=root, at=_at_dt(at))
+    slug = patch_util.season_slug(root=root, at=_at_dt(at))
     if not ver or not slug:
         raise SystemExit('RELEASE_FAIL version_meta_unresolved')
     return ver, slug
 
 
-def check(root=ROOT):
+def check(root=ROOT, now=None):
     fails, oks = [], []
     R = os.path.join(root, 'reports')
-    ver, slug = version_meta(root)
+    at = _at_dt(now)
+    ver, slug = version_meta(root, at=at)
+    future = future_patches(root, at=at)
     pages = ['index.html', 'quick.html', 'guide.html', '%s-stats.html' % slug,
              'lineups.html', 'lineups_detail.html', 'item_scores.html',
              'deviations.html', 'portal.html']
@@ -37,7 +64,13 @@ def check(root=ROOT):
             fails.append('missing ' + name); continue
         t = open(p, encoding='utf-8', errors='ignore').read()
         if ver not in t:
-            fails.append('no_version ' + name); continue
+            # 未到生效时刻的 patch 页面：单独错误码（fail-closed，未上线不得发布）
+            fut = [v for v in future if v in t]
+            if fut:
+                fails.append('prelaunch_version ' + name)
+            else:
+                fails.append('no_version ' + name)
+            continue
         oks.append(name)
     for extra in ['jjc.html']:
         if not os.path.exists(os.path.join(R, extra)):
@@ -126,8 +159,12 @@ def check(root=ROOT):
     return fails, oks
 
 
-def main():
-    fails, oks = check(ROOT)
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--now', default=None, help='回放/演练用当前时刻（ISO8601，CST）')
+    ap.add_argument('--root', default=ROOT)
+    a = ap.parse_args(argv)
+    fails, oks = check(a.root, now=a.now)
     print('RELEASE_OK' if not fails else 'RELEASE_FAIL', '|', '; '.join(oks + fails))
     if fails:
         sys.exit(1)

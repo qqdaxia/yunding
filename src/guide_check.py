@@ -56,6 +56,10 @@ def classify(tok, line, start, secs):
         return 'violation_percent'            # 百分比：任何页面都算越界
     if re.search(r'https?://|store/|\.csv|\.html|docid|src_version=', line):
         return 'path'                         # URL / 数据文件路径
+    if 'D33' in line and '原始响应核验' in line:
+        return 'provenance'                   # 来源核验行：抽样数/raw 文件数/命中数/访问状态
+    if re.search(r'^命中 \d+）|访问受限|^TFTSet\d+$', line):
+        return 'provenance'                   # 同上（来源核验行被 <code> 标签切行）
     if re.fullmatch(r'[SUDGH]-?\d+', tok) or re.fullmatch(r'[A-Z]\d–[A-Z]\d', tok) \
             or re.search(r'[A-Z]-$', left):
         return 'id'                           # S6 / U15 / D33 / G5 / H1–H3 / U-03

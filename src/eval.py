@@ -78,11 +78,104 @@ def summarize(rows, key, min_n):
     return sorted(out, key=lambda d: d['avg'])
 
 
-def g5_patches(patch_counts, min_matches, need):
-    """G5 跨 patch：完整 patch = 单 patch 局数达到发布样本门；按维表/配置阈值计数。"""
-    n = sum(1 for v in patch_counts.values() if v >= min_matches)
+MIN_OBSERVED_DAYS = 7
+MIN_COLLECT_DAYS = 3
+MIN_COVERAGE_RATIO = 0.70
+
+
+def _coverage_start(patch, prov, start):
+    """覆盖起点来源：announcement / first_match / unverified（C-11）。"""
+    e = (prov or {}).get(patch)
+    if not e:
+        return 'unverified', None
+    explicit = str(e.get('coverage_start_source') or '').strip().lower()
+    if e.get('left_censored') or explicit == 'unverified':
+        return 'unverified', None
+    if explicit in ('announcement', 'first_match'):
+        src = explicit
+    elif all(str(e.get(f) or '').strip()
+             for f in ('source_url', 'source_sha256', 'verified_by', 'verified_at')):
+        src = 'announcement'
+    elif str(e.get('first_match_ts') or '').strip():
+        src = 'first_match'
+    else:
+        src = 'unverified'
+    if src == 'unverified':
+        return 'unverified', None
+    if src == 'announcement':
+        return ('announcement', start.isoformat()) if start else ('unverified', None)
+    return 'first_match', e.get('first_match_ts')
+
+
+def coverage_detail(patch_ts, cnt, valid_cal, prov, as_of_date, min_matches):
+    """按 patch 计算覆盖证据与完整 patch 判定（C-10/C-11）。"""
+    CST = datetime.timezone(datetime.timedelta(hours=8))
+    cal_sorted = sorted(valid_cal)
+    starts = {p: s for s, p in cal_sorted}
+    next_start = {}
+    for i, (s, p) in enumerate(cal_sorted):
+        next_start[p] = cal_sorted[i + 1][0] if i + 1 < len(cal_sorted) else None
+    detail = {}
+    for p, n in cnt.items():
+        if p is None:
+            continue
+        ts_list = patch_ts.get(p) or []
+        dates = sorted({datetime.datetime.fromtimestamp(t / 1000, CST).date() for t in ts_list})
+        observed_days = len(dates)
+        collect_days = len(dates)
+        start = starts.get(p)
+        if start is None:
+            alive_days = 0
+            ratio = 0.0
+        else:
+            end_date = as_of_date
+            ns = next_start.get(p)
+            if ns is not None:
+                end_date = min(end_date, ns.date() - datetime.timedelta(days=1))
+            alive_days = max(1, (end_date - start.date()).days + 1)
+            ratio = round(min(1.0, observed_days / float(alive_days)), 4)
+        source, cov_start = _coverage_start(p, prov, start)
+        reasons = []
+        if n < min_matches:
+            reasons.append('n_lt_min')
+        if observed_days < MIN_OBSERVED_DAYS:
+            reasons.append('observed_days_lt_7')
+        if collect_days < MIN_COLLECT_DAYS:
+            reasons.append('collect_days_lt_3')
+        if ratio < MIN_COVERAGE_RATIO:
+            reasons.append('coverage_ratio_lt_0.70')
+        if source == 'unverified':
+            reasons.append('coverage_start_unverified')
+        detail[p] = {'matches': int(n), 'observed_days': observed_days,
+                     'collect_days': collect_days, 'patch_alive_days': alive_days,
+                     'coverage_ratio': ratio, 'coverage_start': cov_start,
+                     'coverage_start_source': source,
+                     'complete': not reasons, 'reasons': reasons}
+    return detail
+
+
+def coverage(patch_ts, cnt, valid_cal, prov, as_of_date, min_matches):
+    """coverage_detail 的别名（契约 C-11 中的覆盖证据计算入口）。"""
+    return coverage_detail(patch_ts, cnt, valid_cal, prov, as_of_date, min_matches)
+
+
+def g5_patches(patch_counts, min_matches, need, detail=None, n_complete=None,
+               lock_exploratory=False):
+    """G5 跨 patch：只数完整 patch（局数+自然日+采集日+覆盖率，且起点可证）。
+
+    detail 缺失时 fail-closed（不能把局数够当成完整 patch）；阈值与 need 语义不变。
+    """
+    if lock_exploratory:
+        n = 0
+    elif n_complete is not None:
+        n = n_complete
+    elif detail is None:
+        n = 0
+    else:
+        n = sum(1 for p, v in detail.items()
+                if v.get('complete') and v.get('matches', patch_counts.get(p, 0)) >= min_matches)
     return {'n_patches': n, 'need': need,
-            'status': 'pass' if n >= need else 'exploratory_only'}
+            'status': 'pass' if (n >= need and not lock_exploratory) else 'exploratory_only'}
 
 
 def _read_baseline(p, rel):
@@ -175,10 +268,48 @@ def main():
     M = list(csv.DictReader(open(os.path.join(snap, 'matches.csv'))))
     P = list(csv.DictReader(open(os.path.join(snap, 'participants.csv'))))
     from patch_util import patch_of as _patch_of, CAL as _CAL
+    import patch_calendar_check
 
-    m2p = {m['match_id']: _patch_of(int(m['game_datetime'])) for m in M}
+    cfg_entries = CFG.get('patch_calendar_ts')
+    prov = {}
+    if cfg_entries is not None:
+        t0_detail, t0_failures = patch_calendar_check.check_detail(cfg=CFG)
+        prov = {e.get('patch'): e for e in cfg_entries if e.get('patch')}
+        valid_cal = []
+        for e in cfg_entries:
+            if t0_detail.get(e.get('patch')):
+                continue
+            try:
+                valid_cal.append((datetime.datetime.fromisoformat(e['start_cst']), e['patch']))
+            except Exception:
+                continue
+        valid_cal.sort()
+        if t0_failures:
+            print('T0_CHECK_FAIL', '; '.join(t0_failures), flush=True)
+    else:
+        t0_detail, t0_failures = {}, []
+        valid_cal = sorted(_CAL)
+    if not valid_cal:
+        # 全部日历条目未通过 T0 校验：仍尽量按原始日历产出降级产物，不静默通过
+        for e in (cfg_entries or []):
+            try:
+                valid_cal.append((datetime.datetime.fromisoformat(e['start_cst']), e['patch']))
+            except Exception:
+                continue
+        valid_cal.sort()
+    if not valid_cal:
+        print('T0_CHECK_FAIL no_valid_calendar', flush=True)
+        return 2
+
+    m2p = {}
+    patch_ts = collections.defaultdict(list)
+    for m in M:
+        ts = int(m['game_datetime'])
+        p = _patch_of(ts, valid_cal)
+        m2p[m['match_id']] = p
+        patch_ts[p].append(ts)
     cnt = collections.Counter(m2p.values())
-    latest = _CAL[-1][1] if _CAL else None
+    latest = valid_cal[-1][1] if valid_cal else None
     main_patch = latest if latest in cnt else max(cnt, key=lambda k: cnt[k])
     patch_ids = {k for k, v in m2p.items() if v == main_patch}
     ext = set(json.load(open(os.path.join(ROOT, 'state', 'dakgg_ids.json'), encoding='utf-8'))) if os.path.exists(os.path.join(ROOT, 'state', 'dakgg_ids.json')) else set()
@@ -221,12 +352,33 @@ def main():
     traits = summarize([dict(r, trait_bp='%s:%s' % (r['trait'], r['num_units'])) for r in T], 'trait_bp', CFG['min_n_trait_bp'])
     n_m = len(M)
     units_n_zero = sum(1 for r in P if r['units_n'] == '0')
+    snap_name = os.path.basename(snap)
+    try:
+        as_of_date = datetime.date.fromisoformat(snap_name.split('=', 1)[1][:10])
+    except Exception:
+        all_dates = [datetime.datetime.fromtimestamp(int(m['game_datetime']) / 1000,
+                      datetime.timezone(datetime.timedelta(hours=8))).date() for m in M]
+        as_of_date = max(all_dates) if all_dates else datetime.date.today()
+    det_cover = coverage_detail(patch_ts, cnt, valid_cal, prov, as_of_date,
+                                CFG['publish_min_matches'])
+    main_cov = det_cover.get(main_patch) or {
+        'coverage_start_source': 'unverified', 'coverage_start': None,
+        'patch_alive_days': 0, 'observed_days': 0, 'collect_days': 0,
+        'coverage_ratio': 0.0, 'complete': False, 'reasons': ['no_main_patch'],
+        'matches': 0}
+    unverified_main = main_cov.get('coverage_start_source') == 'unverified'
+    n_complete = 0 if unverified_main else sum(1 for v in det_cover.values() if v.get('complete'))
     gates = {
         'G0_single_patch': {'patch': main_patch, 'n_in_slice': n_m, 'excluded_other_patch': sum(v for k, v in cnt.items() if k != main_patch),
-                            'excluded_external': len(patch_ids) - n_m, 'attribution': 'inferred_by_game_datetime', 'status': 'pass'},
+                            'excluded_external': len(patch_ids) - n_m, 'attribution': 'inferred_by_game_datetime',
+                            'status': 'fail' if t0_failures else 'pass'},
         'G2_sample': {'n_matches': n_m, 'need': CFG['publish_min_matches'],
                       'status': 'pass' if n_m >= CFG['publish_min_matches'] else 'exploratory_only'},
-        'G5_patches': g5_patches(cnt, CFG['publish_min_matches'], CFG['publish_min_patches']),
+        'G5_patches': g5_patches(cnt, CFG['publish_min_matches'], CFG['publish_min_patches'],
+                                 detail=det_cover, n_complete=n_complete,
+                                 lock_exploratory=unverified_main),
+        'G5_detail': {'status': 'info', 'patches': det_cover,
+                      'note': '完整 patch = 局数≥publish_min_matches 且 自然日≥7 且 采集日≥3 且 coverage_ratio≥0.70；起点不可证锁 exploratory_only'},
         'G7_reproducible': {'status': 'pass'},
     }
     res = {'meta': {'game': CFG['game'], 'snapshot': os.path.basename(snap), 'matches': n_m,
@@ -234,7 +386,17 @@ def main():
                     'excluded_external': len(patch_ids) - n_m, 'sensitivity_matches': len(mixed_ids),
                     'participants': len(P), 'participants_without_units': units_n_zero,
                     'items_basis': 'n_slots=装备栏槽位出现次数（同名装备各计一次）；n_units=携带该装备的单位数（同一单位同名装备只计一次）；combos 的 n_units=出现该三件套的单位数',
-                    'patch_note': CFG['patch_calendar_note']},
+                    'patch_note': CFG['patch_calendar_note'],
+                    't0_check': {'status': 'fail' if t0_failures else 'pass',
+                                 'failures': list(t0_failures)},
+                    'coverage_start_source': main_cov.get('coverage_start_source'),
+                    'coverage_start': main_cov.get('coverage_start'),
+                    'patch_alive_days': main_cov.get('patch_alive_days'),
+                    'observed_days': main_cov.get('observed_days'),
+                    'collect_days': main_cov.get('collect_days'),
+                    'coverage_ratio': main_cov.get('coverage_ratio'),
+                    'n_complete': n_complete,
+                    'G5_detail': det_cover},
            'units': units, 'traits': traits, 'items': items, 'combos': combos, 'gates': gates}
     payload = json.dumps({k: res[k] for k in ('units', 'traits', 'items', 'combos')}, sort_keys=True, ensure_ascii=False)
     h = hashlib.sha256(payload.encode()).hexdigest()
@@ -242,7 +404,12 @@ def main():
     gates['G7_reproducible'] = g7_gate(h, slice_sha256)
     json.dump(res, open(os.path.join(ROOT, 'eval', 'metrics.json'), 'w'), indent=1, ensure_ascii=False)
     ver = 'fail' if any(v['status'] == 'fail' for v in gates.values()) else ('exploratory_only' if any(v['status'] == 'exploratory_only' for v in gates.values()) else 'pass')
-    json.dump({'result_hash': h, 'verdict': ver, 'gates': gates}, open(os.path.join(ROOT, 'eval', 'verdict.json'), 'w'), indent=1)
+    verdict_obj = {'result_hash': h, 'verdict': ver, 'gates': gates}
+    if unverified_main:
+        verdict_obj['downgrade_reason'] = 'coverage_start_unverified'
+    elif t0_failures:
+        verdict_obj['downgrade_reason'] = 't0_check_failed'
+    json.dump(verdict_obj, open(os.path.join(ROOT, 'eval', 'verdict.json'), 'w'), indent=1)
     print('units', len(units), 'traits', len(traits), 'items', len(items), 'combos', len(combos),
           'n', n_m, 'external', len(patch_ids) - n_m, 'hash', h[:16], 'verdict', ver,
           'participants', len(P), 'units_n0', units_n_zero)

@@ -39,6 +39,16 @@ def _cfg():
         'publish_min_matches': 5600,
         'publish_min_patches': 2,
         'patch_calendar_note': '',
+        'patch_calendar_ts': [
+            {'patch': '19.2', 'start_cst': '2026-12-16T05:00:00+08:00',
+             'source_url': 'https://example.invalid/19.2', 'source_sha256': 'a' * 64,
+             'first_match_ts': '2026-12-16T06:11:22+08:00',
+             'verified_by': 'TEST', 'verified_at': '2027-01-01T00:00:00+08:00'},
+            {'patch': '19.3', 'start_cst': '2027-01-06T05:00:00+08:00',
+             'source_url': 'https://example.invalid/19.3', 'source_sha256': 'b' * 64,
+             'first_match_ts': '2027-01-06T05:00:37+08:00',
+             'verified_by': 'TEST', 'verified_at': '2027-01-01T00:00:00+08:00'},
+        ],
     }
 
 
@@ -55,13 +65,14 @@ def _ms(y, m, d, h=12):
 
 
 def _make_snapshot(root, patches):
-    """patches: [(patch, start_y, start_m, start_d, n_matches), ...]"""
-    snap = os.path.join(root, 'store', 'snapshots', 'dt=2027-01-10')
+    """patches: [(patch, start_y, start_m, start_d, n_matches), ...]，按 16 个自然日铺开。"""
+    snap = os.path.join(root, 'store', 'snapshots', 'dt=2027-01-26')
     matches = []
     mid = 1000
     for _p, y, m, d, n in patches:
-        ts = _ms(y, m, d)
-        for _ in range(n):
+        base = _ms(y, m, d)
+        for k in range(n):
+            ts = base + (k % 16) * 86400000 + ((k * 37) % 3600) * 1000
             matches.append([str(mid), str(ts)])
             mid += 1
     _write_csv(os.path.join(snap, 'matches.csv'), ['match_id', 'game_datetime'], matches)
@@ -90,22 +101,31 @@ def _run_eval(tmp_path, monkeypatch, patches):
     return m, v
 
 
+def _cov(matches, complete):
+    return {'matches': matches, 'observed_days': 9, 'collect_days': 9,
+            'coverage_ratio': 0.9, 'complete': complete}
+
+
 def test_g5_single_patch_exploratory():
-    g = eval_mod.g5_patches({'19.1': 3975, '19.2': 9286}, 5600, 2)
+    g = eval_mod.g5_patches({'19.1': 3975, '19.2': 9286}, 5600, 2,
+                            detail={'19.1': _cov(3975, False), '19.2': _cov(9286, True)})
     assert g == {'n_patches': 1, 'need': 2, 'status': 'exploratory_only'}
 
 
 def test_g5_dual_patch_pass():
-    g = eval_mod.g5_patches({'19.2': 9286, '19.3': 6000}, 5600, 2)
+    g = eval_mod.g5_patches({'19.2': 9286, '19.3': 6000}, 5600, 2,
+                            detail={'19.2': _cov(9286, True), '19.3': _cov(6000, True)})
     assert g == {'n_patches': 2, 'need': 2, 'status': 'pass'}
 
 
 def test_g5_incomplete_patch_not_counted():
     # 19.3 差 1 局未达样本门，仍只有 1 个完整 patch
-    g = eval_mod.g5_patches({'19.2': 9286, '19.3': 5599}, 5600, 2)
+    g = eval_mod.g5_patches({'19.2': 9286, '19.3': 5599}, 5600, 2,
+                            detail={'19.2': _cov(9286, True), '19.3': _cov(5599, False)})
     assert g == {'n_patches': 1, 'need': 2, 'status': 'exploratory_only'}
-    # 恰好达到样本门则计入
-    g = eval_mod.g5_patches({'19.2': 5600, '19.3': 5600}, 5600, 2)
+    # 恰好达到样本门且其他完整条件满足则计入
+    g = eval_mod.g5_patches({'19.2': 5600, '19.3': 5600}, 5600, 2,
+                            detail={'19.2': _cov(5600, True), '19.3': _cov(5600, True)})
     assert g == {'n_patches': 2, 'need': 2, 'status': 'pass'}
 
 
@@ -162,25 +182,28 @@ def _make_release_root(tmp_path, ver='19.3', season='Set 19', report_ver=None):
     return root
 
 
+AT_AFTER_T0 = datetime.datetime(2027, 1, 10, 12, 0, tzinfo=CST)
+
+
 def test_release_check_version_from_dim_table(tmp_path):
     root = _make_release_root(tmp_path, ver='19.3', season='Set 19')
-    assert release_check.version_meta(root) == ('19.3', 'set19')
-    fails, oks = release_check.check(root)
+    assert release_check.version_meta(root, at=AT_AFTER_T0) == ('19.3', 'set19')
+    fails, oks = release_check.check(root, now=AT_AFTER_T0)
     assert fails == [], fails
     assert 'set19-stats.html' in oks
 
 
 def test_release_check_next_season_slug(tmp_path):
     root = _make_release_root(tmp_path, ver='19.3', season='Set 20')
-    assert release_check.version_meta(root) == ('19.3', 'set20')
-    fails, oks = release_check.check(root)
+    assert release_check.version_meta(root, at=AT_AFTER_T0) == ('19.3', 'set20')
+    fails, oks = release_check.check(root, now=AT_AFTER_T0)
     assert fails == [], fails
     assert 'set20-stats.html' in oks
 
 
 def test_release_check_stale_version_fails(tmp_path):
     root = _make_release_root(tmp_path, ver='19.3', season='Set 19', report_ver='19.2')
-    fails, _ = release_check.check(root)
+    fails, _ = release_check.check(root, now=AT_AFTER_T0)
     assert 'no_version index.html' in fails
     assert 'no_version set19-stats.html' in fails
 

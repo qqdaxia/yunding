@@ -31,3 +31,4 @@
 - 2027-01-01 | 关闭 D52 LK-01：D1 探针移出 predictive 产物为 posthoc；新增 leak_guard fail-closed 守卫与 11 例回归测试 | manifest 285 文件 da9802fc25c6 | commit 44b7fe7
 - 2027-01-01 | board 表落生产：v2_tft.fact_board 74,288 行（9,286 局×8，slice 528c5ab6 同源）+ 3 视图 + 14 项测试；泄漏字段禁入 | manifest 288 文件 666ddfe4f26b | commit cf9ba58
 - 2027-01-01 | test(patch193) 19.3 切换演练：27 步隔离演练 + 补丁无关契约 + 报告（9 缺口，18 PASS） | manifest 290 文件 c8ea25d9cd45 | commit 46ec195
+- 2027-01-01 | daily pipeline | manifest 291 文件 e61dd793a434 | commit 1b9db08

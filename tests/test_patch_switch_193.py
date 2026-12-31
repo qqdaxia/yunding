@@ -25,12 +25,8 @@ DRILL = os.path.join(ROOT, 'tests', 'drill_patch_193.py')
 # 演练共有 27 步（A5 + B5 + C3 + D2 + E1 + F7 + G3 + S0）
 EXPECTED_STEPS = 27
 # 当前已知并且已被文档登记的缺口（docs/patch_193_drill_report.md §4）
+# GAP-01…GAP-05 已修复（见 tests/test_patch_193_gaps_fix.py）；GAP-06/07/08/09 尚未闭合。
 EXPECTED_GAPS = {
-    'GAP-01': 'C1 日历写入即切换发布口径，T0 前 19.2 报告被判 no_version',
-    'GAP-02': 'C2 未到 T0 也能发 19.3 报告（无生效时刻门）',
-    'GAP-03': 'C3 T0 写错无校验（可照搬 19.2 的 05:00）',
-    'GAP-04': 'D1 完整 patch 只看局数，不看 ≥7 天 / coverage_ratio ≥0.70',
-    'GAP-05': 'E1 无 coverage_start_source / n_complete，覆盖起点不可证时无法降级',
     'GAP-06': 'F6 G7 基线人工 accept 无命令、无留痕、next 可残留',
     'GAP-07': 'B5 日历双源（config / patch 维表）不一致无一致性校验',
     'GAP-08': 'B4 发布链路仍有多处写死 19.2（D12 未闭环）',
@@ -76,5 +72,6 @@ def test_drill_production_untouched(drill):
 def test_drill_fail_closed_core(drill):
     """核心 fail-closed 条款必须成立（这些不属于缺口，而是已经有效的行为）。"""
     by_id = {s['id']: s for s in drill['steps']}
-    for sid in ('A2', 'A3', 'B1', 'B2', 'B3', 'D2', 'F1', 'F2', 'F3', 'F4', 'F5', 'F7', 'G1'):
+    for sid in ('A2', 'A3', 'B1', 'B2', 'B3', 'C1', 'C2', 'C3', 'D1', 'D2', 'E1',
+                'F1', 'F2', 'F3', 'F4', 'F5', 'F7', 'G1'):
         assert by_id[sid]['status'] == 'PASS', (sid, by_id[sid]['actual'])

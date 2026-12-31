@@ -22,6 +22,13 @@ def main():
         print('PREFLIGHT_FAIL missing: ' + ', '.join(missing))
         print('install: python3 -m pip install -r requirements.txt')
         return 1
+    import patch_calendar_check
+    cfails = patch_calendar_check.check()
+    if cfails:
+        for f in cfails:
+            print(f)
+        print('PREFLIGHT_FAIL calendar_t0_check %d' % len(cfails))
+        return 2
     print('PREFLIGHT_OK %d deps' % len(need))
     return 0
 

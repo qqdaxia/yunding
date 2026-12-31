@@ -18,15 +18,15 @@
 |---|---|---|---|---|
 | C-01 | patch 归属**只**按 `game_datetime` 换 CST 时间后与 `patch_calendar_ts` 比对；`game_version` 不含版本号，不得作判据 | 用 `patch_of(T0-1s)` / `patch_of(T0)` 检查边界；`eval.meta.G0.attribution` 必须是 `inferred_by_game_datetime` | A1、A2、A3 | 成立 |
 | C-02 | 日历**双源必须一致**：`config.json.patch_calendar_ts`（`eval` 归属用）与 `store/dim_v2/patch_calendar.csv`（`release_check` 发布口径用）同步新增同一条 patch 行；`season_label` 决定发布页文件名（`setNN-stats.html`） | 两边同时加 19.3 后 `release_check.version_meta()==('19.3','setNN')`；只加一边必须被检出 | A5、B5 | **缺口 GAP-07** |
-| C-03 | `T0` 必须来自 19.3 官方公告原文 + 首场 19.3 对局的 `game_datetime`；只有 PT 日期、或把 19.2 的 05:00 照搬，都不得写进日历 | 写一个早/晚 24h 的 `T0`，归属结果必须被拒或报警 | C3 | **缺口 GAP-03** |
+| C-03 | `T0` 必须来自 19.3 官方公告原文 + 首场 19.3 对局的 `game_datetime`；只有 PT 日期、或把 19.2 的 05:00 照搬，都不得写进日历 | 写一个早/晚 24h 的 `T0`，归属结果必须被拒或报警 | C3 | 成立（`src/patch_calendar_check.py`；GAP-03 已修） |
 | C-04 | 单 patch 主口径：`G0_single_patch.patch` 只有一个值，跨 patch 不混算；`excluded_other_patch` 必须能对上冻结归档 | `eval` 输出的 `G0` / `patch_counts` | A3、A4 | 成立 |
 
 ## 2. 生效时刻（与发布门）
 
 | 编号 | 条款 | 判定方式 | 演练 | 状态 |
 |---|---|---|---|---|
-| C-05 | `now < T0` 时**不得发布**新版本报告：新版本页面一律 `RELEASE_FAIL` | 把报告写成 19.3 后跑 `release_check.py`，必须退出非 0 | C2 | **缺口 GAP-02**（当前会 `RELEASE_OK`） |
-| C-06 | `now < T0` 时**旧版本仍应可发**：日历里提前写入 19.3 不得让 19.2 的报告被判 `no_version` | 日历含 19.3、报告为 19.2，跑 `release_check.py`，应 `RELEASE_OK` | C1 | **缺口 GAP-01** |
+| C-05 | `now < T0` 时**不得发布**新版本报告：新版本页面一律 `RELEASE_FAIL` | 把报告写成 19.3 后跑 `release_check.py`，必须退出非 0 | C2 | 成立（`prelaunch_version`；GAP-02 已修） |
+| C-06 | `now < T0` 时**旧版本仍应可发**：日历里提前写入 19.3 不得让 19.2 的报告被判 `no_version` | 日历含 19.3、报告为 19.2，跑 `release_check.py`，应 `RELEASE_OK` | C1 | 成立（`current_patch(at=now)`；GAP-01 已修） |
 
 > C-05 与 C-06 是一对：发布口径必须按“**当前生效**的 patch”取，而不是按“日历最后一行”取。
 
@@ -42,9 +42,9 @@
 
 | 编号 | 条款 | 判定方式 | 演练 | 状态 |
 |---|---|---|---|---|
-| C-10 | “完整 patch”= 该 patch 在**主口径切片**内同时满足：局数 ≥ `publish_min_matches`(5600)、自然日 ≥7、采集日 ≥3、`coverage_ratio ≥ 0.70`（`TFT-HARNESS-V1 §5.4`）；`G5.n_patches` 只数完整 patch | 造一个“5,700 局但只跨 2 天”的 patch，`G5.n_patches` 必须仍为 1 | D1 | **缺口 GAP-04**（现按局数计成 2，`verdict` 直接 `pass`） |
-| C-11 | `coverage_ratio` 的分母是 patch 存活天数，起点必须可证；评估产物必须落 `coverage_start_source`（`announcement` / `first_match` / `unverified`）、`coverage_ratio`、`n_complete` | 检查 `eval/metrics.json` 的 `meta` 键 | E1 | **缺口 GAP-05**（三个字段都不存在） |
-| C-12 | 起点不可证（`unverified`）时：`n_complete=0`，`G5` 锁在 `exploratory_only`，即使局数 ≥5,600 也不得晋级 | 同 C-11 的字段 + `verdict` | E1 | **缺口 GAP-05** |
+| C-10 | “完整 patch”= 该 patch 的覆盖证据同时满足：局数 ≥ `publish_min_matches`(5600)、自然日 ≥7、采集日 ≥3、`coverage_ratio ≥ 0.70`（`TFT-HARNESS-V1 §5.4`）；`G5.n_patches` 只数完整 patch | 造一个“5,700 局但只跨 2 天”的 patch，`G5.n_patches` 必须仍为 1 | D1 | 成立（`G5_detail` + `coverage_detail`；GAP-04 已修） |
+| C-11 | `coverage_ratio` 的分母是 patch 存活天数，起点必须可证；评估产物必须落 `coverage_start_source`（`announcement` / `first_match` / `unverified`）、`coverage_ratio`、`n_complete` | 检查 `eval/metrics.json` 的 `meta` 键 | E1 | 成立（GAP-05 已修） |
+| C-12 | 起点不可证（`unverified`）时：`n_complete=0`，`G5` 锁在 `exploratory_only`，即使局数 ≥5,600 也不得晋级 | 同 C-11 的字段 + `verdict.downgrade_reason` | E1 | 成立（`coverage_start_unverified`；GAP-05 已修） |
 | C-13 | 单 patch 局数 < 5,600 → `G2=exploratory_only`，整体 `verdict=exploratory_only`，不得写“显著” | `eval` 输出的 `G2` / `verdict` | D2 | 成立 |
 
 ## 5. 可复现与基线（G7）
@@ -77,5 +77,5 @@
 | `main_patch` | 主口径 patch（`G0_single_patch.patch`） | `eval.py`：日历末项若有数据则取之，否则取局数最多者 |
 | `slice_sha256` | `eval/slice.json` 的 sha256，数据版本指纹 | `eval.py` |
 | `result_hash` | units/traits/items/combos 统计体的 sha256，结果指纹 | `eval.py` |
-| `n_complete` | 满足 C-10 全部条件的 patch 数 | 本契约要求，尚未落码 |
+| `n_complete` | 满足 C-10 全部条件的 patch 数 | `eval.py`（已落码） |
 | `coverage_ratio` | 观测自然日 / patch 存活自然日 | `TFT-HARNESS-V1 §5.4` |

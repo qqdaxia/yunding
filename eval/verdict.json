@@ -20,6 +20,37 @@
    "need": 2,
    "status": "exploratory_only"
   },
+  "G5_detail": {
+   "status": "info",
+   "patches": {
+    "19.1": {
+     "matches": 3975,
+     "observed_days": 10,
+     "collect_days": 10,
+     "patch_alive_days": 14,
+     "coverage_ratio": 0.7143,
+     "coverage_start": null,
+     "coverage_start_source": "unverified",
+     "complete": false,
+     "reasons": [
+      "n_lt_min",
+      "coverage_start_unverified"
+     ]
+    },
+    "19.2": {
+     "matches": 9286,
+     "observed_days": 7,
+     "collect_days": 7,
+     "patch_alive_days": 9,
+     "coverage_ratio": 0.7778,
+     "coverage_start": "2026-12-16T05:00:00+08:00",
+     "coverage_start_source": "announcement",
+     "complete": true,
+     "reasons": []
+    }
+   },
+   "note": "\u5b8c\u6574 patch = \u5c40\u6570\u2265publish_min_matches \u4e14 \u81ea\u7136\u65e5\u22657 \u4e14 \u91c7\u96c6\u65e5\u22653 \u4e14 coverage_ratio\u22650.70\uff1b\u8d77\u70b9\u4e0d\u53ef\u8bc1\u9501 exploratory_only"
+  },
   "G7_reproducible": {
    "mode": "slice_aware_baseline",
    "baseline_path": "state/g7_baseline.json",

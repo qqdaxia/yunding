@@ -42,6 +42,8 @@ T0_OK = datetime.datetime(2027, 1, 7, 5, 0, 0, tzinfo=CST)
 T0_EARLY = datetime.datetime(2027, 1, 6, 5, 0, 0, tzinfo=CST)
 # 演练“当前时刻”：19.3 上线之前。
 NOW_BEFORE_T0 = datetime.datetime(2027, 1, 6, 12, 0, 0, tzinfo=CST)
+# 演练“当前时刻”：19.3 上线之后（用于 A5/B 组发布口径检查）。
+NOW_AFTER_T0 = datetime.datetime(2027, 1, 10, 12, 0, 0, tzinfo=CST)
 
 CFG_BASE = None  # 生产 config.json 快照（阈值原样带进沙盒，不做任何改动）
 
@@ -114,7 +116,7 @@ class Sandbox(object):
         self.path = os.path.abspath(path)
 
     # ---------- 搭建 ----------
-    def build(self, cal, dim_rows=None):
+    def build(self, cal, dim_rows=None, provenance=None):
         if os.path.exists(self.path):
             shutil.rmtree(self.path)
         os.makedirs(self.path)
@@ -125,19 +127,33 @@ class Sandbox(object):
             os.makedirs(os.path.join(self.path, d), exist_ok=True)
         shutil.copy2(os.path.join(LIVE, 'store', 'wiki', 'ddragon_tft.json'),
                      os.path.join(self.path, 'store', 'wiki', 'ddragon_tft.json'))
-        self.write_calendar(cal, dim_rows)
+        self.write_calendar(cal, dim_rows, provenance=provenance)
         return self
 
-    def write_calendar(self, cal, dim_rows=None):
+    def write_calendar(self, cal, dim_rows=None, provenance=None):
         """cal: [(YYYY-MM-DDTHH:MM:SS+08:00, '19.3')]；同步 config 与 patch 维表两处。
 
-        生产既有条目（19.1/19.2）原样保留，只追加演练用的 19.3。
+        生产既有条目（19.1/19.2，含 T0 来源字段）原样保留，只追加演练用的 19.3；
+        新条目默认带演练占位来源，provenance 可按 patch 覆盖。
         """
         cfg = json.loads(json.dumps(CFG_BASE))
-        base = [(x['start_cst'], x['patch']) for x in CFG_BASE['patch_calendar_ts']]
-        have = {p for _s, p in base}
-        merged = base + [c for c in cal if c[1] not in have]
-        cfg['patch_calendar_ts'] = [{'patch': p, 'start_cst': s} for s, p in merged]
+        base = json.loads(json.dumps(CFG_BASE['patch_calendar_ts']))
+        have = {x['patch'] for x in base}
+        for s, p in cal:
+            if p in have:
+                continue
+            start = datetime.datetime.fromisoformat(s)
+            entry = {
+                'patch': p, 'start_cst': s,
+                'source_url': 'https://example.invalid/drill/%s' % p,
+                'source_sha256': '0' * 64,
+                'first_match_ts': (start + datetime.timedelta(seconds=37)).isoformat(),
+                'verified_by': 'DRILL', 'verified_at': '2027-01-01T00:00:00+08:00',
+            }
+            if provenance and p in provenance:
+                entry.update(provenance[p])
+            base.append(entry)
+        cfg['patch_calendar_ts'] = base
         self.write_json('config.json', cfg)
         if dim_rows is None:
             dim_rows = [
@@ -245,11 +261,14 @@ class Sandbox(object):
             'q_current': 0.1, 'q_gate': 0.05})
         self.run('src/manifest.py')
 
-    def release_probe(self, ver, main_n, drop_n_from=()):
+    def release_probe(self, ver, main_n, drop_n_from=(), now=None):
         """写报告 → 重建 manifest → 跑 release_check，返回 (rc, 输出)。"""
         self.write_reports(ver, main_n, drop_n_from=drop_n_from)
         self.make_publishable()
-        return self.run('src/release_check.py')
+        args = ['src/release_check.py']
+        if now is not None:
+            args += ['--now', now.isoformat()]
+        return self.run(*args)
 
     # ---------- IO ----------
     def write_csv(self, path, header, rows):
@@ -362,7 +381,7 @@ def group_abc(rec, root):
     n192 = g0.get('n_in_slice') or 200
     sb.accept_baseline('演练：19.2 基线')
     sb.run('src/eval.py')
-    rc5, out5 = sb.release_probe('19.2', n192)
+    rc5, out5 = sb.release_probe('19.2', n192, now=NOW_BEFORE_T0)
     bad5 = [x for x in ENV_BAD_TOKENS if x in out5]
     if rc5 == 0:
         ok(rec, 'C1', 'T0 前（日历已含 19.3）19.2 报告仍可发布', 'python3 src/release_check.py',
@@ -375,7 +394,7 @@ def group_abc(rec, root):
             'RELEASE_OK（exit 0）', 'RELEASE_FAIL：%s' % tail(out5, 1)[:240], 'GAP-01')
 
     # C2 T0 前把报告写成 19.3：期望拦下（未到上线时刻不得发布）
-    rc6, out6 = sb.release_probe('19.3', n192)
+    rc6, out6 = sb.release_probe('19.3', n192, now=NOW_BEFORE_T0)
     bad6 = [x for x in ENV_BAD_TOKENS if x in out6]
     if rc6 != 0 and not bad6:
         ok(rec, 'C2', 'T0 前发布 19.3 报告被拦（fail-closed）', 'python3 src/release_check.py',
@@ -389,19 +408,33 @@ def group_abc(rec, root):
             'RELEASE_OK（exit 0）—— 未到上线时刻也能发 19.3', 'GAP-02')
 
     # C3 T0 写错（照搬 19.2 的 05:00）：能否被发现
-    sb2 = Sandbox(os.path.join(root, 's_c3')).build([(T0_EARLY.isoformat(), '19.3')])
+    # 来源证据仍是真实首场 2027-01-07 05:00:37，与写错的 T0 相差 24h00m37s > 24h 采集窗口
+    sb2 = Sandbox(os.path.join(root, 's_c3')).build(
+        [(T0_EARLY.isoformat(), '19.3')],
+        provenance={'19.3': {'first_match_ts': (T0_OK + datetime.timedelta(seconds=37)).isoformat()}})
     sb2.gen_snapshot('2027-01-07', [(datetime.datetime(2027, 1, 6, 20, tzinfo=CST), 40, 1)])
     rc7, out7 = sb2.run('src/eval.py')
-    m2 = sb2.read_json('eval/metrics.json')
-    counts = (m2.get('meta') or {}).get('patch_counts') or {}
-    if counts.get('19.3'):
+    if sb2.exists('eval/metrics.json'):
+        m2 = sb2.read_json('eval/metrics.json')
+        counts = (m2.get('meta') or {}).get('patch_counts') or {}
+        t0st = (m2.get('meta') or {}).get('t0_check') or {}
+    else:
+        counts, t0st = {}, {}
+    if rc7 != 0 and not counts:
+        ok(rec, 'C3', 'T0 写错必须能被发现（T0 只能来自公告+首场对局）', 'python3 src/eval.py',
+           'T0 无法通过来源校验（退出非 0）', 'rc=%s %s' % (rc7, tail(out7, 2)[:200]))
+    elif counts.get('19.3'):
         gap(rec, 'C3', 'T0 写错必须能被发现（T0 只能来自公告+首场对局）', 'python3 src/eval.py',
             'T0 提前 24h 时拒绝归属 / 至少给出 T0 来源校验失败',
             'T0=%s 下 2027-01-06 20:00 CST 的对局被静默计入 19.3（patch_counts=%s），无 T0 来源校验'
             % (T0_EARLY.isoformat(), counts), 'GAP-03')
+    elif t0st.get('status') != 'fail' or not any('T0_SUSPECT' in x for x in t0st.get('failures', [])):
+        rec.add('C3', 'T0 写错必须能被发现', 'python3 src/eval.py',
+                'T0_SUSPECT 且 19.3 不计入', 'patch_counts=%s t0_check=%s' % (counts, t0st), 'FAIL')
     else:
         ok(rec, 'C3', 'T0 写错必须能被发现', 'python3 src/eval.py',
-           '拒绝按错误 T0 归属', 'patch_counts=%s' % counts)
+           'T0_SUSPECT 且拒绝把 01-06 20:00 的 40 局算进 19.3',
+           'patch_counts=%s t0_check=%s' % (counts, tail(str(t0st.get('failures')), 1)[:160]))
 
     # A4 上线后：加入 19.3 对局 → G0 切到 19.3，G5 由数据复算
     sb.gen_snapshot('2027-01-10', [(datetime.datetime(2026, 12, 20, 12, tzinfo=CST), 200, 3),
@@ -419,22 +452,22 @@ def group_abc(rec, root):
         rec.add('A4', '上线后主口径切到 19.3，G5 由数据复算', 'python3 src/eval.py',
                 'G0.patch=19.3 且 G5.n_patches=0', 'G0.patch=%s G5=%s' % (g0b.get('patch'), g5b), 'FAIL')
 
-    # A5 发布口径版本解析：从 patch 维表取，不写死
+    # A5 发布口径版本解析：从 patch 维表按当前生效时刻取，不写死
     rc9, out9 = sb.run('-c', "import sys; sys.path.insert(0,'src'); import release_check;"
-                            "print(release_check.version_meta())")
+                            "print(release_check.version_meta(at='%s'))" % NOW_AFTER_T0.isoformat())
     if "('19.3', 'set19')" in out9:
         ok(rec, 'A5', 'release_check 版本/赛季由 patch 维表解析（19.3 / set19）',
-           'python3 -c "import release_check; print(release_check.version_meta())"',
+           'release_check.version_meta(at=NOW_AFTER_T0)',
            "('19.3', 'set19')", tail(out9, 1))
     else:
         rec.add('A5', 'release_check 版本/赛季由 patch 维表解析', 'version_meta()',
                 "('19.3', 'set19')", tail(out9, 1), 'FAIL')
 
-    # B1 版本钉死：报告还是 19.2 → 必须失败
+    # B1 版本钉死：报告还是 19.2 → 必须失败（此时 now 已在 T0 之后）
     n193 = ((m3.get('gates') or {}).get('G0_single_patch') or {}).get('n_in_slice') or 400
     sb.accept_baseline('演练：切换后基线')
     sb.run('src/eval.py')
-    rc10, out10 = sb.release_probe('19.2', n193)
+    rc10, out10 = sb.release_probe('19.2', n193, now=NOW_AFTER_T0)
     if rc10 != 0 and 'no_version' in out10:
         ok(rec, 'B1', '切换后报告未改版本 → RELEASE_FAIL', 'python3 src/release_check.py',
            'RELEASE_FAIL 且含 no_version', tail(out10, 1)[:200])
@@ -443,7 +476,7 @@ def group_abc(rec, root):
                 'RELEASE_FAIL 且含 no_version', 'rc=%s %s' % (rc10, tail(out10, 1)), 'FAIL')
 
     # B2 报告全 19.3 → 通过
-    rc11, out11 = sb.release_probe('19.3', n193)
+    rc11, out11 = sb.release_probe('19.3', n193, now=NOW_AFTER_T0)
     if rc11 == 0 and 'RELEASE_OK' in out11:
         ok(rec, 'B2', '报告版本与维表一致 → RELEASE_OK', 'python3 src/release_check.py',
            'RELEASE_OK', tail(out11, 1)[:200])
@@ -484,7 +517,7 @@ def group_abc(rec, root):
     m5 = sb3.read_json('eval/metrics.json')
     g05 = (m5.get('gates') or {}).get('G0_single_patch', {})
     n5 = g05.get('n_in_slice') or 100
-    rc14, out14 = sb3.release_probe('19.2', n5)
+    rc14, out14 = sb3.release_probe('19.2', n5, now=NOW_AFTER_T0)
     if rc14 == 0 and g05.get('patch') == '19.3':
         gap(rec, 'B5', '日历双源不一致必须被检出（归属用 config、发布口径用维表）',
             'config 有 19.3 / 维表无 19.3 → python3 src/release_check.py',
@@ -501,7 +534,7 @@ def group_abc(rec, root):
 def group_de(rec, root):
     # D1：19.3 已有 5,700 局但只跨 2 个自然日（远低于 ≥7 天 / coverage_ratio ≥0.70）
     sb = Sandbox(os.path.join(root, 's_d')).build([(T0_OK.isoformat(), '19.3')])
-    sb.gen_snapshot('2027-01-12', [(datetime.datetime(2026, 12, 20, 12, tzinfo=CST), 6096, 9),
+    sb.gen_snapshot('2027-01-12', [(datetime.datetime(2026, 12, 16, 5, tzinfo=CST), 6096, 22),
                                    (T0_OK, 5700, 2)])
     sb.run('src/eval.py')  # 首次无基线 → G7 fail，然后按 runbook 人工 accept
     sb.accept_baseline('演练：D 组基线')
@@ -520,7 +553,7 @@ def group_de(rec, root):
 
     # D2：19.3 差 1 局未到样本门 → 仍是 1 个完整 patch（G2 降级正确）
     sb2 = Sandbox(os.path.join(root, 's_d2')).build([(T0_OK.isoformat(), '19.3')])
-    sb2.gen_snapshot('2027-01-12', [(datetime.datetime(2026, 12, 20, 12, tzinfo=CST), 6096, 9),
+    sb2.gen_snapshot('2027-01-12', [(datetime.datetime(2026, 12, 16, 5, tzinfo=CST), 6096, 22),
                                     (T0_OK, 5599, 9)])
     sb2.run('src/eval.py')
     sb2.accept_baseline('演练：D2 基线')

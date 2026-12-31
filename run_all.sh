@@ -14,6 +14,7 @@ skip_net() {
 }
 
 python3 src/preflight.py
+python3 src/patch_calendar_check.py
 python3 src/merge_incremental.py
 skip_net fetch python3 src/fetch.py
 if [ -f raw/matches.json ]; then python3 src/filter_raw.py; fi

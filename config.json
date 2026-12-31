@@ -40,11 +40,22 @@
  "patch_calendar_ts": [
   {
    "patch": "19.1",
-   "start_cst": "2026-12-02T00:00:00+08:00"
+   "start_cst": "2026-12-02T00:00:00+08:00",
+   "left_censored": true,
+   "source_url": "https://game.gtimg.cn/images/lol/act/img/tft/js/chess.js",
+   "source_sha256": "48a8538f2e35765b9d376d0fb904bc65a3bb9caea9345944adeec82455e86a32",
+   "first_match_ts": "2026-12-07T04:39:20+08:00",
+   "verified_by": "DATA",
+   "verified_at": "2027-01-01T02:40:00+08:00"
   },
   {
    "patch": "19.2",
-   "start_cst": "2026-12-16T05:00:00+08:00"
+   "start_cst": "2026-12-16T05:00:00+08:00",
+   "source_url": "https://lol.qq.com/gicp/news/662/37104917.html",
+   "source_sha256": "12a3cd86b19587477ebfbc91cfeb1448af97d8e81ff9aee8b9b83f85753c5cde",
+   "first_match_ts": "2026-12-16T06:11:22+08:00",
+   "verified_by": "DATA",
+   "verified_at": "2027-01-01T02:40:00+08:00"
   }
  ]
 }
