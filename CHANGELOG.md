@@ -33,3 +33,4 @@
 - 2027-01-01 | test(patch193) 19.3 切换演练：27 步隔离演练 + 补丁无关契约 + 报告（9 缺口，18 PASS） | manifest 290 文件 c8ea25d9cd45 | commit 46ec195
 - 2027-01-01 | daily pipeline | manifest 291 文件 e61dd793a434 | commit 1b9db08
 - 2027-01-01 | 19.3 演练收口：GAP-06…09 修复（g7_accept/日历双源/去硬编码/audit 子集），演练 27 PASS 0 GAP，manifest 293 | manifest 293 文件 277176655a8e | commit f0a996c
+- 2027-01-01 | 新增 19.3 样本门预注册 PREREG_19.3 v1.0（per-arm 5907/13633、本轮只能 exploratory） | manifest 294 文件 39f184e6dedc | commit 3ea4d9a
