@@ -5,7 +5,11 @@
 「全部字典键 + 全部字符串值」里做精确匹配（结构命中）；另记原始字节子串命中
 （byte 命中）作旁证，两者分开报，不互相代替。
 
-输出 state/d35_absence_evidence.json；处理建议只写进证据，不改维表、不改推荐层。
+D59 裁定后：候选集以 src/shop_scope.py 的排除清单为准，6 行标为
+「非官方、不可用于任何在售/商店口径」，但保留行与现值（is_shop/cost 不动）。
+派生候选与排除清单不一致即 D35_SCOPE_DRIFT（退出码 1），不静默。
+
+输出 state/d35_absence_evidence.json；不改维表、不改推荐层。
 用法：python3 src/check_d35_absence.py
 """
 import csv
@@ -13,6 +17,10 @@ import datetime
 import hashlib
 import json
 import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import shop_scope  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 RAW = os.path.join(ROOT, 'raw', 'jjc_19193')
@@ -66,7 +74,13 @@ def main():
                       'patch_id': r['patch_id'], 'src_url': r['src_url'],
                       'src_version': r['src_version'], 'match_n': r['match_n'],
                       'match_total': r['match_total'], 'match_rate': r['match_rate'],
-                      'src_sha256': r['src_sha256']})
+                      'src_sha256': r['src_sha256'],
+                      'shop_scope_usable': False, 'scope_label': shop_scope.SCOPE_LABEL})
+
+    # 排除清单是唯一代码来源：派生候选与清单必须逐 id 相等（D59）
+    derived_ids = sorted(c['unit_id'] for c in cands)
+    list_ids = sorted(shop_scope.EXCLUDED_UNIT_IDS)
+    list_matches = derived_ids == list_ids
 
     ids = [c['unit_id'] for c in cands]
     names = [c['name'] for c in cands]
@@ -118,6 +132,10 @@ def main():
 
     const_n = {('match_n=%s/match_total=%s' % (r['match_n'], r['match_total']))
                for r in units}
+    is_shop_1 = sum(1 for r in units if r['is_shop'] == '1')
+    primary_shop_1 = sum(1 for r in units if r['is_shop'] == '1' and r['is_primary'] == '1')
+    shop_usable = shop_scope.scoped_count(units)
+    primary_shop_usable = shop_scope.scoped_count([r for r in units if r['is_primary'] == '1'])
 
     out = {
         'probe': 'D35_official_absence',
@@ -131,7 +149,7 @@ def main():
             'file': 'store/dim_v2/dim_jjc_unit.csv',
             'sha256': sha256(units_path),
             'rows': len(units),
-            'is_shop_1': sum(1 for r in units if r['is_shop'] == '1'),
+            'is_shop_1': is_shop_1,
             'match_n_const': sorted(const_n),
             'note': 'match_n/match_total 在全部行恒为同一值，是全局分母复制，不是该单位出场次数',
         },
@@ -149,13 +167,25 @@ def main():
         'verdict': 'NO_OFFICIAL_ENTITY_19.19.3',
         'verdict_scope': '只证明「在本次缓存的 19.19.3 七源 + cid 表中 id 与名均无命中」，'
                          '不证明这些行是脏数据，也不给出 is_shop 正确值',
-        'recommendation': [
-            '维持现状（默认）：保留 unconfirmed，is_shop=1/cost 不动，推荐层与阵容不引用；等 DEC。',
-            '方案 B（需 DEC）：把 6 行降为 placeholder（is_shop=0、unit_class=placeholder），'
-            '并同步 dim_v2 的 variant 层与任何引用；本任务不做。',
-            '方案 C（需 DEC）：把 6 行移出 canonical 到历史层，页面只留 94 可购；本任务不做。',
-        ],
-        'decision_gate': 'DEC 未下前，不改 is_shop/cost/任何数值列，不改推荐层与阵容',
+        'decision': {
+            'rule': shop_scope.RULE_ID,
+            'ruling': 'D35 处理方案 B 的「标注 + 排除」版：保留行与现值，降级为'
+                      + shop_scope.SCOPE_LABEL,
+            'values_changed': False,
+            'rows_deleted': False,
+            'code_entry': 'src/shop_scope.py',
+        },
+        'exclusion_list': dict(shop_scope.metadata(),
+                               derived_ids=derived_ids,
+                               list_matches_derived=list_matches),
+        'shop_scope_counts': {
+            'is_shop_1_stored': is_shop_1,
+            'is_shop_1_excluded': len(ids),
+            'shop_usable_rows': shop_usable,
+            'primary_shop_1_stored': primary_shop_1,
+            'primary_shop_usable_rows': primary_shop_usable,
+            'note': 'stored 是维表现值，不改；usable 是任何在售/商店统计应使用的分母',
+        },
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     json.dump(out, open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
@@ -167,7 +197,12 @@ def main():
           'name hits', out['hit_summary']['structural_name_hits'],
           '| cid', cid_block['id_hits'], cid_block['name_hits'],
           '| lineup member', refs['rows_referencing_candidate_ids'], '/', refs['rows'])
+    print('shop scope: is_shop=1 stored', is_shop_1, '-> usable', shop_usable,
+          '; primary stored', primary_shop_1, '-> usable', primary_shop_usable)
     print('verdict', out['verdict'], '->', os.path.relpath(OUT, ROOT))
+    if not list_matches:
+        print('D35_SCOPE_DRIFT derived=%s list=%s' % (derived_ids, list_ids))
+        return 1
     return 0
 
 

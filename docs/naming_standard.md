@@ -26,6 +26,27 @@
   旧 `dim_v2` JJC 半边是 19.19.2（487 行/104 canonical/364 强化），已过期，
   仅强化 1:N 白名单沿用并标注，不得用于当前版本解析。
 
+## 在售/商店口径（D59 裁定，2027-01-01）
+- 6 个特殊单位 `jjc:u:18568`–`jjc:u:18573`（架子鼓/手风琴/班卓琴/小号/峡谷先锋/科加斯）
+  在 19.19.3 官方七源 id/名 0 命中（证据 `state/d35_absence_evidence.json`），
+  `is_shop` 又是维表内部字段、非官方字段。
+- 处理（方案 B 的「标注 + 排除」版）：**保留行、保留现值**（`is_shop=1`、`cost=1–5` 一行不改，
+  不删行），但降级为**「非官方、不可用于任何在售/商店口径」**。
+- 代码唯一来源 `src/shop_scope.py`：`EXCLUDED_UNIT_IDS` / `EXCLUDED_UNIT_KEYS` /
+  `EXCLUDED_UNIT_NAMES` 三套写法等价，`is_excluded()` / `shop_rows()` / `scoped_count()` /
+  `violations()` 供统计与闸门使用。**任何按 `is_shop`、费用或可购集合派生的统计，
+  必须先过该表**，不得在别处直接 `WHERE is_shop=1`。
+- 口径结果：`primary & is_shop=1` 100 行 − 6 = **94 可购**，与 `store/dim/dim_jjc_champion.csv`
+  94 行一致；`is_shop=1` 467 行 → 在售口径 461 行。
+- 已在链路上的闸门：`src/build_jjc_dim.py`（94 可购构建零命中）、`src/jjc_source_check.py`
+  （94 = 100 − 6 校验）、`src/check_d35_absence.py`（候选集与排除清单逐 id 相等）；
+  回归 `tests/test_d59_shop_scope.py`。
+
+## 引用计数口径（D60 裁定）
+- 唯一口径 =「git 跟踪的 `*.csv` 文件」，阿卡丽 51 处 / 39 行 / 17 文件；
+  历史「60 处」无来源、不再使用。定义、对照表与复算命令见 `docs/naming_checks.md` §7，
+  脚本 `src/count_name_citations.py` 输出 `canonical` 块。
+
 ## 校验
 - `python3 src/alias_check.py --selftest`：C1–C10 十项只读检查 + 8 个解析用例；
   C10 按游戏核 patch：TFT 必须 tft:19.2，JJC 必须 jjc:19.19.3。

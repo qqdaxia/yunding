@@ -17,19 +17,27 @@
   两个版本的 cid 表都没有记录（cost 1–5、无 race/job），958 条成员行引用 0 次。
 - 旧层 canonical 104 = 当前 94 + 4 召唤 + 6 特殊；公开 19.19.3 canonical 96
   只纳入其中 2 个，差 8 个是版本层差异（D36），不是数据缺陷。
-- 6 个单位保持 unconfirmed，不分配 cid、不猜 is_shop → D35。
+- 6 个单位不分配 cid、不猜 is_shop → D35。
 - **D35 取证（2027-01-01，只读不改数）**：`src/check_d35_absence.py` 对 19.19.3 七源
   （chess/race/job/trait/equip/hex/lineup，sha256 7/7 与登记一致）逐个做「字典键 + 字符串值」精确匹配，
   6 个 id（18568–18573）与 6 个中文名命中均为 0；`dim_jjc_champion_cid.csv` 115 行 0 命中；
-  958 条阵容成员行引用 0 次。证据与三套处理建议见 `docs/d35_absence_evidence.md` +
-  `state/d35_absence_evidence.json`，等 DEC，**不改 is_shop/cost/任何数值列**。
+  958 条阵容成员行引用 0 次。证据见 `docs/d35_absence_evidence.md` +
+  `state/d35_absence_evidence.json`。
   另记：`dim_jjc_unit.csv` 的 `match_n/match_total` 在 487/487 行恒为 `104/104`，
   是全局分母复制，不能读成该单位出场次数。
+- **D59 裁定（方案 B「标注 + 排除」版，2027-01-01）**：这 6 行**保留行、保留现值**
+  （`is_shop=1`、`cost=1–5`、`unit_class=shop` 不动，不删行），但降级为
+  **「非官方、不可用于任何在售/商店口径」**。代码侧唯一来源 `src/shop_scope.py`
+  给出显式排除清单（id / unit_key / 名称三种写法），任何按 `is_shop`、费用或可购集合
+  派生的统计必须先过该表；`build_jjc_dim.py` 与 `jjc_source_check.py` 已接闸门，
+  口径为 `primary & is_shop=1` 100 行 − 6 = **94 可购**，与 `store/dim/dim_jjc_champion.csv` 一致。
+  回归：`tests/test_d59_shop_scope.py`。
 
 ## 3. 跨线 P1 异名
 - 阿卡丽 / 阿卡莉、塔莉垭 / 塔莉娅 属跨游戏差异，不合并；主键带 game 即可。
-- 外部引用面：阿卡丽 60 处、阿卡莉 0 处；塔莉垭 4 处、塔莉娅 7 处，均为各游戏自身写法。
-  **该行计数未记口径、本次复现不出，见 §7（只登记，不改数）。**
+- 外部引用面：阿卡丽 **51 处 / 39 行 / 17 文件**、阿卡莉 0 处（口径见 §7，D60 裁定）；
+  塔莉垭 4 处、塔莉娅 7 处，均为各游戏自身写法。
+  **旧写法「60 处」无来源，已废弃、不再使用。**
 - 线内同名不同实体：TFT 阿卡丽 K/DA 与真实伤害客户端同名，显示层改为
   `阿卡丽（真实伤害）`（`src/dim_tft.py` NAME_DISAMBIG），数值列零改动；
   item_scores 页面两行现在可区分（K/DA 物理、真实伤害魔法）。
@@ -56,12 +64,23 @@
   缺失/哈希不符 fail-closed；三态回归 `tests/test_c10_augment_source.py`。
 - 跨游戏同名只报告不判失败：棋子 92、羁绊 49、装备 139。
 
-## 7. 「60 处」口径复核（2027-01-01，只登记，不改数）
-- §3 的「阿卡丽 60 处、阿卡莉 0 处」**没有记录计数口径**，本次在任何已定义口径下都复现不出 60。
-- 唯一与主控口述「实测 51」对上的是**「仅 `*.csv`」**口径：51 处 / 39 行 / 17 文件；60 与 51 差 9，来源不明。
-- 复算方式（可任何人重跑）：`python3 src/count_name_citations.py 阿卡丽 阿卡莉`
-  → `state/citation_count.json`；口径 = git 已跟踪文件（排除 `state/`、`logs/` 生成物），
-  指标 = 出现次数 / 命中行数 / 命中文件数。
+## 7. 引用计数口径（D60 裁定，canonical）
+
+**唯一口径：`csv_only` =「git 跟踪的 `*.csv` 文件」，指标 = 出现次数 / 命中行数 / 命中文件数。**
+实测：阿卡丽 **51 处 / 39 行 / 17 文件**，阿卡莉 **0 处 / 0 行 / 0 文件**。
+历史写法「阿卡丽 60 处」**无来源、已废弃，不得再引用**（在任何已定义口径下都复现不出 60）。
+
+- 复算（任何人可重跑）：`python3 src/count_name_citations.py 阿卡丽 阿卡莉`
+  → 打印 `CANONICAL git 跟踪的 *.csv 文件 = csv_only | ...`，并写入 `state/citation_count.json`
+  的 `canonical` 块；脚本常量 `CANONICAL_SCOPE` / `CANONICAL_DEFINITION` 是口径定义处，
+  改口径必须同步改本节与 D60 登记。
+- 口径边界：只取 `git ls-files` 里 `*.csv` 的已跟踪文件，因此**不含** `state/`、`logs/`
+  生成物，也不含任何 `.md`/`.py`/`.html`；文档增补不会改变 canonical 值。
+- 回归：`tests/test_d60_citation_canonical.py`（临时 git 仓复算 + 文档口径一致性 + live 实测值）。
+
+以下为登记时点（2027-01-01）各口径对照，**只作参考，不是计数口径**。
+`docs/` 及其合集口径包含本段自身，改动文档后会漂移；canonical 只取 `*.csv`，不随文档变化，
+以 `python3 src/count_name_citations.py` 的 `CANONICAL` 行与 `state/citation_count.json` 为准。
 
 | 口径（git ls-files） | 阿卡丽 出现/行/文件 | 阿卡莉 出现/行/文件 |
 |---|---|---|
@@ -73,12 +92,10 @@
 | `docs/` | 18 / 16 / 5 | 5 / 5 / 1 |
 | `store/` | 68 / 55 / 23 | 0 / 0 / 0 |
 | `store/dim/` + `store/dim_v2/` | 40 / 30 / 11 | 0 / 0 / 0 |
-| 仅 `*.csv` | **51 / 39 / 17** | 0 / 0 / 0 |
+| **仅 `*.csv`（canonical）** | **51 / 39 / 17** | **0 / 0 / 0** |
 | `docs/`+`src/`+`tests/`+`reports/` | 58 / 47 / 17 | 15 / 14 / 3 |
 
-- 读表注意：`docs/` 与含 `docs/` 的口径把**本段自身**也算进去，数字会随文档增长而上升；
-  稳定口径是 `reports/`、`store/`、`*.csv`、`*.html`（不含 `docs/`）。
-- 登记时点也一样：`git grep -o '阿卡丽' <rev> -- <scope> | wc -l` 在 `82b5fa0` / `83babc7` / `728aeae`
-  三个提交上均为 全部 94、排除 raw 94、`reports/` 18、`store/` 64、`docs/` 10、`*.csv` 47、`*.html` 26，
-  同样没有 60（当时的 CSV 口径是 47，不是 60）。
-- 结论：**60 复现不出，51 只在 CSV 口径成立，差 9 未定因。不改任何数、不改 §3 原文，等 DEC 指定唯一口径后再改。**
+- 读表注意：`docs/` 与含 `docs/` 的口径把**本段自身**也算进去，数字会随文档增长而上升，不可作口径。
+- 历史锚点：`git grep -o '阿卡丽' <rev> -- <scope> | wc -l` 在 `82b5fa0` / `83babc7` / `728aeae`
+  三个提交上为 全部 94、排除 raw 94、`reports/` 18、`store/` 64、`docs/` 10、`*.csv` 47、`*.html` 26；
+  当时的 CSV 口径是 47，同样没有 60。60 与 51 的差额 9 已随「60 无来源」一并作废，不再追因。

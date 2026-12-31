@@ -27,3 +27,4 @@
 - 2027-01-01 | 命名修正：C10 强化源存在+sha256 判定；30822 显示别名与全半角登记；D35 取证与「60 处」口径差登记（不改数） | manifest 283 文件 0f8dc4e94a57 | commit 3a4bc44
 - 2027-01-01 | 补正：引用面计数排除 state/logs；「60 处」复现不出、CSV 口径=51（不改数） | manifest 283 文件 3f59a509e356 | commit d3fb26c
 - 2027-01-01 | test(c10): 实仓断言在无 raw/state 的公开副本自动 skip | manifest 283 文件 3f59a509e356 | commit 79c66eb
+- 2027-01-01 | D59 6 单位标注+在售口径排除清单（不改值）；D60 引用计数口径锁定 *.csv 51/39/17 | manifest 284 文件 21d78eefe06a | commit cd74a58

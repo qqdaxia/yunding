@@ -62,3 +62,14 @@
 - 国服总览 `total_games` 与六张榜 `total` 不是同一分母（实测同批次差约 40%），互不算比例，原因未查明。
 - 技能伤害类型缺失：94 个技能文本里只有 14 个明确写了 physical/magic/true，其余 80 个无法从文本判定；出装模型的攻击/法强通道权重因此只能对 15% 的棋子计算，剩余标「不确定」。
 - 单 patch n≥5,600 才允许出统计结论；当前样本远低于门槛，判级恒为 exploratory。
+
+## 8. 维表口径边界（JJC `store/dim_v2/dim_jjc_unit.csv`）
+- `match_n` / `match_total`：487/487 行恒为 `104/104`，是**全局分母复制**，不是该单位出场次数，不可作样本量或分母。
+- `is_shop`：**维表内部字段，非官方字段**。官方可购口径是 `chess.js` 的 `tftHeroId mod 10000` + `price`，
+  对应 `store/dim/dim_jjc_champion.csv`（94 行）。
+- **D59 裁定**：`jjc:u:18568`–`jjc:u:18573`（架子鼓/手风琴/班卓琴/小号/峡谷先锋/科加斯）在 19.19.3
+  官方七源 id/名 0 命中，保留行与现值（`is_shop=1`、`cost=1–5` 不改），但降级为
+  **「非官方、不可用于任何在售/商店口径」**；任何 `is_shop` / 费用 / 可购集合派生统计必须先过
+  `src/shop_scope.py` 的排除清单。证据：`state/d35_absence_evidence.json`、
+  `docs/d35_absence_evidence.md`。在售口径行数：`is_shop=1` 467 → 461，`primary & is_shop=1` 100 → 94。
+

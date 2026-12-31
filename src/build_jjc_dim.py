@@ -9,6 +9,9 @@ import json
 import os
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import shop_scope  # noqa: E402
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 RAW = os.path.join(ROOT, 'raw', 'jjc_19193')
 DIM = os.path.join(ROOT, 'store', 'dim')
@@ -115,6 +118,8 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     bad_hash = verify_hash()
     champs, traits, items = build()
+    # D59：94 可购是「在售/商店」口径，必须与被排除的 6 行零交集（fail-closed）
+    shop_bad = shop_scope.violations(champs)
     for name, rs in [('champion.csv', champs), ('trait.csv', traits), ('item.csv', items)]:
         with open(os.path.join(OUT, name), 'w', newline='', encoding='utf-8') as f:
             w = csv.DictWriter(f, fieldnames=list(rs[0]))
@@ -122,6 +127,9 @@ def main():
             w.writerows(rs)
     checks = {
         'sha256_bad': bad_hash,
+        'shop_scope': {'rule': shop_scope.RULE_ID, 'row': 'dim_jjc_champion',
+                       'built': len(champs), 'excluded_hits': len(shop_bad),
+                       'excluded_ids': shop_scope.EXCLUDED_UNIT_IDS},
         'champion': {'built': len(champs), 'dim': 94, 'diff': compare('c', champs, rows('dim_jjc_champion.csv'),
                     ['chess_id', 'name', 'cost', 'traits', 'skill_name', 'skill_desc', 'hp_1star', 'mp_init',
                      'mp_max', 'ad_1star', 'attack_speed', 'armor', 'magic_resist', 'attack_range', 'status'])},
@@ -131,13 +139,15 @@ def main():
                  ['equip_id', 'name', 'type', 'components', 'effect'])},
         'scope': '棋子/羁绊/装备三表逐字段；阵容表未纳入（D34 剩余）',
     }
-    fails = bool(bad_hash) or any(checks[k]['diff'] for k in ('champion', 'trait', 'item'))
+    fails = bool(bad_hash) or bool(shop_bad) or any(checks[k]['diff'] for k in ('champion', 'trait', 'item'))
     checks['status'] = 'FAIL' if fails else 'PASS'
     json.dump(checks, open(STATE, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     if fails:
         print('JJC_FIELD_CHECK_FAIL', {k: checks[k]['diff'] for k in ('champion', 'trait', 'item') if checks[k]['diff']})
+        if shop_bad:
+            print('JJC_SHOP_SCOPE_FAIL %s' % [r.get('chess_id') for r in shop_bad])
         return 1
-    print('JJC_FIELD_CHECK_PASS 94/49/172 exact fields, sha256 ok')
+    print('JJC_FIELD_CHECK_PASS 94/49/172 exact fields, sha256 ok, shop scope 0 excluded hit')
     return 0
 
 
