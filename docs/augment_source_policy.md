@@ -20,10 +20,10 @@ CDragon 只有维表元数据、没有逐局使用。四条源都拿不到「合
 | 3 | League of Legends Wiki | 否 | 无 Set 19 强化清单页（19.2 抓取记录） | 不可用 |
 | 4 | CDragon `TFTSet19` | 否（只有维表） | augments 列表 353 条 / 唯一 apiName 348；只含名称、档位、描述，无逐局使用 | 维表可用，统计不可用 |
 
-C1 证据文件：`state/c1_augment_raw_probe.json`、`state/c1_augment_raw_probe.md`。
+C1 证据文件：``docs/c1_augment_raw_probe.md`（人读）、`state/c1_augment_raw_probe.json`（机器可读，live 工作副本）。
 运行命令：`python3 src/check_augment_raw.py`（只读，抽样种子固定 20270101）。
 
-CDragon 对账证据文件：`state/cdragon_augment_reconcile.json`、`state/cdragon_augment_reconcile.md`。
+CDragon 对账证据文件：``docs/cdragon_augment_reconcile.md`（人读）、`state/cdragon_augment_reconcile.json`（机器可读，live 工作副本）。
 运行命令：`python3 src/reconcile_augments_cdragon.py`（只读，落缓存 `store/wiki/cdragon_tft_set19_augments.json`）。
 
 ## 2. Riot 政策原文（Teamfight Tactics 开发者政策）
@@ -76,4 +76,4 @@ CDragon 对账证据文件：`state/cdragon_augment_reconcile.json`、`state/cdr
 
 CDragon latest 的 `setData` **已含 Set 19**（`mutator=TFTSet19`，「第19赛季」）。
 仓库 D23 与团队知识中「CDragon setData 最高只到 Set18」的说法与实测不符，需更正；
-对账结果见 `state/cdragon_augment_reconcile.md`。更正口径**由主控处理**，本任务只登记（D55）与出证据。
+对账结果见 `docs/cdragon_augment_reconcile.md`。更正口径**由主控处理**，本任务只登记（D55）与出证据。

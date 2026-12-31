@@ -23,3 +23,4 @@
 - 2027-01-01 | MDE80 自检接入评估链路：2.8016×SE_CR0，H1 0.1209(fail)/H2 0.0234(pass)/H3 0.0509(pass)，不改阈值与判级 | manifest 271 文件 d7d38a53783b | commit 17d0bee
 - 2027-01-01 | DEC-2027-01-01-01：19.2 样本门终止与臂比更正 2.3078:1（per-arm、D54；不改阈值） | manifest 274 文件 46bacd5c06a8 | commit 36f26b6
 - 2027-01-01 | C1 原始响应核验 0 命中；D33 原因更正为无合规数据源；CDragon Set19 353 vs 355 对账 | manifest 278 文件 5cc8e0e09d73 | commit 25474b7
+- 2027-01-01 | 证据文件移入 docs 并同步 D33 引用 | manifest 280 文件 32d952a11c87 | commit 6ca7bfc

@@ -39,7 +39,7 @@
 
 | 缺口 | 证据 | 影响 | v2 处理 |
 |---|---|---|---|
-| 逐局强化 | 83,544 人 `augments` 全空；raw participant **无 augments 数组**（C1：20 抽样 + 全语料 13,667 个 raw 文件 `grep -i augment` 命中 0，`state/c1_augment_raw_probe.md`） | 强化使用率/胜率/携带率不可算（D33：**无合规数据源**） | 建 `fact_augment` **0 行留位**，`quality_flags='source_empty'` |
+| 逐局强化 | 83,544 人 `augments` 全空；raw participant **无 augments 数组**（C1：20 抽样 + 全语料 13,667 个 raw 文件 `grep -i augment` 命中 0，`docs/c1_augment_raw_probe.md`） | 强化使用率/胜率/携带率不可算（D33：**无合规数据源**） | 建 `fact_augment` **0 行留位**，`quality_flags='source_empty'` |
 | 单位血量/伤害/击杀 | raw unit 只有 `character_id,itemNames,name,rarity,tier` | 无法算单位承伤/输出 | 不建列 |
 | 站位坐标 | 同上；`unit_seq` 只是数组序号 | 前中后排不可测 | 不建列；站位只能引用官方处方 `fact_tft_lineup_board` |
 | 装备合成顺序 | `itemNames` 只有顺序，无来源 | 只能给"栏位"不能给"先合哪件" | `item_slot` 明确标"非合成顺序" |
