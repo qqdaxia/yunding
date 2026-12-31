@@ -4,7 +4,7 @@
 设计约束（与本项目既有口径对齐）
 - 一行 = 一个玩家在某一局终局棋盘。标签为 placement（1..8）与 top4 = placement<=4。
 - 特征只来自 store/snapshots/dt=2026-12-17 与 store/dim_v2；不读 eval/、reports/、store/dim。
-- 时间外切分：19.1（< 2026-12-16 05:00 CST）训练，19.2 测试。
+- 时间外切分：前一 patch（< 2026-12-16 05:00 CST）训练，后一 patch 测试（标签由 patch 日历解析）。
 - 聚类：所有置信区间按局（match_id）做整群自助法，不按行重采样。
 - 已知终局泄漏字段 last_round 不进主模型（与名次相关 -0.90，等价于 lore 结果的另一种写法），
   只作为 post-hoc 泄漏探针单独写 leak_probe_posthoc.json，不进入 metrics.json/tables.md。
@@ -22,11 +22,15 @@ import hashlib
 import json
 import math
 import os
+import sys
 import time
 
 import duckdb
 import numpy as np
 import pandas as pd
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import patch_util  # noqa: E402
 
 # ---------------------------------------------------------------- 常量与口径
 
@@ -35,14 +39,19 @@ DIM_V2 = "store/dim_v2"
 
 # 19.2 上线 2026-12-16 05:00 CST = 2026-12-15 21:00 UTC
 PATCH_19_2_MS = 1797368400000
-PATCH_LABELS = ("19.1", "19.2")
+PATCH_LABELS = tuple(
+    (r.get('patch_id') or '').split(':')[-1]
+    for r in patch_util.patch_rows() if r.get('patch_id'))
+TRAIN_PATCH = PATCH_LABELS[0] if PATCH_LABELS else ''
+TEST_PATCH = PATCH_LABELS[1] if len(PATCH_LABELS) > 1 else (
+    PATCH_LABELS[-1] if PATCH_LABELS else '')
 
 # 主模型特征。全部为「终局棋盘」可观测量，语义见报告 §3。
 FEATURES = [
     "level",             # 终局等级
     "gold_left",         # 终局剩余金币（不是总收入）
     "units_n",           # 终局场上单位数（人口）
-    "total_cost",        # 棋盘单位费用和（维表 cost，19.2 口径）
+    "total_cost",        # 棋盘单位费用和（维表 cost，当期口径）
     "max_cost",          # 最高单位费用
     "mean_cost",         # 单位平均费用
     "n5", "n4", "n3",    # 5/4/3 费单位个数
@@ -122,7 +131,7 @@ def build_board(root: str) -> tuple[pd.DataFrame, dict]:
     con.close()
 
     matches["patch"] = np.where(matches["game_datetime"] >= PATCH_19_2_MS,
-                                PATCH_LABELS[1], PATCH_LABELS[0])
+                                TEST_PATCH, TRAIN_PATCH)
 
     # ---- 单位费用（D47）：dim 精确 → 官方别名 → raw rarity → none
     # 禁止 fillna(0)：未解析保持 NULL，来源写入 cost_source，未解析数随费用聚合同列报出。
@@ -686,7 +695,7 @@ def _json_safe(o):
 
 def md_tables(results, calib, deciles, meta, neg=None) -> str:
     L = []
-    L.append("## 表 A：测试集（19.2）指标点估计\n")
+    L.append("## 表 A：测试集（%s）指标点估计\n" % TEST_PATCH)
     L.append("| 模型 | MAE | RMSE | Spearman(全局) | Spearman(局内均值) | top4 AUC | Brier | LogLoss | ECE(10) |")
     L.append("|---|---|---|---|---|---|---|---|---|")
     def g(v):
@@ -734,7 +743,7 @@ def md_tables(results, calib, deciles, meta, neg=None) -> str:
     for f, v in meta["M2_gbdt_pct"]["importance_top10"]:
         L.append(f"| {f} | {v:.4f} |")
     if neg:
-        L.append("\n## 表 G：负对照（训练标签置换后重训 M1，测试集 19.2）\n")
+        L.append("\n## 表 G：负对照（训练标签置换后重训 M1，测试集 %s）\n" % TEST_PATCH)
         L.append("| 种子 | MAE | top4 AUC |")
         L.append("|---|---|---|")
         for n in neg:
@@ -760,8 +769,8 @@ def main():
     outdir = os.path.join(root, args.out)
     os.makedirs(outdir, exist_ok=True)
 
-    tr = df[df["patch"] == "19.1"].reset_index(drop=True)
-    te = df[df["patch"] == "19.2"].reset_index(drop=True)
+    tr = df[df["patch"] == TRAIN_PATCH].reset_index(drop=True)
+    te = df[df["patch"] == TEST_PATCH].reset_index(drop=True)
     features_m2 = FEATURES + [c + PCT_SUFFIX for c in PCT_FEATURES]
 
     res_raw, meta, neg, posthoc_raw, posthoc_meta = fit_all(tr, te, FEATURES, features_m2)
@@ -797,7 +806,7 @@ def main():
                                         a["top4"].to_numpy(float))
     pa, pal = ga.predict(b[FEATURES].to_numpy(float)), gal.predict(b[FEATURES].to_numpy(float))
     in_patch = {
-        "design": "19.2 内按 match_id 随机对半（集团切分），M1 同超参",
+        "design": "%s 内按 match_id 随机对半（集团切分），M1 同超参" % TEST_PATCH,
         "train_matches": int(a["match_id"].nunique()),
         "test_matches": int(b["match_id"].nunique()),
         "train_rows": int(len(a)), "test_rows": int(len(b)),
@@ -827,18 +836,18 @@ def main():
         "delta": {k: post_d47[k] - pre_d47[k] for k in pre_d47},
         "threshold": 0.01,
         "keep_original_model": all(abs(post_d47[k] - pre_d47[k]) < 0.01 for k in pre_d47),
-        "note": "同一 19.1→19.2 划分与超参；D47 只增加 cost_source/cost_ref 溯源，不改变已解析费用取值",
+        "note": "同一 %s→%s 划分与超参；D47 只增加 cost_source/cost_ref 溯源，不改变已解析费用取值" % (TRAIN_PATCH, TEST_PATCH),
     }
     out = {
         "generated_at": pd.Timestamp.now(tz="Asia/Shanghai").isoformat(),
         "snapshot": SNAPSHOT,
         "patch_boundary_ms": PATCH_19_2_MS,
         "split": {
-            "train": {"patch": "19.1", "rows": int(len(tr)),
+            "train": {"patch": TRAIN_PATCH, "rows": int(len(tr)),
                       "matches": int(tr["match_id"].nunique()),
                       "top4_rate": float(tr["top4"].mean()),
                       "placement_mean": float(tr["placement"].mean())},
-            "test": {"patch": "19.2", "rows": int(len(te)),
+            "test": {"patch": TEST_PATCH, "rows": int(len(te)),
                      "matches": int(te["match_id"].nunique()),
                      "top4_rate": float(te["top4"].mean()),
                      "placement_mean": float(te["placement"].mean())},
@@ -864,7 +873,7 @@ def main():
         "in_patch_control": in_patch,
         "smoke_example": smoke,
         "negative_control": {
-            "design": "训练标签整体置换后重训 M1（5 个种子），在 19.2 测试集上评估",
+            "design": "训练标签整体置换后重训 M1（5 个种子），在 %s 测试集上评估" % TEST_PATCH,
             "per_seed": neg,
             "mean_auc": float(np.mean([n["auc"] for n in neg])),
             "mean_mae": float(np.mean([n["mae"] for n in neg])),

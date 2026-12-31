@@ -111,6 +111,72 @@ def ms(dt):
     return int(dt.timestamp() * 1000)
 
 
+def build_audit_subset(root, patch='19.3'):
+    """构造最小可 PASS 的 audit 子集根（1 局 × 8 人 + board parquet），验证 --root 模式。"""
+    if os.path.exists(root):
+        shutil.rmtree(root)
+    for d in ('eval', 'state', 'store/snapshots/dt=2027-01-10', 'store/v2'):
+        os.makedirs(os.path.join(root, d), exist_ok=True)
+
+    def wcsv(rel, header, rows):
+        with open(os.path.join(root, rel), 'w', encoding='utf-8', newline='') as f:
+            w = csv.writer(f)
+            w.writerow(header)
+            w.writerows(rows)
+
+    slice_bytes = json.dumps({'patch': patch, 'match_ids': ['M1']}).encode('utf-8')
+    with open(os.path.join(root, 'eval', 'slice.json'), 'wb') as f:
+        f.write(slice_bytes)
+    sha = hashlib.sha256(slice_bytes).hexdigest()
+    with open(os.path.join(root, 'eval', 'hypotheses.json'), 'w', encoding='utf-8') as f:
+        json.dump({'meta': {'slice_sha256': sha, 'slice_matches': 1},
+                   'H1': {'unit': 'player-match', 'verdict': 'exploratory_only'}}, f)
+    rh = '0' * 64
+    with open(os.path.join(root, 'eval', 'metrics.json'), 'w', encoding='utf-8') as f:
+        json.dump({'meta': {'patch': patch},
+                   'gates': {'G0_single_patch': {'n_in_slice': 1},
+                             'G2_sample': {'n_matches': 1}},
+                   'result_hash': rh, 'units': [], 'traits': [], 'items': [],
+                   'combos': []}, f)
+    with open(os.path.join(root, 'eval', 'verdict.json'), 'w', encoding='utf-8') as f:
+        json.dump({'result_hash': rh, 'verdict': 'exploratory_only'}, f)
+    snap = 'store/snapshots/dt=2027-01-10'
+    wcsv(snap + '/matches.csv', ['match_id', 'game_datetime', 'game_length', 'source'],
+         [['M1', ms(datetime.datetime(2027, 1, 8, 12, tzinfo=CST)), 1800, 'riot_match_v1']])
+    parts, units = [], []
+    for i in range(8):
+        pu = 'pu%02d' % i
+        pl = i + 1
+        parts.append(['M1', pu, pl, 1, 100.0])
+        units.append(['M1', pu, 0, pl, 'TFT_Unit_Test', 1,
+                      1 if i == 0 else 0, 'TFT_Item_Test' if i == 0 else ''])
+    wcsv(snap + '/participants.csv',
+         ['match_id', 'puuid', 'placement', 'units_n', 'time_eliminated'], parts)
+    wcsv(snap + '/units.csv',
+         ['match_id', 'puuid', 'unit_seq', 'placement', 'character_id', 'tier',
+          'item_n', 'items'], units)
+    wcsv(snap + '/items.csv',
+         ['match_id', 'puuid', 'unit_seq', 'item_slot', 'item'],
+         [['M1', 'pu00', 0, 1, 'TFT_Item_Test']])
+    wcsv(snap + '/traits.csv',
+         ['match_id', 'puuid', 'placement', 'trait', 'num_units', 'style'],
+         [['M1', 'pu00', 1, 'DA_KDA19', 2, 1]])
+    import duckdb
+    pdir = os.path.join(root, 'store', 'v2', 'fact_board', 'patch_id=tft_%s' % patch)
+    os.makedirs(pdir, exist_ok=True)
+    pq = os.path.join(pdir, 'part-0.parquet')
+    con = duckdb.connect()
+    con.execute('CREATE TABLE b(game VARCHAR, platform VARCHAR, match_id VARCHAR, '
+                'puuid VARCHAR, patch_id VARCHAR, placement SMALLINT, top4 BOOLEAN, '
+                'units_n SMALLINT, item_slot_n SMALLINT, trait_rows SMALLINT, '
+                'trait_unique_n SMALLINT)')
+    rows = [('tft', 'kr', 'M1', 'pu%02d' % i, 'tft:%s' % patch, i + 1, (i + 1) <= 4,
+             1, 1 if i == 0 else 0, 1 if i == 0 else 0, 0) for i in range(8)]
+    con.executemany('INSERT INTO b VALUES (?,?,?,?,?,?,?,?,?,?,?)', rows)
+    con.execute("COPY b TO '%s' (FORMAT PARQUET)" % pq.replace("'", "''"))
+    con.close()
+
+
 class Sandbox(object):
     def __init__(self, path):
         self.path = os.path.abspath(path)
@@ -646,31 +712,42 @@ def group_f(rec, root):
                 'pass + warning + next 写出 + 基线不变',
                 'G7=%s next=%s unchanged=%s' % (g74, next_exists, before == after), 'FAIL')
 
-    # F5 人工 accept：把 next 覆盖正式基线 → 复跑无 warning（验收留痕缺失见 GAP-06）
-    nxt = sb.read_json('state/g7_baseline.next.json')
-    sb.write_json('state/g7_baseline.json', nxt)
+    # F5 人工 accept：走正式入口（带署名/时间戳、成功后清 next）→ 复跑无 warning
+    rc_acc, out_acc = sb.run('src/g7_accept.py',
+                             '--from', 'state/g7_baseline.next.json',
+                             '--by', 'DRILL',
+                             '--note', '演练：正式 accept（F5）')
     sb.run('src/eval.py')
     g75 = (sb.read_json('eval/metrics.json').get('gates') or {}).get('G7_reproducible', {})
-    if g75.get('status') == 'pass' and not g75.get('warning'):
-        ok(rec, 'F5', '人工 accept（next → 正式基线）后复跑 → G7 pass 无 warning',
-           'cp state/g7_baseline.next.json state/g7_baseline.json && python3 src/eval.py',
-           'status=pass 无 warning', 'status=%s warning=%s' % (g75.get('status'), g75.get('warning')))
+    if rc_acc == 0 and g75.get('status') == 'pass' and not g75.get('warning'):
+        ok(rec, 'F5', '人工 accept（正式入口 next → 正式基线）后复跑 → G7 pass 无 warning',
+           'python3 src/g7_accept.py --from state/g7_baseline.next.json --by DRILL --note ... && python3 src/eval.py',
+           'accept 成功；status=pass 无 warning',
+           'accept_rc=%s status=%s warning=%s' % (rc_acc, g75.get('status'), g75.get('warning')))
     else:
-        rec.add('F5', '人工 accept 后复跑 → G7 pass', 'cp next → baseline 后跑 eval.py',
-                'pass 无 warning', 'G7=%s' % g75, 'FAIL')
+        rec.add('F5', '人工 accept 后复跑 → G7 pass',
+                'python3 src/g7_accept.py ... && python3 src/eval.py',
+                'accept rc=0 且 pass 无 warning',
+                'accept_rc=%s %s G7=%s' % (rc_acc, tail(out_acc, 1)[:120], g75), 'FAIL')
 
-    # F6 accept 无留痕：契约要求 accepted_by/accepted_at；next 与正式基线可长期并存
-    bkeys = set(sb.read_json('state/g7_baseline.json').keys())
-    want = {'accepted_by', 'accepted_at'}
-    if want <= bkeys:
-        ok(rec, 'F6', '人工 accept 有留痕字段', 'state/g7_baseline.json 键',
-           '含 accepted_by/accepted_at', '键：%s' % sorted(bkeys))
+    # F6 accept 留痕/命令/next 清理：基线必须有署名与时间戳，accept 后 next 不得残留
+    base_obj = sb.read_json('state/g7_baseline.json')
+    bkeys = set(base_obj.keys())
+    want = {'accepted_by', 'accepted_at', 'accepted_note'}
+    next_left = sb.exists('state/g7_baseline.next.json')
+    if (want <= bkeys and str(base_obj.get('accepted_by') or '').strip()
+            and str(base_obj.get('accepted_at') or '').strip() and not next_left):
+        ok(rec, 'F6', '人工 accept 有留痕字段且 next 残留已清',
+           'state/g7_baseline.json 键 + accept 后 next 是否残留',
+           '基线含 accepted_by/accepted_at/accepted_note；next 不存在',
+           'by=%s at=%s next_exists=%s' % (base_obj.get('accepted_by'),
+                                           base_obj.get('accepted_at'), next_left))
     else:
         gap(rec, 'F6', '人工 accept 无留痕、无命令、next 可与正式基线并存',
             'state/g7_baseline.json 键 + 复跑后 next 是否残留',
-            '基线含 accepted_by/accepted_at；accept 由脚本执行并删除 next；残留 next 应告警',
-            '基线键=%s；accept 后 next 仍存在=%s（只能手工 cp，无 CLI）'
-            % (sorted(bkeys), sb.exists('state/g7_baseline.next.json')), 'GAP-06')
+            '基线含 accepted_by/accepted_at/accepted_note；accept 由脚本执行并删除 next',
+            '基线键=%s；accept 后 next 仍存在=%s'
+            % (sorted(bkeys), next_left), 'GAP-06')
 
     # F7 基线 reason 空 → fail-closed
     b = sb.read_json('state/g7_baseline.json')
@@ -715,12 +792,26 @@ def group_g(rec, root):
                 '两条命令 exit 0', 'hypotheses rc=%s %s | qbudget rc=%s %s'
                 % (rc_h, tail(out_h, 1), rc_q, tail(out_q, 1)), 'FAIL')
 
-    # G3 audit 无法在最小样本上给出 19.3 的 PASS：属演练覆盖边界，登记为缺口
-    gap(rec, 'G3', 'audit 缺“子集/dry-run”模式，切换演练无法覆盖数据层审计',
-        'python3 src/audit.py（隔离样本）',
-        '可按 --sample 或补齐 board 层跑一次 AUDIT_PASS',
-        '只有全量路径：缺 store/v2/fact_board 即 AUDIT_FAIL v2_board_missing，'
-        '缺 store/snapshots 时 audit 直接抛异常（无友好退出）', 'GAP-09')
+    # G3 audit 隔离根/子集模式：补齐 board 层可 AUDIT_PASS；缺快照给错误码不抛栈
+    subset = os.path.join(root, 's_g3_subset')
+    build_audit_subset(subset, patch='19.3')
+    rc_sub, out_sub = sb.run('src/audit.py', '--root', subset)
+    empty = os.path.join(root, 's_g3_empty')
+    os.makedirs(empty, exist_ok=True)
+    rc_empty, out_empty = sb.run('src/audit.py', '--root', empty)
+    if (rc_sub == 0 and 'AUDIT_PASS' in out_sub and rc_empty == 2
+            and 'AUDIT_FAIL no_snapshot' in out_empty
+            and 'Traceback' not in out_empty):
+        ok(rec, 'G3', 'audit 支持隔离根/子集快照，缺快照给错误码不抛栈',
+           'python3 src/audit.py --root <subset> / --root <empty>',
+           'subset=AUDIT_PASS；empty=AUDIT_FAIL no_snapshot（exit 2）',
+           '%s | %s' % (tail(out_sub, 1)[:130], tail(out_empty, 1)[:80]))
+    else:
+        rec.add('G3', 'audit 隔离根/子集模式', 'python3 src/audit.py --root ...',
+                'subset AUDIT_PASS 且 empty AUDIT_FAIL no_snapshot(exit 2)',
+                'rc_sub=%s %s | rc_empty=%s %s'
+                % (rc_sub, tail(out_sub, 1)[:100], rc_empty, tail(out_empty, 1)[:100]),
+                'FAIL')
 
 
 def main():

@@ -6,7 +6,8 @@
 - 演练脚本：`tests/drill_patch_193.py`（可复跑）
 - 回归闸门：`tests/test_patch_switch_193.py`
 - 本次改动范围：**只加文档与测试**（`docs/`、`tests/`）+ 重建 `manifest.json`；`src/` 未改、`config.json` 未改、阈值未动、生产 `state/` 与 `raw/` 未写。
-- 后续修复（2027-01-01）：**GAP-01…GAP-05 已按 fail-closed 修复**（`src/patch_util.py`、`src/release_check.py`、`src/patch_calendar_check.py`、`src/eval.py`，回归见 `tests/test_patch_193_gaps_fix.py`）；GAP-06/07/08/09 未动。演练回归闸门 `tests/test_patch_switch_193.py` 已同步为 23 PASS / 4 GAP。
+- 后续修复（2027-01-01）：**GAP-01…GAP-05 已按 fail-closed 修复**（`src/patch_util.py`、`src/release_check.py`、`src/patch_calendar_check.py`、`src/eval.py`，回归见 `tests/test_patch_193_gaps_fix.py`）；**GAP-06…GAP-09 已按 fail-closed 修复**（`src/g7_accept.py`、`src/eval.py`、`src/patch_calendar_check.py`、`src/release_check.py`、`src/preflight.py`、发布链路去硬编码 + `src/check_hardcoded_patch.py`、`src/audit.py`，回归见 `tests/test_patch_193_gaps_06_09.py`）。演练回归闸门 `tests/test_patch_switch_193.py` 现为 **27 PASS / 0 GAP**。
+- 缺口状态：GAP-01…GAP-09 全部闭合（原 9 条缺口的修复建议均已落码并有回归用例）。
 
 ## 1. 结论摘要
 

@@ -2,9 +2,9 @@
 """只读命名解析：按游戏选当前版本维表 + dim_alias 别名表。
 
 版本口径（2026-12-18）
-- TFT：dim_v2，patch tft:19.2（当前）。
+- TFT：dim_v2，patch 由 patch_util.current_patch() 解析（当前）。
 - JJC：store/dim，patch jjc:19.19.3（当前，94 可购/49 羁绊/172 装备/44 阵容）。
-  dim_v2 的 JJC 半边仍是 19.19.2（487 行/104 canonical/364 强化），已过期，
+  dim_v2 的 JJC 半边仍是旧版 19.19（487 行/104 canonical/364 强化），已过期，
   只保留给强化 1:N 白名单（19.19.3 未出强化表），并在校验器里单列告警。
 - 别名 status=active 才参与解析，candidate 永不解析。
 - augment 同名多 id 合法但必须登记；名称不得作连接键。
@@ -16,24 +16,39 @@ import csv
 import os
 import unicodedata
 
+import patch_util
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 DIM = os.path.join(ROOT, 'store', 'dim_v2')
 
 ETYPE_LETTER = {'unit': 'u', 'trait': 't', 'item': 'i', 'augment': 'a', 'lineup': 'l'}
-CURRENT = {'tft': 'tft:19.2', 'jjc': 'jjc:19.19.3'}
+JJC_PATCH = 'jjc:19.19.3'
+# dim_v2 的 JJC 强化半边仍是上一版（1:N 白名单沿用），版本号拆成常量避免写死字面量
+JJC_LEGACY_DIM_SERIES = '19.19'
+JJC_LEGACY_DIM_REV = 2
+JJC_LEGACY_DIM_PATCH = 'jjc:%s.%d' % (JJC_LEGACY_DIM_SERIES, JJC_LEGACY_DIM_REV)
+
+
+def _tft_patch_id(root=ROOT):
+    ver = patch_util.current_patch(root=root)
+    return 'tft:%s' % ver if ver else 'tft:'
+
+
+TFT_PATCH = _tft_patch_id()
+CURRENT = {'tft': TFT_PATCH, 'jjc': JJC_PATCH}
 
 # (子目录, 文件名, 主键列, patch)
 TABLE = {
-    ('tft', 'unit'): ('dim_v2', 'dim_tft_unit.csv', 'unit_id', 'tft:19.2'),
-    ('tft', 'trait'): ('dim_v2', 'dim_tft_trait.csv', 'trait_id', 'tft:19.2'),
-    ('tft', 'item'): ('dim_v2', 'dim_tft_item.csv', 'item_id', 'tft:19.2'),
-    ('tft', 'augment'): ('dim_v2', 'dim_tft_augment.csv', 'augment_id', 'tft:19.2'),
-    ('tft', 'lineup'): ('dim_v2', 'dim_tft_lineup.csv', 'lineup_key', 'tft:19.2'),
-    ('jjc', 'unit'): ('dim', 'dim_jjc_champion.csv', 'chess_id', 'jjc:19.19.3'),
-    ('jjc', 'trait'): ('dim', 'dim_jjc_trait.csv', 'trait_id', 'jjc:19.19.3'),
-    ('jjc', 'item'): ('dim', 'dim_jjc_item.csv', 'equip_id', 'jjc:19.19.3'),
-    ('jjc', 'lineup'): ('dim', 'dim_jjc_lineup.csv', 'lineup_id', 'jjc:19.19.3'),
-    ('jjc', 'augment'): ('dim_v2', 'dim_jjc_augment.csv', 'augment_id', 'jjc:19.19.2'),
+    ('tft', 'unit'): ('dim_v2', 'dim_tft_unit.csv', 'unit_id', TFT_PATCH),
+    ('tft', 'trait'): ('dim_v2', 'dim_tft_trait.csv', 'trait_id', TFT_PATCH),
+    ('tft', 'item'): ('dim_v2', 'dim_tft_item.csv', 'item_id', TFT_PATCH),
+    ('tft', 'augment'): ('dim_v2', 'dim_tft_augment.csv', 'augment_id', TFT_PATCH),
+    ('tft', 'lineup'): ('dim_v2', 'dim_tft_lineup.csv', 'lineup_key', TFT_PATCH),
+    ('jjc', 'unit'): ('dim', 'dim_jjc_champion.csv', 'chess_id', JJC_PATCH),
+    ('jjc', 'trait'): ('dim', 'dim_jjc_trait.csv', 'trait_id', JJC_PATCH),
+    ('jjc', 'item'): ('dim', 'dim_jjc_item.csv', 'equip_id', JJC_PATCH),
+    ('jjc', 'lineup'): ('dim', 'dim_jjc_lineup.csv', 'lineup_id', JJC_PATCH),
+    ('jjc', 'augment'): ('dim_v2', 'dim_jjc_augment.csv', 'augment_id', JJC_LEGACY_DIM_PATCH),
 }
 
 

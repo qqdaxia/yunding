@@ -3,6 +3,7 @@ import csv, json, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import official  # noqa: E402
+import patch_util  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 W = os.path.join(ROOT, 'store', 'wiki'); O = os.path.join(ROOT, 'store', 'official'); R = os.path.join(ROOT, 'reports')
@@ -189,6 +190,7 @@ def build_items(core, items):
 
 
 def render(blocks):
+    cur_patch = patch_util.current_patch() or '?'
     body = []
     for b in blocks:
         extra = ''
@@ -206,7 +208,7 @@ def render(blocks):
 <style>body{{font-family:-apple-system,"PingFang SC",sans-serif;max-width:760px;margin:24px auto;line-height:1.9;color:#1a1a1a;padding:0 16px}}
 h1{{font-size:22px}}h2{{font-size:17px;margin-top:26px;border-left:4px solid #2b6cb0;padding-left:9px}}
 section{{border-bottom:1px solid #eee;padding-bottom:10px}}h3{{font-size:15px;margin:14px 0 4px}}ul{{margin:4px 0;padding-left:20px}}li{{margin:3px 0}}.note{{background:#f7f7f7;padding:10px 14px;font-size:13px;color:#555}}.thnote{{font-weight:400;font-size:11px;color:#666}}</style></head><body>
-<h1>云顶白话攻略 · 19.2</h1>
+<h1>云顶白话攻略 · {cur_patch}</h1>
 <div class="note">这份只讲怎么做，不讲为什么。正文数字只用等级、金币、人口、星级四类；附录是数据表，可跳过。经验判断，不是实测胜率。</div>
 {''.join(body)}
 <h2>数据附录（可跳过）</h2>
@@ -223,7 +225,7 @@ section{{border-bottom:1px solid #eee;padding-bottom:10px}}h3{{font-size:15px;ma
 ④ 强度词只描述阵容强弱，不是证据等级；官方档位 S/A 只是官方榜字母，非本队标准档，不参与 T0–T3 分档。</div>
 <p style="font-size:12px;color:#666">以上为国服官方榜单口径，不是本项目逐局实测，不能当胜率用。</p>
 <h2>数据与边界</h2><div class="note"><b>证据等级：exploratory_only</b>（本季只有一个完整 patch，样本不足以做统计结论）；它只表示证据强弱，与上面的强度列（T0–T3）无关。本页不承诺胜率。</div>
-<div class="note">版本 19.2，数据源为国服官方榜单与社区属性表。样本不足以做统计结论，本页不承诺胜率。</div>
+<div class="note">版本 {cur_patch}，数据源为国服官方榜单与社区属性表。样本不足以做统计结论，本页不承诺胜率。</div>
 </body></html>"""
 
 

@@ -9,6 +9,8 @@ first_match_ts / verified_by / verified_at：
 历史 left_censored 条目跳过 2)/3) 的数值对齐（仍要求来源字段齐全）。
 24h 只是采集窗口，不是统计阈值/判级阈值。
 """
+import argparse
+import csv
 import datetime
 import json
 import os
@@ -89,14 +91,100 @@ def check(root=ROOT, cfg=None):
     return check_detail(root=root, cfg=cfg)[1]
 
 
+def _patch_label(patch_id, game):
+    pid = str(patch_id or '')
+    prefix = str(game or '') + ':'
+    return pid[len(prefix):] if pid.startswith(prefix) else pid
+
+
+def _dim_calendar_rows(root, game):
+    p = os.path.join(root, 'store', 'dim_v2', 'patch_calendar.csv')
+    if not os.path.exists(p):
+        return None
+    with open(p, encoding='utf-8-sig', newline='') as f:
+        return [r for r in csv.DictReader(f) if (r.get('game') or '') == game]
+
+
+def check_calendar_sync(root=ROOT, cfg=None):
+    """双源日历一致性（GAP-07 / 契约 C-02）：config.patch_calendar_ts 与 patch 维表。
+
+    比对两边的 patch 集合与 start_date（config 的 start_cst 取 CST 日期）；
+    config 若显式带 season_label/official_version 也一并比对；两边不得缺行。
+    返回 CALENDAR_MISMATCH 失败码列表（空表示一致）。
+    """
+    cfg = _cfg(root, cfg)
+    game = cfg.get('game', 'tft')
+    entries = cfg.get('patch_calendar_ts')
+    if not entries:
+        return ['CALENDAR_MISMATCH config:missing_patch_calendar_ts']
+    cfg_map = {}
+    for e in entries:
+        p = str(e.get('patch') or '').strip()
+        if not p:
+            return ['CALENDAR_MISMATCH config:empty_patch']
+        start = _parse_dt(e.get('start_cst'))
+        if start is None:
+            return ['CALENDAR_MISMATCH config:%s bad_start_cst' % p]
+        if p in cfg_map:
+            return ['CALENDAR_MISMATCH config:duplicate_patch %s' % p]
+        cfg_map[p] = {'start_date': start.date().isoformat(),
+                      'season_label': e.get('season_label'),
+                      'official_version': e.get('official_version')}
+    dim_rows = _dim_calendar_rows(root, game)
+    if dim_rows is None:
+        return ['CALENDAR_MISMATCH dim:patch_calendar_missing']
+    dim_map = {}
+    fails = []
+    for r in dim_rows:
+        p = _patch_label(r.get('patch_id'), game)
+        if not p:
+            fails.append('CALENDAR_MISMATCH dim:empty_patch_id')
+            continue
+        if p in dim_map:
+            fails.append('CALENDAR_MISMATCH dim:duplicate_patch %s' % p)
+            continue
+        sd = (r.get('start_date') or '').strip()
+        if not sd:
+            fails.append('CALENDAR_MISMATCH dim:%s missing_start_date' % p)
+        for fld in ('season_label', 'official_version'):
+            if not str(r.get(fld) or '').strip():
+                fails.append('CALENDAR_MISMATCH dim:%s missing_%s' % (p, fld))
+        dim_map[p] = {'start_date': sd,
+                      'season_label': (r.get('season_label') or '').strip(),
+                      'official_version': (r.get('official_version') or '').strip()}
+    only_cfg = sorted(set(cfg_map) - set(dim_map))
+    only_dim = sorted(set(dim_map) - set(cfg_map))
+    for p in only_cfg:
+        fails.append('CALENDAR_MISMATCH only_in_config %s' % p)
+    for p in only_dim:
+        fails.append('CALENDAR_MISMATCH only_in_dim %s' % p)
+    for p in sorted(set(cfg_map) & set(dim_map)):
+        c, d = cfg_map[p], dim_map[p]
+        if c['start_date'] != d['start_date']:
+            fails.append('CALENDAR_MISMATCH start_date %s config=%s dim=%s'
+                         % (p, c['start_date'], d['start_date']))
+        for fld in ('season_label', 'official_version'):
+            if c.get(fld) and str(c[fld]).strip() != d[fld]:
+                fails.append('CALENDAR_MISMATCH %s %s config=%s dim=%s'
+                             % (p, fld, c[fld], d[fld]))
+    return fails
+
+
+def check_all(root=ROOT, cfg=None):
+    return check(root=root, cfg=cfg) + check_calendar_sync(root=root, cfg=cfg)
+
+
 def main(argv=None):
-    fails = check()
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--root', default=ROOT)
+    a = ap.parse_args(argv)
+    fails = check_all(root=os.path.abspath(a.root))
     if fails:
         for f in fails:
             print(f)
-        print('T0_CHECK_FAIL %d' % len(fails))
-        sys.exit(2)
-    print('T0_CHECK_OK')
+        print('CALENDAR_CHECK_FAIL %d' % len(fails))
+        return 2
+    print('T0_CHECK_OK CALENDAR_OK')
     return 0
 
 

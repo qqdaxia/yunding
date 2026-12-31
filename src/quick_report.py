@@ -8,6 +8,7 @@ from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import official  # noqa: E402
+import patch_util  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 O = os.path.join(ROOT, 'store', 'official'); R = os.path.join(ROOT, 'reports')
@@ -72,6 +73,7 @@ def main():
     ov_rank = ov1.get('avg_rank', '')
     ov_level = ov1.get('avg_level', '')
     today = datetime.now().strftime('%Y-%m-%d')
+    cur_patch = patch_util.current_patch() or meta.get('version') or '?'
     stale = bool(meta.get('stale_reason')) or meta.get('date') != today
     stale_html = ''
     if stale:
@@ -103,7 +105,7 @@ th,td{{border-bottom:1px solid #eee;padding:5px 8px;text-align:left}}th{{backgro
 字段校验：{mg}。越界行已剔除；计数类字段与样本不自洽，不参与计算。榜单含特殊单位与 PvE 单位，按平均名次排序只作热度参考，不等于可购棋子强度。</div>
 <h2>英雄 · 名次最好</h2>{table(heroes, [('unit_id','棋子'),'tier',('avg_rank','平均名次'),('avg_rank_delta','变化'),('unit_s','样本')], 12)}
 <h2>英雄 · 名次最差</h2>{table(heroes[::-1], [('unit_id','棋子'),'tier',('avg_rank','平均名次'),('avg_rank_delta','变化'),('unit_s','样本')], 8)}
-<p style="font-size:12px;color:#8a5200">19.2 首日，较昨日的变化含跨版本差异，不能当纯日环比。</p>
+<p style="font-size:12px;color:#8a5200">{cur_patch} 首日，较昨日的变化含跨版本差异，不能当纯日环比。</p>
 <h2>今日异动 · 升温</h2>{table(sorted([r for r in heroes if r.get('avg_rank_delta')], key=lambda r: float(r['avg_rank_delta']))[:6], [('unit_id','棋子'),('avg_rank','平均名次'),('avg_rank_delta','较昨日'),('unit_s','样本')], 6)}
 <h2>今日异动 · 降温</h2>{table(sorted([r for r in heroes if r.get('avg_rank_delta')], key=lambda r: -float(r['avg_rank_delta']))[:6], [('unit_id','棋子'),('avg_rank','平均名次'),('avg_rank_delta','较昨日'),('unit_s','样本')], 6)}
 <h2>羁绊 · 名次最好</h2>{table(traits, [('trait_id','羁绊'),'tier',('avg_rank','平均名次'),('avg_rank_delta','变化'),('trait_s','样本')], 10)}

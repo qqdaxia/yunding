@@ -51,7 +51,12 @@ def _release_root(tmp_path, report_ver='19.2', dim_vers=('19.2', '19.3')):
         w.writerow(['game', 'patch_id', 'season_label', 'official_version', 'start_date',
                     'end_date', 'date_basis', 'data_url', 'note'])
         w.writerows(rows)
-    json.dump({'game': 'tft', 'stats': {'r': 9, 'loss_budget_lv': 20, 'q_target': 0.05}},
+    json.dump({'game': 'tft', 'stats': {'r': 9, 'loss_budget_lv': 20, 'q_target': 0.05},
+               'patch_calendar_ts': [
+                   {'patch': p, 'start_cst': s} for p, s in (
+                       ('19.1', '2026-12-02T00:00:00+08:00'),
+                       ('19.2', '2026-12-16T05:00:00+08:00'),
+                       ('19.3', '2027-01-07T05:00:00+08:00')) if p in dim_vers]},
               open(root / 'config.json', 'w', encoding='utf-8'))
     pages = ['index.html', 'quick.html', 'guide.html', 'set19-stats.html',
              'lineups.html', 'lineups_detail.html', 'item_scores.html',

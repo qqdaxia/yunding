@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """审计层：只读最新快照，复核口径、名次闭合、唯一键、覆盖度、重算与哈希。"""
+import argparse
 import csv
 import glob
 import hashlib
@@ -9,12 +10,19 @@ import sys
 from collections import Counter, defaultdict
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
-E = os.path.join(ROOT, 'eval')
-SNAP = sorted(glob.glob(os.path.join(ROOT, 'store', 'snapshots', 'dt=*')))[-1]
 
 
-def load(name):
-    return list(csv.DictReader(open(os.path.join(SNAP, name), encoding='utf-8')))
+def find_snapshot(root=ROOT, explicit=None):
+    """解析快照目录；缺 store/snapshots/dt=* 时返回 None（由调用方 fail-closed）。"""
+    if explicit:
+        p = explicit if os.path.isabs(explicit) else os.path.join(root, explicit)
+        return p if os.path.isdir(p) else None
+    snaps = sorted(glob.glob(os.path.join(root, 'store', 'snapshots', 'dt=*')))
+    return snaps[-1] if snaps else None
+
+
+def load(name, snap):
+    return list(csv.DictReader(open(os.path.join(snap, name), encoding='utf-8')))
 
 
 def recompute(ids, U, T, I):
@@ -52,14 +60,15 @@ def recompute(ids, U, T, I):
     return acc, islot, iunit, combos, slot_i
 
 
-def board_audit(ids, snap, expect_patch):
+def board_audit(ids, snap, expect_patch, root=ROOT):
     """board 层（对局 × 玩家）审计：分母、主键、名次闭合、与快照逐项对账、泄漏列。
 
     数据来自 store/v2/fact_board 的 parquet（= src/build_v2_board.py 的产物）；
     读 parquet 必须 hive_partitioning=false，否则目录名 patch_id=… 会生成虚拟列覆盖真值（M9）。
     """
     fails, facts = [], {}
-    paths = sorted(glob.glob(os.path.join(ROOT, 'store', 'v2', 'fact_board', 'patch_id=*', 'part-*.parquet')))
+    paths = sorted(glob.glob(os.path.join(root, 'store', 'v2', 'fact_board',
+                                          'patch_id=*', 'part-*.parquet')))
     if not paths:
         return ['v2_board_missing'], facts
     import duckdb
@@ -114,11 +123,29 @@ def board_audit(ids, snap, expect_patch):
     return fails, facts
 
 
-def main():
+def main(argv=None):
+    ap = argparse.ArgumentParser()
+    ap.add_argument('--root', default=ROOT, help='隔离根（默认仓根）')
+    ap.add_argument('--snapshot', default=None, help='快照目录（默认取 <root>/store/snapshots/dt=* 最新）')
+    a = ap.parse_args(argv)
+    root = os.path.abspath(a.root)
+    E = os.path.join(root, 'eval')
+    snap = find_snapshot(root, a.snapshot)
+    if not snap:
+        print('AUDIT_FAIL no_snapshot')
+        return 2
+    for req in ('metrics.json', 'verdict.json', 'slice.json'):
+        if not os.path.exists(os.path.join(E, req)):
+            print('AUDIT_FAIL missing_eval %s' % req)
+            return 2
     fails = []
-    m = json.load(open(os.path.join(E, 'metrics.json'), encoding='utf-8'))
-    v = json.load(open(os.path.join(E, 'verdict.json'), encoding='utf-8'))
-    s = json.load(open(os.path.join(E, 'slice.json'), encoding='utf-8'))
+    try:
+        m = json.load(open(os.path.join(E, 'metrics.json'), encoding='utf-8'))
+        v = json.load(open(os.path.join(E, 'verdict.json'), encoding='utf-8'))
+        s = json.load(open(os.path.join(E, 'slice.json'), encoding='utf-8'))
+    except Exception as e:
+        print('AUDIT_FAIL eval_unreadable %s' % e)
+        return 2
     ids = set(s['match_ids'])
     g0 = m.get('gates', {}).get('G0_single_patch', {})
     if g0.get('n_in_slice') != len(ids):
@@ -144,11 +171,18 @@ def main():
             fails.append('hypotheses_slice_hash_mismatch')
         if hm.get('slice_matches') != len(ids):
             fails.append('hypotheses_slice_matches_mismatch')
-    matches = load('matches.csv')
+    try:
+        matches = load('matches.csv', snap)
+        P = load('participants.csv', snap)
+        U = load('units.csv', snap)
+        I = load('items.csv', snap)
+        T = load('traits.csv', snap)
+    except FileNotFoundError as e:
+        print('AUDIT_FAIL missing_snapshot_file %s' % e)
+        return 2
     src_bad = [r['match_id'] for r in matches if r['match_id'] in ids and r.get('source') != 'riot_match_v1']
     if src_bad:
         fails.append('external_in_main_slice %d' % len(src_bad))
-    P = load('participants.csv')
     per = defaultdict(int)
     cnt = defaultdict(int)
     for r in P:
@@ -159,12 +193,10 @@ def main():
     if bad:
         fails.append('placement_closure %d matches' % len(bad))
     # 恒 0 死字段必须已隔离出快照（不再当有效字段）
-    if 'total_damage' in P[0] or 'players_eliminated' in P[0]:
+    if P and ('total_damage' in P[0] or 'players_eliminated' in P[0]):
         fails.append('dead_field_present')
     # 参赛者左连接覆盖：units_n=0 的人必须在场，且不能被 join 静默丢掉
     pu = {(r['match_id'], r['puuid']) for r in P if r['match_id'] in ids}
-    U = load('units.csv')
-    I = load('items.csv')
     uu = {(r['match_id'], r['puuid']) for r in U if r['match_id'] in ids}
     no_unit = sum(1 for r in P if r['match_id'] in ids and r['units_n'] == '0')
     if no_unit != len(pu - uu):
@@ -188,7 +220,7 @@ def main():
     if sum(int(r['item_n']) for r in U if r['match_id'] in ids) != sum(1 for r in I if r['match_id'] in ids):
         fails.append('item_rows_mismatch')
     # board 层（对局 × 玩家）：分母 = 切片局数 × 8；主键唯一；与快照逐项对账；泄漏列禁入
-    board_fails, board = board_audit(ids, SNAP, (m.get('meta') or {}).get('patch'))
+    board_fails, board = board_audit(ids, snap, (m.get('meta') or {}).get('patch'), root=root)
     fails.extend(board_fails)
     # time_eliminated：100% 覆盖且不超过 game_length+0.5s 容差（仅数据质量校验，非赛前特征）
     gl = {r['match_id']: float(r['game_length']) for r in matches}
@@ -209,7 +241,7 @@ def main():
             t_over += 1
     if t_missing or t_bad or t_over:
         fails.append('time_eliminated missing=%d bad=%d over=%d' % (t_missing, t_bad, t_over))
-    acc, islot, iunit, combos, slot_i = recompute(ids, U, load('traits.csv'), I)
+    acc, islot, iunit, combos, slot_i = recompute(ids, U, T, I)
     bad_avg = []
     for cat in ('units', 'traits'):
         for rec in m[cat]:
@@ -252,9 +284,8 @@ def main():
           'board_pk_dup', board.get('pk_dup'), 'board_units', board.get('units'),
           'board_item_slots', board.get('item_slots'), 'board_traits', board.get('traits'),
           'recomputed', sum(len(m[c]) for c in ('units', 'traits', 'items', 'combos')), 'records', '|', '; '.join(fails))
-    if fails:
-        sys.exit(1)
+    return 1 if fails else 0
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

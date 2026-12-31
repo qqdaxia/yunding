@@ -9,6 +9,7 @@
 - 不建模施法时间、受击回蓝、唯一被动。
 """
 import csv, html, json, math, os, re
+import patch_util
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 WIKI = os.path.join(ROOT, 'store', 'wiki')
@@ -104,18 +105,19 @@ def main():
         '<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>'
         % (html.escape(r['name']), r['cost'], {'physical': '物理', 'magic': '魔法', 'mixed': '混合', 'unknown': '未知'}[r['damage_type']],
            html.escape(r['top1']), html.escape(r['top2']), html.escape(r['top3'])) for r in rows)
-    doc = """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>单件装备结构分 · 19.2</title>
+    ver = patch_util.current_patch() or '?'
+    doc = """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>单件装备结构分 · __VER__</title>
 <style>body{font-family:-apple-system,"PingFang SC",sans-serif;max-width:900px;margin:24px auto;padding:0 16px;line-height:1.7}
 table{border-collapse:collapse;width:100%%;font-size:13px}th,td{border-bottom:1px solid #eee;padding:6px;text-align:left}
 .note{background:#fff4e5;border-left:3px solid #e08a00;padding:10px 14px;font-size:13px;color:#555}</style></head><body>
-<h1>单件装备结构分 · 19.2（暂停发布）</h1>
+<h1>单件装备结构分 · __VER__（暂停发布）</h1>
 <div class="note"><b>这不是胜率，也不是推荐</b>。分数来自属性边际模型（V = DPS^α·EHP^(1-α)），只说明「这件装备对这个棋子的属性提升幅度」。技能系数无公开乘数，伤害类型按技能文本判定，护甲常数取 100 未官方核对，唯一被动与施法时间未建模。三件套组合更复杂，本表不涉及。</div>
 <table><thead><tr><th>棋子</th><th>费用</th><th>伤害类型</th><th>第一件</th><th>第二件</th><th>第三件</th></tr></thead><tbody>
 __ROWS__
 </tbody></table>
-<div class="note">数值覆盖：__COV__/__ALL__ 件装备有可解析属性（已剔除光明版/神器/纹章与离群值）。数值来自 Wiki Module:TFTItemData 的 Current 字段，并套用 19.2 官方补丁说明的四处基础属性改动（纳什之牙攻速、坚定之心生命、疾射火炮伤害增幅、探索者护臂护甲/魔抗/吸血）。CDragon 最高 Set18，已整级弃用、不参与打分。
+<div class="note">数值覆盖：__COV__/__ALL__ 件装备有可解析属性（已剔除光明版/神器/纹章与离群值）。数值来自 Wiki Module:TFTItemData 的 Current 字段，并套用 __VER__ 官方补丁说明的四处基础属性改动（纳什之牙攻速、坚定之心生命、疾射火炮伤害增幅、探索者护臂护甲/魔抗/吸血）。CDragon 最高 Set18，已整级弃用、不参与打分。
 <b>已知系统性偏差</b>：模型没有装备格机会成本，全属性装备（如三相之力）会被系统性高估；技能系数缺失，AD/AP 通道权重只是近似。因此排名只能用来排查明显不合理，<b>不能当出装推荐</b>。用途：排查明显不合理的目标（例如法系主 C 排在第一位的是纯攻击装），不是给玩家抄作业。</div>
-</body></html>""".replace('__ROWS__', cards).replace('__COV__', str(cov)).replace('__ALL__', str(len(items))).replace('__CONF__', str(conf)).replace('__STALE__', str(meta.get('cdragon_stale', 0)))
+</body></html>""".replace('__ROWS__', cards).replace('__VER__', ver).replace('__COV__', str(cov)).replace('__ALL__', str(len(items))).replace('__CONF__', str(conf)).replace('__STALE__', str(meta.get('cdragon_stale', 0)))
     open(OUT_HTML, 'w', encoding='utf-8').write(doc)
     print('item_scores', len(rows), 'champions -> reports/item_scores.html')
 

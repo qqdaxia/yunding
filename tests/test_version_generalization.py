@@ -159,7 +159,10 @@ def _make_release_root(tmp_path, ver='19.3', season='Set 19', report_ver=None):
         w.writerow(['game', 'patch_id', 'season_label', 'official_version', 'start_date',
                     'end_date', 'date_basis', 'data_url', 'note'])
         w.writerows(rows)
-    json.dump({'game': 'tft', 'stats': {'r': 9, 'loss_budget_lv': 20, 'q_target': 0.05}},
+    json.dump({'game': 'tft', 'stats': {'r': 9, 'loss_budget_lv': 20, 'q_target': 0.05},
+               'patch_calendar_ts': [
+                   {'patch': '19.2', 'start_cst': '2026-12-16T05:00:00+08:00'},
+                   {'patch': ver, 'start_cst': '2027-01-06T05:00:00+08:00'}]},
               open(root / 'config.json', 'w', encoding='utf-8'))
     slug = season.replace(' ', '').lower()
     pages = ['index.html', 'quick.html', 'guide.html', '%s-stats.html' % slug,

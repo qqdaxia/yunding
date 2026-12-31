@@ -56,6 +56,7 @@ python3 src/link_jjc.py
 python3 src/jjc_v0_page.py
 python3 src/portal.py
 python3 src/page_check.py
+python3 src/check_hardcoded_patch.py
 python3 src/ledger.py
 python3 src/leak_guard.py
 python3 src/manifest.py

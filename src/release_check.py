@@ -1,6 +1,7 @@
 """发布前检查：交付物齐全、版本与日期钉死、manifest 哈希闭合。"""
 import argparse, hashlib, json, os, sys
 import patch_util
+import patch_calendar_check
 import leak_guard
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
@@ -55,6 +56,10 @@ def check(root=ROOT, now=None):
     at = _at_dt(now)
     ver, slug = version_meta(root, at=at)
     future = future_patches(root, at=at)
+    cal_fails = patch_calendar_check.check_calendar_sync(root=root)
+    fails.extend(cal_fails)
+    if not cal_fails:
+        oks.append('calendar sources match')
     pages = ['index.html', 'quick.html', 'guide.html', '%s-stats.html' % slug,
              'lineups.html', 'lineups_detail.html', 'item_scores.html',
              'deviations.html', 'portal.html']

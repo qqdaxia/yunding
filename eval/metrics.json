@@ -18218,8 +18218,8 @@
    "current_slice_sha256": "528c5ab61f07899cc163ec6827e12894de6e0447ed3b1c035d3f17ffc9ba0e5a",
    "baseline_result_hash": "d53b55369a14b9fefa40e6afb3b72f05435854015dabd3c0e0a5472ed3e9ae9c",
    "current_result_hash": "d53b55369a14b9fefa40e6afb3b72f05435854015dabd3c0e0a5472ed3e9ae9c",
-   "baseline_recorded_at": "2026-12-25T00:18:30+08:00",
-   "baseline_reason": "raw 13,261 / 19.2 主口径 9,286（12-24 hour=01 分区并入 56 局；当日 key 401/403 未采集，slice 仅因该增量变化），D50 切片感知基线显式 accept，随后同 slice 复跑校验 result_hash 一致",
+   "baseline_recorded_at": "2026-12-25T00:15:57+08:00",
+   "baseline_reason": "raw 13,261 / 19.2 主口径 9,286（12-24 hour=01 分区并入 56 局；当日 key 401/403 未采集，slice 仅因该增量变化），D50 切片感知基线显式 accept，随后同 slice 复跑校验 result_hash 一致；GAP-06 按 g7_accept 正式入口补签名/时间戳并清理残留 next",
    "baseline_deviations": [
     "D50"
    ],

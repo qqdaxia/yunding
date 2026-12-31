@@ -210,6 +210,10 @@ def g7_gate(result_hash, slice_sha256, baseline_path=None, next_path=None):
     p = baseline_path or G7_BASELINE
     nxt = next_path or G7_NEXT
     rel = os.path.relpath(p, ROOT)
+    if os.path.exists(nxt):
+        rel_next = os.path.relpath(nxt, ROOT)
+        print('G7_NEXT_PENDING %s 待人工 accept（python3 src/g7_accept.py --from %s '
+              '--by <代号> --note <一句话>）' % (rel_next, rel_next), flush=True)
     b, err = _read_baseline(p, rel)
     if err:
         err.update({'current_result_hash': result_hash, 'current_slice_sha256': slice_sha256})

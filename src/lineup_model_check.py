@@ -27,15 +27,35 @@ import os
 import re
 import sys
 
+import patch_util
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 DIM = os.path.join(ROOT, 'store', 'dim_v2')
 OFF = os.path.join(ROOT, 'store', 'official')
 RAW_DIR = os.path.join(OFF, 'raw', 'gtimg_lineup_detail')
 OUT_JSON = os.path.join(ROOT, 'state', 'lineup_model_check.json')
 OUT_HTML = os.path.join(ROOT, 'reports', 'lineup_model.html')
-PATCH = 'tft:19.2'
-PATCH_START = datetime.datetime(2026, 12, 16, 5, 0, 0,
-                                tzinfo=datetime.timezone(datetime.timedelta(hours=8)))
+
+
+def _current_patch_id():
+    ver = patch_util.current_patch()
+    return 'tft:%s' % ver if ver else ''
+
+
+def _current_patch_start():
+    cur = patch_util.current_patch()
+    for r in patch_util.patch_rows():
+        if (r.get('patch_id') or '').split(':')[-1] != cur:
+            continue
+        dt = patch_util._parse_dt(r.get('start_cst')) or patch_util._parse_dt(
+            r.get('start_date'))
+        if dt is not None:
+            return dt
+    return None
+
+
+PATCH = _current_patch_id()
+PATCH_START = _current_patch_start()
 UNIT_ALIAS = {'DA_Seraphine19_Indie': 'DA_SeraphineIndie19', 'DA_19_Ahri': 'DA_Ahri19'}
 KEY_RE = re.compile(r'^tft:l:[0-9a-f]{12}$')
 ROUND_RE = re.compile(r'^[1-7]-[1-7]$')
@@ -219,6 +239,7 @@ def main():
 
     # ---------------------------------------------------------------- checks
     def a1_version():
+        assert PATCH_START is not None, 'patch 生效时刻未解析'
         bad = []
         for it in items:
             if str(it.get('edition')) != '340':
@@ -247,7 +268,7 @@ def main():
         assert not dup, 'lineup_key 重复: %s' % dup[:5]
         for r in rows:
             assert r['game'] == 'tft', 'game 非 tft: %s' % r['lineup_key']
-            assert r['patch_id'] == PATCH, 'patch 非 tft:19.2: %s' % r['lineup_key']
+            assert r['patch_id'] == PATCH, 'patch 非 %s: %s' % (PATCH, r['lineup_key'])
             assert '#' not in r['lineup_key'], 'key 含 #: %s' % r['lineup_key']
         return '104 个 key 全部 ^tft:l:[0-9a-f]{12}$，唯一，game/patch 正确', None
 
@@ -365,6 +386,7 @@ def main():
         return 'guide 32 行，key/主键一致', None
 
     def e2_guide_version():
+        assert PATCH_START is not None, 'patch 生效时刻未解析'
         bad = []
         for r in dim['guide']:
             assert r['simulator_edition'] == '16.24', 'simulator_edition != 16.24'
@@ -372,10 +394,10 @@ def main():
             d = datetime.datetime.fromisoformat(r['rel_time'])
             if d < PATCH_START:
                 bad.append(r['lineup_key'])
-        assert not bad, 'rel_time 早于 19.2: %s' % bad[:5]
+        assert not bad, 'rel_time 早于 %s: %s' % (PATCH, bad[:5])
         pre = sum(1 for r in dim['guide'] if r['created_pre_patch'] == '1')
         assert pre == 5, 'created_pre_patch=%d != 5' % pre
-        return 'simulator_edition=16.24 / edition=340 / rel_time 全 >= 19.2；created_pre_patch=5', None
+        return 'simulator_edition=16.24 / edition=340 / rel_time 全 >= %s；created_pre_patch=5' % PATCH, None
 
     def e3_levels_rounds():
         for r in dim['guide']:
@@ -714,7 +736,7 @@ def write_html(result, dim):
     ent = result['entities']
     xw = result['xwalk']
     doc = """<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
-<title>TFT 阵容模型复核 · 19.2</title>
+<title>TFT 阵容模型复核 · __VER__</title>
 <style>body{font-family:-apple-system,"PingFang SC",sans-serif;max-width:1100px;margin:24px auto;padding:0 16px;line-height:1.7}
 h1{font-size:22px}h2{font-size:16px;margin-top:28px}table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{border-bottom:1px solid #eee;padding:6px 8px;text-align:left;vertical-align:top}th{background:#fafafa}
@@ -723,7 +745,7 @@ th,td{border-bottom:1px solid #eee;padding:6px 8px;text-align:left;vertical-alig
 .card{border:1px solid #e5e5e5;border-radius:8px;padding:10px 12px}.card b{display:block;font-size:20px}
 .card span{font-size:12px;color:#666}code{background:#f4f4f4;padding:1px 4px;border-radius:3px}
 </style></head><body>
-<h1>TFT 阵容模型复核 · 19.2（P0-1 / P0-2）</h1>
+<h1>TFT 阵容模型复核 · __VER__（P0-1 / P0-2）</h1>
 <div class="note">检查时间 __TIME__｜patch __PATCH__｜raw sha256 <code>__RAW__</code>。全部为只读复核：
 从 raw JSON 与榜单 CSV 独立重算，不复用构建中间结果。证据级别 <b>official_editorial</b>（官方编辑处方），
 不是逐局实测，也不是胜率/强度结论。</div>
@@ -752,7 +774,9 @@ th,td{border-bottom:1px solid #eee;padding:6px 8px;text-align:left;vertical-alig
 <code>python3 src/build_tft_lineup_model.py --refresh</code>（强制重抓并按 sha256 落新 raw）<br>
 <code>python3 src/lineup_model_check.py</code>（只读复核，输出 state/lineup_model_check.json）</div>
 </body></html>"""
+    ver = str(result.get('patch_id') or '').split(':')[-1]
     doc = doc.replace('__TIME__', esc(result['checked_at'])).replace(
+        '__VER__', esc(ver)).replace(
         '__PATCH__', esc(result['patch_id'])).replace('__RAW__', esc(result['raw_sha256'])).replace(
         '__N_DETAIL__', str(ent['detail'])).replace('__N_UNION__', str(ent['union'])).replace(
         '__RANK100__', '100').replace('__PASS__', str(result['passed'])).replace(
