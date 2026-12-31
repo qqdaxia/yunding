@@ -26,6 +26,30 @@
 - **左连接覆盖**：`participants` 与 `units` 按 `(match_id, puuid)` 左连接，`units_n=0` 的人显式保留并标 0；本轮 11,464 局下 79 人无单位行，audit 校验 `units_n=0` 人数 = 无单位行人数。
 
 
+## 2.2 board 层（生产：`store/v2/fact_board` + `v2_tft.fact_board`）
+- 定位：**1 行 = 1 玩家 1 局**（对局 × 玩家），供 board 级统计与模型取数；粒度与 `docs/data_model_v2.md` §4.2/§8.2 一致。
+- 位置：发布物 `store/v2/fact_board/patch_id=tft_19.2/part-0.parquet`；本地查询库 `state/v2_board/tft_v2.duckdb`（`state/` 不入公开仓）；DDL `store/dim_v2/ddl_v2_board.sql`；构建 `src/build_v2_board.py`（`run_all.sh` 在 `hypotheses.py` 之后执行）。
+- **主键**：`(game, platform, match_id, puuid)`；当前 74,288 行 / 9,286 局，撞键 0。
+- **分母**：主口径切片局数 × 8。19.2 冻结口径 **9,286 局 → 74,288 行**；切片哈希 `528c5ab61f07899c…` 与 `eval/hypotheses.json` 的 `meta.slice_sha256` 同源（`v2_tft.board_build` 内 `CHECK (rows_n = slice_matches * 8)`，`v2_tft.v_board_denominator` 的 `ok` 必须为 true）。
+- 字段口径：
+
+| 组 | 字段 | 口径 |
+|---|---|---|
+| 键 | game, platform, match_id, puuid, patch_id | `tft` / `kr`；match_id 已去 `KR_`；patch_id 按 `game_datetime` 推断 |
+| 结果 | placement, top4 | 名次 1–8；`top4 = placement<=4`（不叫 win，C3） |
+| 终局态 | level, gold_left | 终局等级与剩余金币（不是总收入） |
+| 板面 | units_n, has_board, unit_distinct_n, unit_unresolved_n | 人口 / 去重棋子数；`units_n=0` 的 74 人保留 |
+| 星级 | star_sum, star3_n | Σ星级 / 三星个数（4 星不并入 3 星） |
+| 装备 | item_slot_n, item_unit_n, item_extra_slot_n, item_dupe_unit_n, full_item_n, item_placeholder_n | **槽位与单位两套计数必须同时报**：slot=904,729 槽，unit=携带装备的单位数；差值=第 2/3 件；`item_placeholder_n` 为占位符/未解析装备槽（当前 2,177） |
+| 费用 | cost_sum, cost_max, cost_unresolved_n, special_cost7_n, non_shop_unit_n | D47 溯源：dim 精确 → 别名 → raw rarity → none；`cost_unresolved_n=0`；7 费 4 个特殊单位单列；0 费召唤物/克隆体单列（两者都不当未知值） |
+| 羁绊 | trait_rows, trait_active_n, trait_unique_n, trait_max_tier, trait_max_style | `trait_rows`/`trait_active_n`/`trait_max_*` **排除** `_UniqueTrait`；`tier_current`(0–7) 与 `style`(0–5) 是两种刻度，不可互换 |
+| 强化 | augments_n | 恒 0（源无逐局强化，D33）；不建 usage/胜率列 |
+| 质量 | quality_flags, schema_version | 逗号串：`unit_unresolved` / `cost_unresolved` / `item_placeholder` / `non_shop_unit` / `no_board` |
+
+- 与快照对账（`dt=2026-12-24` 快照 / 19.2 切片）：participants 74,288、units 624,515、items 904,729、traits 759,810，键集双向差 0；`sum(units_n)=624,515`、`sum(item_slot_n)=904,729`、`sum(trait_rows+trait_unique_n)=759,810`。
+- **不可用边界**：`last_round` / `time_eliminated` / `elim_ratio` 及同义字段一律禁入本表（LK-01 / D52，`src/leak_guard.py` fail-closed）；强化使用率/胜率/携带率不可算；站位、单位伤害/承伤、逐回合经济、真实对位、段位均无；逐局 `src_sha256` 不可得，只有批次级 `raw/matches.json` 哈希（`v2_tft.board_build.source_sha256`）；知识时间只到批次，不到单局。
+- 复现：`python3 src/build_v2_board.py`（重建 parquet + 库 + `state/v2_board/build.json`）；同输入重跑 `content_sha256` 与 parquet 字节不变。
+
 ## 3. store/wiki/（外部静态）
 | 表 | 字段 | 来源与口径 |
 |---|---|---|

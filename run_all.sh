@@ -26,6 +26,7 @@ skip_net dim_tft python3 src/dim_tft.py
 python3 src/prereg.py
 python3 src/eval.py
 python3 src/hypotheses.py
+python3 src/build_v2_board.py
 python3 src/sensitivity.py
 python3 src/qbudget.py
 python3 src/validate_schemas.py

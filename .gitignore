@@ -9,6 +9,7 @@ raw/matches.json.tmp.*
 raw/matches.json.pre_incr_*
 state/locks/
 state/daily_collect/
+state/v2_board/*.duckdb
 state/merge_state.json
 state/merge_runs.jsonl
 store/snapshots/

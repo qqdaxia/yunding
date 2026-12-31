@@ -52,6 +52,68 @@ def recompute(ids, U, T, I):
     return acc, islot, iunit, combos, slot_i
 
 
+def board_audit(ids, snap, expect_patch):
+    """board 层（对局 × 玩家）审计：分母、主键、名次闭合、与快照逐项对账、泄漏列。
+
+    数据来自 store/v2/fact_board 的 parquet（= src/build_v2_board.py 的产物）；
+    读 parquet 必须 hive_partitioning=false，否则目录名 patch_id=… 会生成虚拟列覆盖真值（M9）。
+    """
+    fails, facts = [], {}
+    paths = sorted(glob.glob(os.path.join(ROOT, 'store', 'v2', 'fact_board', 'patch_id=*', 'part-*.parquet')))
+    if not paths:
+        return ['v2_board_missing'], facts
+    import duckdb
+    con = duckdb.connect()
+    con.execute('CREATE TEMP TABLE sl(match_id VARCHAR)')
+    con.executemany('INSERT INTO sl VALUES (?)', [(x,) for x in ids])
+    con.execute('CREATE TEMP TABLE b AS SELECT * FROM read_parquet(?, hive_partitioning=false)', [paths])
+    rows, matches = con.execute('SELECT count(*), count(DISTINCT match_id) FROM b').fetchone()
+    pk_dup = con.execute('SELECT count(*) FROM (SELECT 1 FROM b '
+                         'GROUP BY game, platform, match_id, puuid HAVING count(*) > 1)').fetchone()[0]
+    miss = con.execute('SELECT count(*) FROM sl WHERE match_id NOT IN (SELECT match_id FROM b)').fetchone()[0]
+    extra = con.execute('SELECT count(*) FROM (SELECT DISTINCT match_id FROM b '
+                        'EXCEPT SELECT match_id FROM sl)').fetchone()[0]
+    shape = con.execute('SELECT count(*) FROM (SELECT 1 FROM b GROUP BY match_id '
+                        'HAVING count(*) <> 8 OR count(DISTINCT placement) <> 8)').fetchone()[0]
+    top4_bad = con.execute('SELECT count(*) FROM b WHERE top4 <> (placement <= 4)').fetchone()[0]
+    units, slots, traits, no_board = con.execute(
+        'SELECT sum(units_n), sum(item_slot_n), sum(trait_rows + trait_unique_n), '
+        'count(*) FILTER (WHERE units_n = 0) FROM b').fetchone()
+    patches = sorted(r[0] for r in con.execute('SELECT DISTINCT patch_id FROM b').fetchall())
+    cols = [r[0] for r in con.execute('DESCRIBE SELECT * FROM b').fetchall()]
+    import leak_guard
+    leak = [c for c in cols if leak_guard._norm_key(c) in leak_guard.LEAK_NORMALIZED]
+    facts = {'rows': int(rows), 'matches': int(matches), 'pk_dup': int(pk_dup),
+             'units': int(units), 'item_slots': int(slots), 'traits': int(traits),
+             'no_board': int(no_board), 'patch': patches}
+    if rows != 8 * len(ids):
+        fails.append('board_rows %d != 8 x slice %d' % (rows, len(ids)))
+    if pk_dup:
+        fails.append('board_pk_dup %d' % pk_dup)
+    if miss or extra:
+        fails.append('board_slice_mismatch missing=%d extra=%d' % (miss, extra))
+    if shape:
+        fails.append('board_match_shape %d' % shape)
+    if top4_bad:
+        fails.append('board_top4_bad %d' % top4_bad)
+    if patches != ['tft:%s' % expect_patch]:
+        fails.append('board_patch %s != tft:%s' % (patches, expect_patch))
+    if leak:
+        fails.append('board_leak_field %s' % ','.join(leak))
+    # 与快照对账（units/items/traits 行数与 board 聚合逐项相等，缺失即装载错误）
+    for name, total in (('units.csv', units), ('items.csv', slots), ('traits.csv', traits)):
+        p = os.path.join(snap, name)
+        if not os.path.exists(p):
+            fails.append('board_reconcile_missing_%s' % name)
+            continue
+        n = con.execute('SELECT count(*) FROM read_csv_auto(?, hive_partitioning=false) '
+                        'JOIN sl USING (match_id)', [p]).fetchone()[0]
+        if int(total) != int(n):
+            fails.append('board_reconcile_%s %s != %s' % (name, total, n))
+    con.close()
+    return fails, facts
+
+
 def main():
     fails = []
     m = json.load(open(os.path.join(E, 'metrics.json'), encoding='utf-8'))
@@ -125,6 +187,9 @@ def main():
         fails.append('items_empty_mismatch %d vs item_n0 %d' % (empty_items, item_n0))
     if sum(int(r['item_n']) for r in U if r['match_id'] in ids) != sum(1 for r in I if r['match_id'] in ids):
         fails.append('item_rows_mismatch')
+    # board 层（对局 × 玩家）：分母 = 切片局数 × 8；主键唯一；与快照逐项对账；泄漏列禁入
+    board_fails, board = board_audit(ids, SNAP, (m.get('meta') or {}).get('patch'))
+    fails.extend(board_fails)
     # time_eliminated：100% 覆盖且不超过 game_length+0.5s 容差（仅数据质量校验，非赛前特征）
     gl = {r['match_id']: float(r['game_length']) for r in matches}
     t_missing = t_bad = t_over = 0
@@ -183,6 +248,9 @@ def main():
     print('AUDIT_PASS' if not fails else 'AUDIT_FAIL', 'slice', len(ids), 'placement_bad', len(bad),
           'unit_key_dup', uk_dup, 'item_key_dup', ik_dup, 'units_n0', no_unit,
           'time_eliminated missing', t_missing, 'over', t_over,
+          'board', board.get('rows'), 'board_matches', board.get('matches'),
+          'board_pk_dup', board.get('pk_dup'), 'board_units', board.get('units'),
+          'board_item_slots', board.get('item_slots'), 'board_traits', board.get('traits'),
           'recomputed', sum(len(m[c]) for c in ('units', 'traits', 'items', 'combos')), 'records', '|', '; '.join(fails))
     if fails:
         sys.exit(1)

@@ -272,6 +272,35 @@ PK `(game,platform,match_id,puuid,augment_slot)`；FK → `fact_participant`；*
 
 ---
 
+### 4.8 `fact_board`（board 层，**已落生产 2027-01-01**）
+
+§4.2 的 `fact_participant` 与 §8.2 的 `feat_board_v2` 在实现上合成一张物理表：`v2_tft.fact_board`，粒度 1 行 = 1 玩家 1 局。
+
+- DDL：[ddl_v2_board.sql](../store/dim_v2/ddl_v2_board.sql)（**每日构建执行**；与"只定义不执行"的 [ddl_v2.sql](../store/dim_v2/ddl_v2.sql) 分开）
+- 构建：[src/build_v2_board.py](../src/build_v2_board.py)，`run_all.sh` 中位于 `eval.py`→`hypotheses.py` 之后
+- 物理：`store/v2/fact_board/patch_id=tft_19.2/part-0.parquet`（发布物）；本地查询库 `state/v2_board/tft_v2.duckdb`（`state/` 不入公开仓）
+- 视图：`v_board_main`（主口径切片）、`v_board_denominator`（分母自检，`ok` 必须 true）、`v_board_placement`（名次分布描述层）
+- PK `(game, platform, match_id, puuid)`；`board_build` 单行存 `slice_sha256` / `slice_matches` / `rows_n` / `content_sha256` / `source_sha256`，并在库内 `CHECK (rows_n = slice_matches * 8)`
+
+**分母（写死）**：board 行数 = 主口径切片局数 × 8。19.2 冻结口径 **9,286 局 → 74,288 行**；切片哈希 `528c5ab61f07899c…` 与 `eval/hypotheses.json` 的 `meta.slice_sha256` 同源。当前实测：74,288 行 / 9,286 局 / PK 撞键 0 / 每局 8 人且名次 1..8 各一次 / `units_n=0` 的 74 人保留。
+
+**与 §8.2 `feat_board_v2` 的差异（以本节为准）**：
+
+| # | 差异 | 原因 |
+|---|---|---|
+| B1 | **不含** `last_round` / `time_eliminated` / `elim_ratio` | LK-01 / D52：终局泄漏字段禁入生产表，`src/leak_guard.py` 在构建与测试两侧 fail-closed（列名过 `LEAK_NORMALIZED`）；原始值只在快照与 post-hoc 诊断里 |
+| B2 | 增 `trait_max_style`，与 `trait_max_tier` 并列 | `tier_current`(0–7) 与 `style`(0–5) 两种刻度，不可互换 |
+| B3 | 增 `trait_unique_n` / `trait_total_n` 口径的 `trait_rows+trait_unique_n` | `trait_rows` 排除 `_UniqueTrait`，对账需要能还原快照 traits 全量 |
+| B4 | 增 `item_placeholder_n` | 占位符/未解析装备槽（当前 2,177，`TFT_Emblem_CHANGEME`），不能静默算作正常装备 |
+| B5 | 增 `non_shop_unit_n` | dim 里 8 个 0 费单位是召唤物/克隆体（`is_shop=0`），费用 0 是实测值不是未知值；19.2 切片实测 0 行 |
+| B6 | `augments_n` 恒 0、不建列 | D33：match-v1 无逐局强化，不造 usage/胜率 |
+
+**对账（`dt=2026-12-24` 快照 / 19.2 切片）**：participants 74,288、units 624,515、items 904,729、traits 759,810，键集双向差 0；`sum(units_n)=624,515`、`sum(item_slot_n)=904,729`、`sum(trait_rows+trait_unique_n)=759,810`、`cost_unresolved_n=0`、`unit_unresolved_n=0`（2 个 id 走 alias）、`special_cost7_n=13,122`。
+
+**不可用边界（同 §8.5，不因生产化放宽）**：全部字段仍是终局态，`predictive_use=prohibited`；强化类指标返回"不可算"；站位/伤害/逐回合/对位/段位无；逐局 `src_sha256` 不可得（只有批次级 `board_build.source_sha256`）；知识时间到批次不到单局。
+
+**易错点（M9 复现）**：读 `store/v2/fact_board` 的 parquet 必须 `hive_partitioning=false`，否则目录名 `patch_id=tft_19.2` 会生成同名虚拟列，把列值读成 `tft_19.2`（构建首轮即在此处被 `v_board_denominator` 拦下）。
+
 ## 5. 时间轴与 PIT
 
 ### 5.1 两条轴
@@ -819,3 +848,4 @@ PY
 |---|---|---|
 | 2026-12-20 | v2.0-draft | 首版：6 张事实表 + 2 张支撑表 + quarantine + 兼容视图；M1–M10 必须修清单；items 双计数接口；CSV→v2 映射与 S0–S7 迁移；未执行任何建库 |
 | 2026-12-20 | v2.0-draft.2 | 按 `model_v2_fieldmap.md` 复核：①更正 §6.4 两个 id 的 rarity（Ahri=3/4 费、Seraphine=1/2 费）并把 M8 理由改为"键解析"；②M9 降级为 DuckDB hive 虚拟列（`hive_partitioning=false`）；③新增 D47（`cost_source`/`cost_ref`，alias 可补费用但必须溯源）与 D48（H2 槽位 −0.1009 vs 去重名 −0.0180，82% 效应来自重复计槽）；④M11 改写为"补全无溯源"；⑤DDL 加 2 列，内存库全量重跑 **8/8 验收通过** |
+| 2027-01-01 | v2.1-board | **board 表落生产**：新增 §4.8 `fact_board`（DDL `ddl_v2_board.sql`、构建 `src/build_v2_board.py`、视图 3 个、parquet `store/v2/fact_board`），分母锁 9,286×8=74,288 与切片 `528c5ab6…` 同源；泄漏字段（`last_round`/`time_eliminated`/`elim_ratio`）禁入生产表并受 leak_guard 约束；新增测试 `tests/test_v2_board.py`（14 项）；audit 增 board 分母/主键/对账校验；`DATA_DICT.md` §2.2 同步。**未改**判据阈值、未改已发布指标 |
